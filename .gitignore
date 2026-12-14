@@ -1,0 +1,20 @@
+.lake/
+build.log
+*.olean
+*.ilean
+*.trace
+.DS_Store
+__pycache__/
+*.pyc
+data/
+# LaTeX build artefacts
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.txt
+paper/*.synctex.gz

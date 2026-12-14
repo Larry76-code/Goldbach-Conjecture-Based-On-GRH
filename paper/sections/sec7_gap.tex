@@ -1,0 +1,333 @@
+%! ----------------------------------------------------------------------
+\section{The quantitative gap}\label{sec:gap}
+
+Theorem~\ref{thm:main} reduces the Goldbach chain to the rigidity hypothesis $R(A)$.
+This section quantifies \emph{what is missing}: the paired explicit formula (Theorem
+\ref{thm:paired-identity}--\ref{thm:paired-uniform}) and the Guinand--Weil expansion (Theorem
+\ref{thm:gw-expansion}) together compress the distance between the best
+$\mathrm{GRH}$-level input and $R(A)$ from $(\log N)^{4+A+\eps}$ to
+$(\log N)^{1+A+\eps}$, and localise the remaining open problem as a single, sharply
+stated statement about the family $2$-level density (Theorem~\ref{thm:rate-layer}).
+
+\subsection{The paired explicit formula}\label{sec:paired-explicit}
+Throughout this subsection $s,z\in\bfW=\{\alpha_N\le\sigma\le\beta,\ |t|\le T\}$. For
+each $\chi\in X_N^-$ and $s\in\bfW$ define the disc window and the principal part
+\begin{equation}\label{eq:disc}
+\mathcal D_\chi(s)=\{w:\ |w-(2+i\Imop s)|\le7/2,\ L(\chi,w)=0\},
+\qquad
+W_\chi(s)=\sum_{w\in\mathcal D_\chi(s)}\frac{\ordop(\chi,w)}{\tfrac12+s-w},
+\end{equation}
+and the remainder $R_\chi(s)=(L'/L)(\tfrac12+s,\chi)-W_\chi(s)$. By
+Theorem~\ref{thm:B2}, $\mathcal D_\chi(s)$ is finite and
+$\sum_{w\in\mathcal D_\chi(s)}\ordop(\chi,w)\le C_B\log(N(2+|\Imop s|))$ and
+$|R_\chi(s)|\le C_B\log(N(2+|\Imop s|))$, unconditionally and uniformly in the
+conductor.
+
+\begin{theorem}[Paired explicit formula: identity layer, unconditional]\label{thm:paired-identity}
+Let $N$ be squarefree even, $T\ge2$, $s,z\in\bfW$, and suppose
+$L(\tfrac12+s,\chi)\neq0$ and $L(\tfrac12+z,\bar\chi)\neq0$ for all $\chi\in X_N^-$
+(automatic under the window hypothesis $\mathrm{hDist}$ below). Then, exactly:
+\[
+P_N(s,z)=\frac{2}{\varphi(N)}\sum_{\chi\in X_N^-}\sum_{\rho\in\mathcal D_\chi(s)}
+\sum_{\rho'\in\mathcal D_{\bar\chi}(z)}
+\frac{\ordop(\chi,\rho)\,\ordop(\bar\chi,\rho')}{(\tfrac12+s-\rho)(\tfrac12+z-\rho')}
++\mathcal E(s,z),
+\]
+with the cross term
+\begin{equation}\label{eq:paired-E}
+\mathcal E(s,z)=\frac{2}{\varphi(N)}\sum_{\chi\in X_N^-}
+\Bigl[W_\chi(s)R_{\bar\chi}(z)+R_\chi(s)W_{\bar\chi}(z)+R_\chi(s)R_{\bar\chi}(z)\Bigr].
+\end{equation}
+No $\mathrm{GRH}$, no density hypothesis, and no bound on $|L'/L|$ is used: the identity
+is a termwise rearrangement of the finite product (the structural ancestor of this
+identity is the Riemann-zeta computation of \cite{fazzari2023joint}, which expresses
+$|\zeta'/\zeta|^2$ through pairs of zeros)
+$(L'/L)(\tfrac12+s,\chi)(L'/L)(\tfrac12+z,\bar\chi)
+=(W_\chi+R_\chi)(W_{\bar\chi}+R_{\bar\chi})$ followed by the family average.
+\end{theorem}
+
+\begin{proof}
+The first three identities are exact: the two-factor product expands by distributivity; the finite double
+sum $\sum_\rho\sum_{\rho'}$ is the rearrangement of the product of the two finite sums
+$W_\chi(s)W_{\bar\chi}(z)$ (the algebraic core
+$\sum_{i\in A}c_i/(s-p_i)\cdot\sum_{j\in B}d_j/(z-q_j)
+=\sum_{i,j}c_id_j/((s-p_i)(z-q_j))$ is formalised as
+\texttt{partfrac\_prod\_double\_sum} in \texttt{GHProof.PairedExplicit}); the family
+average inserts the normalisation $2/\varphi(N)$. The $L\neq0$ hypothesis is the premise
+of Theorem~\ref{thm:B2} and holds automatically under $\mathrm{hDist}$ (below).
+\end{proof}
+
+\begin{definition}[Window hypotheses]\label{def:hDist}
+(i) $\mathrm{hDist}(N,T)$: for every $\chi\in X_N^-$, every $s\in\bfW$ and every
+$\rho\in\mathcal D_\chi(s)$, one has $|\tfrac12+s-\rho|\ge1/\log N$.
+(ii) $H_B(N,T)$ (window form of the Riemann hypothesis at modulus $N$): for every
+$\chi\in X_N^-$ and every zero $\rho$ of $L(\cdot,\chi)$ with $|\Imop\rho|\le T+7/2$,
+one has $\Reop\rho\le\tfrac12$.
+Then $H_B(N,T)\Rightarrow\mathrm{hDist}(N,T)$: if $\rho\in\mathcal D_\chi(s)$ then
+$|\Imop\rho-\Imop s|\le7/2$, so $|\Imop\rho|\le T+7/2$, hence $\Reop\rho\le\tfrac12$,
+hence $|\tfrac12+s-\rho|\ge\Reop(\tfrac12+s)-\Reop\rho\ge\tfrac12+1/\log N-\tfrac12
+=1/\log N$. In particular $\mathrm{hDist}(N,T)$ follows from $\mathrm{GRH}(N)$.
+\end{definition}
+
+\begin{theorem}[Paired explicit formula: uniform error, exponent $c=3$]\label{thm:paired-uniform}
+Under $\mathrm{hDist}(N,T)$, uniformly in $s,z\in\bfW$,
+\begin{equation}\label{eq:paired-uniform}
+|\mathcal E(s,z)|\;\le\;C_B^{\,2}\,(2\log N+1)\,\bigl(\log(N(2+T))\bigr)^2,
+\end{equation}
+i.e.\ $|\mathcal E(s,z)|\ll(\log N)^3$: the error exponent is $c=3$, which satisfies
+$3<4+A$ for every $A\ge0$.
+\end{theorem}
+
+\begin{proof}
+For $L:=\log(N(2+T))$: by $\mathrm{hDist}$ each term of $W_\chi(s)$ has denominator of
+modulus $\ge1/\log N$, so $|W_\chi(s)|\le(\sum_{\mathcal D_\chi(s)}\ordop)\cdot\log N
+\le C_B L\log N$; and $|R_\chi(s)|\le C_B L$ unconditionally (Theorem~\ref{thm:B2}).
+Hence each cross term of \eqref{eq:paired-E} is bounded by $C_B^2L^2\log N$,
+$C_B^2L^2\log N$, $C_B^2L^2$ respectively, and the family average
+$(2/\varphi)\sum_{\chi\in X_N^-}$ evaluates to $1$ on $|X_N^-|=\varphi/2$ characters,
+giving $|\mathcal E|\le C_B^2L^2(2\log N+1)$. The bound consumes only (a) the
+decomposition of Theorem~\ref{thm:B2}, (b) the distance lower bound of
+$\mathrm{hDist}$, and (c) the triangle inequality; no bound on $|L'/L|$ and no density
+input enters. A by-product under the same hypotheses is the conductor-uniform bound
+$|(L'/L)(\tfrac12+s,\chi)|\le|W_\chi|+|R_\chi|\le C_BL(\log N+1)=O((\log N)^2)$,
+uniform in $\chi\in X_N^-$ and $s\in\bfW$.
+\end{proof}
+
+\begin{remark}[$\widetilde B$-interface version and the role of the window]
+Under $\mathrm{GRH}(N)$ the same pair formula can be organised in the folded Hadamard
+form of \eqref{eq:hadamard}:
+$P_N(s,\bar z)=\frac{2}{\varphi}\sum_\chi[\widetilde B_\chi\widetilde B_{\bar\chi}
++\widetilde B_\chi\sum_{\gamma'}\bar u_z(\gamma')+\sum_\gamma u_s(\gamma)
+\widetilde B_{\bar\chi}+\sum_{\gamma,\gamma'}u_s(\gamma)\bar u_z(\gamma')]$, and
+truncating the infinite tails $\sum_\gamma=W_\chi+\mathcal T_\chi$ with
+$|\mathcal T_\chi|\le2C_BL\log(T+4)$ (unit-window zero counting) gives the same sharp
+cross exponent $c=3$ (the $W\cdot\mathcal T$ and $\widetilde B\cdot W$ terms dominate at
+$O((\log N)^3)$). The disc formulation of Theorem~\ref{thm:paired-identity} is the principal one
+(fewest components); the $\widetilde B$-form is the interface with the expectation
+bookkeeping of Section~\ref{sec:rigidity-Etilde}. Without $\mathrm{hDist}$ there is
+\emph{no finite} error exponent: a zero arbitrarily close to $\tfrac12+s$ makes $W_\chi$
+unbounded, and the classical zero-free regions for $L(s,\chi)$ (anchored near
+$\Reop s=1$) do not reach the bulk strip $[\tfrac12+\alpha_N,\tfrac58]$.
+\end{remark}
+
+\subsection{The Guinand--Weil expansion}\label{sec:gw}
+We now expand the family identity of Theorem~\ref{thm:gwfamily} through the
+Guinand--Weil explicit formula for Dirichlet $L$-functions. Let
+\[
+\widehat h(\xi)=\int_\RR w(t)e^{-2\pi i\xi t}dt=\pi e^{-2\pi\sigma_0|\xi|}e^{-2\pi it_0\xi}
+\]
+be the Fourier transform of the Poisson weight. For an odd character $\chi$ with
+conductor $q=\cond(\chi)$, the one-level statistic splits as
+$W_\chi(t_0)=A_\chi(t_0)+P_\chi(t_0)+R_\chi(t_0)$, where
+\begin{align}
+A_\chi(t_0)&=\frac{1}{2\pi}\int_{-\infty}^{\infty}w(u)\Bigl[
+\Reop\frac{\Gamma'}{\Gamma}\Bigl(\frac34+\frac{iu}{2}\Bigr)+\log\frac{q}{\pi}\Bigr]du,
+\label{eq:Achi}\\
+P_\chi(t_0)&=-\sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}\,\Reop\chi(n)\,
+\widehat h(\log n),
+\qquad
+R_\chi=R_\chi^{\mathrm{off}}+R_\chi^{\mathrm{impr}}
+\label{eq:Pchi}
+\end{align}
+where $R_\chi^{\mathrm{off}}$ collects the off-line ($\beta$)-weights and vanishes under
+$\mathrm{GRH}$, while
+$R_\chi^{\mathrm{impr}}=\sum_{p\mid N,\,p\nmid q}\sum_{a\ge1}\Lambda(p^a)\Reop\chi^*(p^a)
+p^{-a/2}\widehat h(a\log p)$ is the imprimitivity correction (the difference between the
+explicit formula of the induced character $\chi$ and of its primitive twist $\chi^*$);
+it does \emph{not} vanish under $\mathrm{GRH}$, but satisfies
+$|R_\chi^{\mathrm{impr}}|\le\pi\sum_{p\mid N}\log p\,p^{-1/2-2\pi\sigma_0}=O(\log N)$
+per character, and $O(1)$ after family averaging (only the prime divisors of $N$
+contribute). This is the classical Guinand--Weil explicit formula, whose primitive
+Dirichlet-$L$ form we quote from \cite[Lemma~8]{chirre2022conditional}
+together with the standard contour derivation \cite{weil1952}. Averaging over the family:
+\begin{equation}\label{eq:Wbar}
+\Wb_N(t_0)=\bar A_N(t_0)+\bar P_N(t_0)+\bar R_N(t_0),
+\qquad
+\bar P_N(t_0)=O(N^{-1/2+\eps}),
+\end{equation}
+because the odd-character orthogonality collapses $\bar P_N$ onto the two congruence
+classes $n\equiv\pm1\bmod N$:
+\begin{align*}
+\bar P_N(t_0)={}&-\pi\sum_{k\ge1}\frac{\Lambda(1+kN)}{(1+kN)^{1/2+2\pi\sigma_0}}e^{-2\pi it_0\log(1+kN)}\\
+&+\pi\sum_{k\ge1}\frac{\Lambda(kN-1)}{(kN-1)^{1/2+2\pi\sigma_0}}e^{-2\pi it_0\log(kN-1)}+O(N^{-1/2+\eps}),
+\end{align*}
+the two sums being $\ll(\log N)^{O(1)}N^{-1/2}$ by the prime-number theorem in
+arithmetic progressions (the conductor-weight corrections for imprimitive $\chi$ are
+absorbed into $R_\chi^{\mathrm{impr}}$). Thus \emph{the one-level family mean has an
+unconditional explicit main term} $\bar A_N(t_0)=\tfrac12\log(qt_0/2\pi)+O(1)$; the
+corresponding unconditional template at support $\Lambda=2$ is
+\cite{mackall2016lowlying} and the linear-statistics anchor at $\Lambda=1$ is
+\cite{hughes2002linear}.
+
+\begin{theorem}[Guinand--Weil expansion of the pair sum]\label{thm:gw-expansion}
+Exactly, for every squarefree even $N$ and every $t_0\in[0,T]$:
+\begin{equation}\label{eq:gw-expansion}
+\mathrm{Pair}_N(t_0)=T_N(s_0,\bar s_0)+\bar A_N(t_0)^2+\tfrac12\widetilde D_N(t_0)
++\tfrac12\bigl[\widetilde S_1-\widetilde M+\widetilde T^+-\widetilde T^-\bigr]
++\widetilde C_N(t_0)+\widetilde R_N(t_0),
+\end{equation}
+where
+\[
+\widetilde D_N(t_0)=\sum_{(n,N)=1}\frac{\Lambda(n)^2}{n}\,\widehat h(\log n)^2,
+\qquad
+|\widetilde D_N(t_0)|=\pi^2D_N(4\pi\sigma_0),
+\]
+and the four Type-I/II family objects are
+\begin{align*}
+\widetilde S_1&=\sum_{k\ge1}\sum_{(n,N)=1}
+\frac{\Lambda(n)\Lambda(n+kN)}{(n(n+kN))^{1/2}}\widehat h(\log n)\widehat h(\log(n+kN)),\\
+\widetilde M&=\sum_{n\equiv-m\bmod N}\frac{\Lambda(n)\Lambda(m)}{(nm)^{1/2}}
+\widehat h(\log n)\widehat h(\log m),\\
+\widetilde T^+&=\sum_{nm\equiv1\bmod N}\frac{\Lambda(n)\Lambda(m)}{(nm)^{1/2}}
+\widehat h(\log n)\widehat h(\log m),\\
+\widetilde T^-&=\sum_{nm\equiv-1\bmod N}\frac{\Lambda(n)\Lambda(m)}{(nm)^{1/2}}
+\widehat h(\log n)\widehat h(\log m),
+\end{align*}
+while $\widetilde C_N=2\bar A_N\bar P_N+O(N^{-1/2+\eps})$ is explicit and
+$\widetilde R_N$ collects the off-line part (killed by $\mathrm{GRH}(N)$), the explicit
+family-average imprimitivity correction $O(1)$ of the $R_\chi^{\mathrm{impr}}$ terms,
+and the truncation residuals; it does not vanish identically under $\mathrm{GRH}(N)$.
+\end{theorem}
+
+\begin{proof}
+Substitute $W_\chi=A_\chi+P_\chi+R_\chi$ into
+$\mathrm{Pair}_N=(2/\varphi)\sum_\chi W_\chi^2$ and expand; the square
+$(2/\varphi)\sum_\chi P_\chi^2$ is evaluated by the four-term real-part orthogonality
+(Section~\ref{sec:notation}), whose four branches are exactly the congruence classes
+$n\equiv m$, $n\equiv-m$, $nm\equiv1$, $nm\equiv-1\bmod N$, giving
+\[(2/\varphi)\sum_\chi P_\chi^2=\tfrac12\bigl[\widetilde D+\widetilde S_1-\widetilde M
++\widetilde T^+-\widetilde T^-\bigr];\]
+the cross term equals
+\[2(2/\varphi)\sum_\chi A_\chi P_\chi
+=2\sum_{d\mid N}\mathrm{wt}(N,d)\,A_d\sum_{n\equiv\pm1\bmod d}\frac{\Lambda(n)}{n^{1/2}}
+\widehat h(\log n)=O(N^{-1/2+\eps})\]
+since $A_\chi$ depends only on the conductor $d=\cond(\chi)$. The identity is exact at
+fixed $N$ (no limit is taken); the finite algebraic core (odd orthogonality, variance
+identity, discrete Weil expansion) is formalised in \texttt{GHProof.WeilIdentity}
+and \texttt{GHProof.CrossMap} (\texttt{weil\_main\_identity\_odd},
+\texttt{pairMeanOdd\_eq\_Wbar\_sq\_add\_Var}, \texttt{tn\_two\_expansions\_eq}).
+\end{proof}
+
+\subsection{The rate layer}\label{sec:rate-layer}
+By Theorem~\ref{thm:gwfamily}, $R(A)$ is exactly the statement
+$|T_N(s_0,\bar s_0)|\le C(A)(\log N)^{-A}$; by Theorem~\ref{thm:gw-expansion},
+$T_N(s_0,\bar s_0)=\mathrm{Pair}_N-[\bar A^2+\tfrac12\widetilde D+\tfrac12(\widetilde S_1
+-\widetilde M+\widetilde T^+-\widetilde T^-)+\widetilde C+\widetilde R]$. The terms
+$\bar A^2$, $\widetilde D$, $\widetilde C$ are explicit; the unknown is the Type-I/II
+block $\tfrac12[\widetilde S_1-\widetilde M+\widetilde T^+-\widetilde T^-]$, i.e.\ the
+family $2$-level correlation objects. Because the principal part of $\mathrm{Pair}_N$ is
+$\Wb_N^2+\Varop_N$ with $\Wb_N^2\asymp(\log N)^2/4$, an evaluation of the pair sum to
+additive precision $(\log N)^{-A}$ is an evaluation of the $2$-level density to
+\emph{relative} precision $(\log N)^{-(2+A)}$.
+
+\begin{theorem}[Rate layer]\label{thm:rate-layer}
+The unique remaining input needed to establish $R(A)$ (hence, through
+Theorem~\ref{thm:main}, the open bridges of Remark~\ref{rem:bridges} and
+Theorem~\ref{thm:ladder}, the Goldbach chain) is the following
+statement: the family $2$-level density of the odd characters modulo squarefree even
+$N$, at the scale $\sigma_0=1/\log N$, is evaluated on Fourier support
+$\Lambda=4+2A$ with relative precision $(\log N)^{-(2+A)}$, uniformly in
+$t_0\in[0,T]$ (the support value being understood under the calibration discussed
+below). This statement is strictly stronger than the proved Montgomery range
+$F(\alpha)=\alpha+o(1)$ for $0\le\alpha\le1$
+\cite{goldston2004notes} and than the known $2$-level range
+$\sum|\xi_j|<2$ \cite{riedtmann2018combinatorial}. For the analogous function-field
+families, Liu and Qi \cite{liu2019lowlying} observe (their Remark 5.1) that even the
+relevant Riemann hypothesis is \emph{unlikely} to extend the one-level support beyond
+$[-1,1]$; the corresponding statement for the two-level support used here is standard
+folklore, not a theorem, and is quoted as a heuristic.
+\end{theorem}
+
+The correspondence $\Lambda=4+2A$ is a \emph{calibration}, fitted to two anchors of the
+literature. The first anchor is a theorem: the one-level template of
+\cite[Thm.~1.2.2]{mackall2016lowlying} evaluates the one-level density at support
+$\Lambda=2$ with relative precision $(\log N)^{-1}$. The second anchor is the variance
+theorem of \cite[Thm.~4.1]{hughes2002linear}: at support $\Lambda=1$ the variance of the
+linear statistic converges to the exact expression $\sigma^2(f)=\int|u|\hat f(u)^2du$,
+with no rate stated. Reading the latter as relative precision of order
+$(\log q)^{-1/2}$ at $\Lambda=1$ yields the trade law \emph{one unit of relative
+$\log$-precision costs two units of Fourier support}, hence relative precision
+$(\log N)^{-(2+A)}$ corresponds to $\Lambda=2(2+A)=4+2A$ (for $A=0,1,2$:
+$\Lambda=4,6,8$, all beyond the proved range). This trade law is a heuristic
+interpolation, not a literature theorem; alternative readings of the second anchor
+(e.g.\ exact variance, i.e.\ relative precision $1$ at $\Lambda=1$) shift the
+required support by a bounded factor, and every conclusion of this section that uses
+the value $\Lambda=4+2A$ is conditional on the calibration. Note the third
+attribution: $\widetilde S_1,\widetilde M,\widetilde T^\pm$ are von Mangoldt
+\emph{shift and multiplicative} correlation sums---the error of the explicit model is
+exactly a shifted-prime pair correlation, which $\mathrm{GRH}$ (a statement about zero
+locations) does not control; the known $2$-level results in function fields require the
+ratios/Type-II conjectures \cite{bui2020typei}.
+
+\begin{corollary}[Gap compression]\label{cor:gap-compression}
+The distance between the best available $\mathrm{GRH}$-level input and the rigidity
+statement $R(A)$ compresses from $(\log N)^{4+A+\eps}$ (the cost of bounding
+$P_N$ by the average of $|L'/L|^2$ at $O((\log N)^2)$ per factor) to
+$(\log N)^{1+A+\eps}$ (the $c=3$ error of Theorem~\ref{thm:paired-uniform} against the target
+$(\log N)^{-A}$). Concretely: the input-side gap is $(\log N)^{4+A+\eps}$; the paired
+explicit formula replaces the $(\log N)^4$-sized worst-case input by an exact identity
+with error $O((\log N)^3)$; the remaining gap $(\log N)^{3+A}$ equals the rate-layer
+statement of Theorem~\ref{thm:rate-layer} written in additive form, i.e.
+$(\log N)^{1+A+\eps}$ after the one-level main terms are evaluated explicitly.
+\end{corollary}
+
+\begin{proof}[Proof of the compression]
+The baseline route to $R(A)$ estimates $|T_N(s_0,\bar s_0)|\le|P_N|+|D_N|+|K_N|$ with
+$|P_N|\le(2/\varphi)\sum_\chi|L'/L|^2\ll(\log N)^4$ under the best
+$\mathrm{GRH}$-level bounds; against the target $(\log N)^{-A}$ this is a factor
+$(\log N)^{4+A+\eps}$. The identity of Theorem~\ref{thm:paired-identity} replaces $P_N$ by the
+disc pair sum plus the cross term; the cross term contributes $(\log N)^3$
+(Theorem~\ref{thm:paired-uniform}), and the disc pair sum is absorbed into
+$\mathrm{Pair}_N-\widetilde E_N$ up to the disc tails controlled by the same
+$(\log N)^3$ budget (Remark after Theorem~\ref{thm:paired-uniform}). The surviving unknown is
+exactly the Type-I/II block of Theorem~\ref{thm:gw-expansion}; evaluating it to
+additive $(\log N)^{-A}$ is the rate-layer statement, which is therefore the unique
+remaining gap. Its additive form $(\log N)^{-A}$ against the $(\log N)^2$-sized
+principal terms is the relative form $(\log N)^{-(2+A)}$ at support $\Lambda=4+2A$.
+\end{proof}
+
+\subsection{The PSD-kernel route and empirical remarks}\label{sec:psdroute}
+\emph{PSD kernel positivity.} A different attack on $R(A)$ studies the Gram kernel
+\[
+K(s,z)=\frac{2}{\varphi}\sum_{\chi\in X_N^-}\frac{L'}{L}(s,\chi)\frac{L'}{L}(z,\chi)
+\]
+directly: its positivity forces $\norm K\ge\max_\chi(2/\varphi)\norm{f_\chi}^2$ for any
+model class of test vectors. The following quantified lower bounds describe the current
+status of that route.
+
+\begin{proposition}[Lemma D: $\chi$-truncation lower bound]\label{prop:lemmaD}
+Let $\Delta_S$ denote the deviation of a $\chi$-truncated model class from the full
+kernel. Then $\Delta_S\succeq0$ implies, for the certified modulus $d=105$
+(primitive odd characters, $T=20$):
+\[
+\max_\chi\frac{2}{\varphi}\norm{f_\chi}^2\;\ge\;0.7348296431076\ldots
+\]
+against the target $(\log N)^{-A}$ (at $A=1$: a factor $3.42\times$), and the trace
+lower bound $\Tr\Delta_S/(J\cdot\text{target})\ge8598.9\times$ ($d=105$), growing to
+$2.6336\times10^5\times$ at $d=1155$. For the Galerkin model class at dimension $M=200$
+the strict pointwise lower bounds are $216.7/394.7/646.0$ against the threshold
+$10^2(\log N)^{-1}$ (excess factors $10.1\times/27.8\times/66.6\times$), with certified
+Bernstein tail factors $\rho^{-200}/(\rho-1)=569.34$ ($d=105$) and $945.09$
+($d=1155$). These are lower bounds on specific model classes, not on $R(A)$; the
+finite-dimensional PSD identities behind them (Gram positivity, rank-one tail PSD,
+Rayleigh lower bound) are proved in \texttt{GHProof.PSD}.
+\end{proposition}
+
+\emph{Empirical panel.}\label{sec:empirical}
+\begin{remark}[Finite-$N$ consistency check]
+For $d\in\{105,1155,15015\}$ (8, 67, 743 primitive odd characters; 124, 1546, 3109
+certified zeros respectively, 4779 in total, all certified to exist by sign-change
+intervals at 256-bit precision), the empirical rigidity exponent of the family,
+measured as the decay of the pair-deviation standard deviation $\sigma_d$ against
+$(\log d)^{-A}$, takes the values $\sigma_d=0.3550,0.3577,0.3627$, drifting
+\emph{toward} the unitary limit $0.399$ rather than decaying; the fitted exponents are
+$A^*_{\mathrm{std}}=-0.029$ with 95\% $t$-confidence interval $[-0.120,+0.062]$ and
+$A^*_{\max}=-0.117$ with $[-0.617,+0.382]$, both containing $0$ (one degree of freedom),
+and the Bayesian-information-criterion comparison favors $A=0$ over $A=1/2,1$ by
+$\Delta\mathrm{BIC}=17.2,21.2$. The honest reading: at finite $N$ there is no empirical
+support for $A^*>0$; this is a consistency check, not evidence for an $N\to\infty$
+statement, and the panel is conditional on the exponent-shift calibration of
+Theorem~\ref{thm:main}. Completeness of such finite zero lists can in principle be
+certified by the method of \cite{buthe2013completeness}; our panel does not perform
+that step.
+\end{remark}

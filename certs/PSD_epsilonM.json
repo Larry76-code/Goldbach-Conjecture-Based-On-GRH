@@ -1,0 +1,93 @@
+{
+ "at": "2026-11-27T03:55:33.898Z",
+ "window": "sigma0-interior line s = 1/2 + sigma0 + it, t in [-T,T], T=40, sigma0 = 1/log N (PSD analysis normalization).",
+ "envelope_C_E": {
+  "d105_interior_line": 3.530533627675925,
+  "d105_critical_line": 619.8727650516946,
+  "d1155_interior_line": 7.964335008332639,
+  "d1155_critical_line": 6108.148064187108,
+  "note2": "interior line (the M2 window) C_E = 3.53 / 7.96; critical-line C_E = 619.87 / 6108.15 (interior is ~175x smaller)."
+ },
+ "bernstein": {
+  "rho_105": 1.0013429422534268,
+  "rho_1155": 1.0008862915428465,
+  "rho_pow_neg200_105": 0.7645955616021128,
+  "rho_pow_neg200_1155": 0.8376291621751222,
+  "factor_M200_105": 569.3435884164252,
+  "factor_M200_1155": 945.0943867578352,
+  "factor_M20_M50_M200_105": [
+   724.9129178270503,
+   696.306749240834,
+   569.3435884164252
+  ],
+  "factor_M20_M50_M200_1155": [
+   1108.481817346046,
+   1079.4097634865957,
+   945.0943867578352
+  ],
+  "criterion_A1_105": 0.0021487076054830436,
+  "criterion_A1_1155": 0.0014180664685543216,
+  "factor_over_criterion_CB1_105": 264970.24861064466,
+  "factor_over_criterion_CB1_1155": 666466.9165482293
+ },
+ "empirical_truncation_residual": {
+  "d105_char74": {
+   "d": 105,
+   "char_n": 74,
+   "sigma0": 0.2148707605483044,
+   "N_cheb": 256,
+   "secs": 2.4,
+   "total_power": 7.842122360185583,
+   "rho_predicted": 1.0013429422534268,
+   "rho_pow_neg200_predicted": 0.7645955616021295,
+   "M=20": {
+    "tail_frac": 0.8971739327473025,
+    "tail_abs": 7.035747758973258
+   },
+   "M=50": {
+    "tail_frac": 0.8060969688117852,
+    "tail_abs": 6.321511063596721
+   },
+   "M=100": {
+    "tail_frac": 0.5191686229711167,
+    "tail_abs": 4.071383866908553
+   },
+   "M=200": {
+    "tail_frac": 0.15693186837652096,
+    "tail_abs": 1.2306789140212158
+   },
+   "c200_over_c0": 2.214342573373841,
+   "rho_empirical": 0.9772351953394118
+  },
+  "d1155_char268": {
+   "d": 1155,
+   "char_n": 268,
+   "sigma0": 0.14180664685543215,
+   "N_cheb": 256,
+   "secs": 14.4,
+   "total_power": 18.6740440932779,
+   "rho_predicted": 1.0008862915428465,
+   "rho_pow_neg200_predicted": 0.8376291621751185,
+   "M=20": {
+    "tail_frac": 0.938111530156094,
+    "tail_abs": 17.5183360785473
+   },
+   "M=50": {
+    "tail_frac": 0.8079852608997158,
+    "tail_abs": 15.08835238875994
+   },
+   "M=100": {
+    "tail_frac": 0.6046470636150022,
+    "tail_abs": 11.291205926817558
+   },
+   "M=200": {
+    "tail_frac": 0.21980421522352572,
+    "tail_abs": 4.104633606972465
+   },
+   "c200_over_c0": 2.3449159076700887,
+   "rho_empirical": 0.9818793231831976
+  },
+  "finding": "empirical c200/c0 ~ 2.2 (NO geometric decay; spectrum even grows in mid-range), tail at M=200 = 15.7% (d=105) / 22.0% (d=1155) => eps_M(200) far above criterion."
+ },
+ "verdict": ""
+}

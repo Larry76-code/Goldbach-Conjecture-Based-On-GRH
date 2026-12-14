@@ -1,0 +1,156 @@
+{
+ "at": "2026-11-27T06:09:29.352Z",
+ "precision": "mpmath dps=50 (L'/L central diff h=1e-13); Arb flint 128-bit",
+ "identity": "diag_P(s0) = D_N(0.2) + K_N(s0, conj s0) + T_N, s0=0.6+5i (sigma0=0.1, t0=5)",
+ "rerun": "PYTHONUTF8=1 E:/GH-Proof/env/venv/Scripts/python.exe scripts/anchor_base.py --check   (from E:/GH-Proof)",
+ "e3": {
+  "210": {
+   "diag_P": 8.30419227878242,
+   "D_N": 22.524919995025495,
+   "K_N": -12.37304781663389,
+   "T_N": -1.8476798996091848,
+   "residual": 0,
+   "phi": 48,
+   "n_odd": 24,
+   "delta_vs_core_json": {
+    "diag_P": 4.192202140984591e-13,
+    "D_N": 4.938272013532696e-13,
+    "K_N": 1.0835776720341528e-13,
+    "T_N": 1.8474111129762605e-13
+   },
+   "delta_vs_full_precision": {
+    "diag_P": 4.973799150320701e-14,
+    "D_N": 1.0658141036401503e-14,
+    "K_N": 1.6342482922482304e-13,
+    "T_N": 2.2382096176443156e-13
+   }
+  },
+  "2310": {
+   "diag_P": 13.283471983323462,
+   "D_N": 22.18203811699302,
+   "K_N": -7.962808044516348,
+   "T_N": -0.93575808915321,
+   "residual": 0,
+   "phi": 480,
+   "n_odd": 240,
+   "delta_vs_core_json": {
+    "diag_P": 4.618527782440651e-13,
+    "D_N": 2.1316282072803006e-14,
+    "K_N": 3.481659405224491e-13,
+    "T_N": 2.1005419625907962e-13
+   },
+   "delta_vs_full_precision": {
+    "diag_P": 7.638334409421077e-14,
+    "D_N": 1.0658141036401503e-14,
+    "K_N": 1.0658141036401503e-13,
+    "T_N": 1.936228954946273e-13
+   }
+  },
+  "30030": {
+   "diag_P": 17.0552812254541,
+   "D_N": 21.864422531327822,
+   "K_N": -4.932299041115329,
+   "T_N": 0.12315773524160623,
+   "residual": 0,
+   "phi": 5760,
+   "n_odd": 2880,
+   "delta_vs_core_json": {
+    "diag_P": 9.947598300641403e-14,
+    "D_N": 1.7763568394002505e-13,
+    "K_N": 3.2951419370874646e-13,
+    "T_N": 3.937683512589274e-13
+   },
+   "delta_vs_full_precision": {
+    "diag_P": 1.7763568394002505e-14,
+    "D_N": 1.0658141036401503e-14,
+    "K_N": 4.796163466380676e-14,
+    "T_N": 4.085620730620576e-14
+   }
+  },
+  "510510": {
+   "diag_P": 18.681171275652435,
+   "D_N": 21.58724168900352,
+   "K_N": -2.8764892291191417,
+   "T_N": -0.029581184231942892,
+   "residual": 0,
+   "phi": 92160,
+   "n_odd": 46080,
+   "delta_vs_core_json": {
+    "diag_P": 4.334310688136611e-13,
+    "D_N": 4.796163466380676e-13,
+    "K_N": 1.4166445794216997e-13,
+    "T_N": 5.710709682915649e-14
+   },
+   "delta_vs_full_precision": {
+    "diag_P": 2.842170943040401e-14,
+    "D_N": 1.0658141036401503e-14,
+    "K_N": 2.842170943040401e-14,
+    "T_N": 6.750155989720952e-14
+   }
+  }
+ },
+ "cprime": {
+  "S_selfadj": {
+   "30030_T20": 13.070164544548351,
+   "30030_T40": 15.595500342137951,
+   "30030_T60": 17.073569013472373,
+   "510510_T20": 13.35983334481613,
+   "510510_T40": 15.934276254006773,
+   "510510_T60": 17.441071336085553
+  },
+  "S_fallback": {
+   "30030_T40": 44.973064780746505,
+   "510510_T40": 45.91397281305097
+  },
+  "asinh": {
+   "4asinh40": 17.528731392261992,
+   "4asinh20": 14.758015475955622,
+   "4asinh60": 19.15024471997524
+  },
+  "max_delta_vs_cert": 0,
+  "Cprime": "C1 * S_N(T); C1 = R(A) hypothesis constant (not computable in this anchor base, supplied by paired explicit formula/C/D). C' in [C1^lo * S^lo, C1^hi * S^hi]; T=40: S^lo = 15.595500342137951 (N=30030 sharp selfadj), S^hi = 17.528731392261992 (universal 4asinh40)."
+ },
+ "trK": {
+  "d105": {
+   "modulus": 105,
+   "J": 10,
+   "q": "2/48",
+   "n_odd_chars": 24,
+   "grid": "t=0.5+j (j=0..9); f_chi(s)=(L'/L)(1/2+it,chi)",
+   "cert_interval": [
+    18476.618728772755,
+    18476.618732585735
+   ],
+   "cert_mid": 18476.618730679245,
+   "mpmath_recompute": 18476.618730677692,
+   "delta_vs_mid": -1.5534169506281614e-09,
+   "within_interval": true,
+   "cert_path": "certs/PSD_F2.json:L11-14; certs/PSD_lemmaD_105.json:L24-28"
+  },
+  "d1155": {
+   "modulus": 1155,
+   "J": 6,
+   "q": "2/480",
+   "n_odd_chars": 240,
+   "grid": "t=0.5+2j (j=0..5)",
+   "cert_interval": [
+    224079.90507757541,
+    224079.90523331764
+   ],
+   "cert_mid": 224079.90515544653,
+   "mpmath_recompute": 224079.90515553422,
+   "delta_vs_mid": 8.768984116613865e-08,
+   "within_interval": true,
+   "cert_path": "certs/PSD_F2.json:L27-31; certs/PSD_lemmaD_1155.json:L36-40"
+  }
+ },
+ "lambda_max": {
+  "0.3516": {
+   "verdict": "UNVERIFIED",
+   "usable_for_PASS": false,
+   "no_cert_level_source": true,
+   "why_not_certifiable_here": "",
+   "alternative_cert_level_anchor": "PSD_F2.json max_qnorm2 = [16013.130721341864, 16013.130724455192] (d=105) is cert-level and is the legitimate 'max eigen-probe' quantity."
+  }
+ }
+}

@@ -1,0 +1,197 @@
+%! ----------------------------------------------------------------------
+\section{Hypothesis $S$ and its operator form}\label{sec:hypS}
+
+\subsection{The spectral function and Hypothesis $S$}\label{sec:hypS-S}
+Let $N$ be squarefree even. The spectral objects of \cite{li2026conditional} are attached
+to the nonzero real eigenvalues $\mu_j=\mu_j(N)$ of the operator $T_N$ defined in
+\eqref{eq:TN} below, counted with multiplicity, so that $\sum_j\mu_j^2=\norm{T_N}^2_{\mathrm{HS}}<\infty$.
+With
+$\delta_N=\sqrt{S(N)/N}(\log N)^{3/2}$ \cite[(1.5)]{li2026conditional}, define the
+spectral function over the quaternions $\HH$,
+\begin{equation}\label{eq:XN}
+X_N(q)=\prod_j\Bigl(1-\frac{4\mu_j(N)^2}{\delta_N^2\,q(1-q)}\Bigr),\qquad q\in\HH,
+\end{equation}
+where $q(1-q)$ is understood through quaternionic multiplication and $\Reop q$ denotes
+the real part. The product converges locally uniformly; an empty product is $1$
+\cite[(1.6)]{li2026conditional}. For real $q\notin(0,1)$ every factor is $\ge 1$, so all
+zeros of $X_N$ off the hyperplane $\Reop q=\tfrac12$ are real and come from exceptional
+pairs $|\mu_j|>\delta_N$; writing $d_j=\delta_N^2/\mu_j^2$, the zeros of the $j$-th factor
+are $q=\tfrac12\pm\tfrac12\sqrt{1-d_j}$ for $0<d_j<1$, a double zero $q=\tfrac12$ for
+$d_j=1$, and a two-sphere on $\Reop q=\tfrac12$ for $d_j>1$
+\cite[(2.21)]{li2026conditional}. Compactness allows only finitely many exceptional pairs,
+and the locations of the zeros determine $\norm{T_N}=\sup_j|\mu_j|$.
+
+\begin{definition}[Hypothesis $S$]\label{def:S}
+Fix beforehand a positive function $h(N)\to\infty$ such that, eventually,
+\begin{equation}\label{eq:etaN}
+\eta_N=\frac{h(N)^2(\log N)^3}{N\,S(N)}\le\frac14 .
+\end{equation}
+Hypothesis $S$, written $S(N;h)$ at the fixed modulus, asserts: for every sufficiently
+large even $N$ satisfying $\mathrm{GRH}(N)$, the function $X_N(q)$ has no zeros in
+$\Reop q>1-\eta_N$.
+\end{definition}
+
+This is \cite[(1.7)]{li2026conditional} verbatim. The condition $\eta_N\le 1/4$ is the
+\emph{only} upper constraint on $h$; equivalently
+$h(N)\le \tfrac12\sqrt{NS(N)}(\log N)^{-3/2}$ eventually. Note that $S$ is stated for
+even $N$; squarefreeness is not required in \cite{li2026conditional}, and we use it only
+from Section~\ref{sec:rigidity} onward, where the family $X_N^-$ and the orthogonalities
+of Section~\ref{sec:notation} are developed. The stronger hypothesis of
+\cite{li2026conditional} is \emph{Hypothesis $R$}: every zero of $X_N(q)$ has real part
+$\tfrac12$; by the zero classification it is equivalent to $\norm{T_N}\le\delta_N$
+\cite[(2.30)]{li2026conditional}, and it implies $S$ for every admissible $h$.
+
+\subsection{The residual kernel and the operator $T_N$}\label{sec:hypS-operator}
+For $\chi\in X_N^-$ write $g_\chi(s)=(L'/L)(\tfrac12+s,\chi)$, holomorphic for
+$\Reop s>0$ under $\mathrm{GRH}(N)$. The three kernels are
+\begin{align}
+P_N(s,z)&=\frac{2}{\varphi(N)}\sum_{\chi\in X_N^-}g_\chi(s)\,g_{\bar\chi}(z),
+\label{eq:PN-def}\\
+D_N(w)&=\sum_{(n,N)=1}\frac{\Lambda(n)^2}{n^{1+w}},\qquad w=s+z,
+\label{eq:DN-def}\\
+K_N(s,z)&=S(N)\Bigl(\frac{\pi}{N}\Bigr)^{s+z}P_N(s+z)\,\zeta(1-s-z)\,X_1(s)X_1(z),
+\label{eq:KN-def}
+\end{align}
+where $X_1$ is the fixed boundary factor of the continued Beta model of
+\cite[Section 2.2.2]{li2026conditional}; only its evaluations enter our arguments.
+The \emph{residual} is
+\begin{equation}\label{eq:EN-def}
+E_N(s,z)=P_N(s,z)-D_N(s+z)-K_N(s,z)
+\qquad\text{\cite[(2.13)--(2.14)]{li2026conditional}}.
+\end{equation}
+Under $\mathrm{GRH}(N)$, $E_N$ is holomorphic on $0<\Reop s,\Reop z<3/2$
+\cite[Prop.~4.5]{li2026conditional}, and satisfies the Hermitian symmetry
+$E_N(s,\bar z)=E_N(z,\bar s)$
+\cite[(2.13)]{li2026conditional}. Let
+\[
+H_N=H^2(S_N),\qquad S_N=\{\alpha_N<\Reop s<\beta\},\qquad
+\Gamma_N=\{\Reop s\in\{\alpha_N,\beta\}\}
+\]
+be the Hardy space of the strip and its two boundary lines, with trace pairing
+$\langle h,g\rangle_{H_N}=\int_{\Gamma_N}h(s)\overline{g(s)}\,|ds|$
+\cite[(2.15)--(2.16)]{li2026conditional}. Then
+\begin{equation}\label{eq:TN}
+(T_N h)(s)=\int_{\Gamma_N}\frac{E_N(s,\bar z)}{(1+s)(1+\bar z)}\,h(z)\,|dz|,
+\qquad s\in\Gamma_N,
+\end{equation}
+defines, under $\mathrm{GRH}(N)$, a compact self-adjoint Hilbert--Schmidt operator on the
+trace space of $H_N$ \cite[(2.17), Prop.~5.3]{li2026conditional}.
+
+\emph{Equivalent $L^2$ formulation.} On the truncated window
+$\Gamma_N(T)=\Gamma_N\cap\{|t|\le T\}$ with measure $d\mu(z)=|dz|/|1+z|^2$, the kernel of
+$T_N$ is
+\begin{equation}\label{eq:kernelK}
+K(s,z)=\frac{E_N(s,\bar z)\,(1+z)}{1+s},
+\qquad
+(T_N f)(s)=\int_{\Gamma_N(T)}K(s,z)\,f(z)\,d\mu(z),
+\end{equation}
+and $T_N$ acts on $L^2(\Gamma_N(T),d\mu)$; this is the formulation used in the
+E1--E6 chain of Section~\ref{sec:equivalence} and in all numerical certificates. Since
+truncation is a compression, $\norm{T_N^{(T)}}\le\norm{T_N}$.
+
+\subsection{The zero--norm dictionary}\label{sec:hypS-dictionary}
+The following theorem of \cite{li2026conditional} is the pivot of the whole reduction; we
+reproduce the derivation because every later section consumes it.
+
+\begin{theorem}[Zero--norm dictionary, \cite{li2026conditional} Thm.~6.1]\label{thm:dictionary}
+Fix $0<\eta<1/2$. For even $N$,
+\[
+X_N(q)\neq 0\ \ (\Reop q>1-\eta)
+\quad\Longleftrightarrow\quad
+\norm{T_N}\le\frac{\delta_N}{2\sqrt{\eta(1-\eta)}} .
+\]
+With the substitution
+$\delta_N^2=S(N)(\log N)^3/N$ and $\eta=\eta_N$ as in \eqref{eq:etaN},
+\begin{equation}\label{eq:dictionary-S}
+S(N;h)\quad\Longleftrightarrow\quad
+\norm{T_N}\le\frac{S(N)}{2h(N)\sqrt{1-\eta_N}} .
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Derivation]\emph{(Following \cite{li2026conditional}, Section 2.4.2.)}
+Only the larger root of an exceptional pair can enter $\Reop q>1-\eta$. By
+\eqref{eq:XN} the larger root of the $j$-th factor is
+$\tfrac12+\tfrac12\sqrt{1-d_j}$, $d_j=\delta_N^2/\mu_j^2$, and keeping it outside
+$\Reop q>1-\eta$ means
+\[
+\tfrac12+\tfrac12\sqrt{1-\delta_N^2/\mu_j^2}\le 1-\eta
+\iff
+|\mu_j|\le \frac{\delta_N}{2\sqrt{\eta(1-\eta)}} ,
+\]
+an elementary manipulation of the quadratic $q(1-q)=d_j/4$; non-exceptional eigenvalues
+satisfy this automatically. Taking the supremum over $j$ gives the exact dictionary; the
+half-space is open, so boundary zeros and equality in the norm bound are allowed
+\cite{li2026conditional}. The substitution
+\begin{align*}
+\frac{\delta_N}{2\sqrt{\eta_N(1-\eta_N)}}
+&=\sqrt{\frac{S(N)(\log N)^3}{N}}\cdot\sqrt{\frac{N\,S(N)}{4\,h(N)^2(\log N)^3(1-\eta_N)}}\\
+&=\frac{S(N)}{2h(N)\sqrt{1-\eta_N}}
+\end{align*}
+is pure algebra; since $1-\eta_N\ge 3/4$ under \eqref{eq:etaN} one also has
+$\norm{T_N}\le S(N)/(\sqrt3\,h(N))$
+\cite[(2.28)]{li2026conditional}.
+\end{proof}
+
+\begin{remark}
+The dictionary is a \emph{reduction at fixed modulus}: the left side is a statement about
+zeros of a spectral function; the right side is a norm bound for an explicit operator built
+from $L'/L$ averaged over $X_N^-$. Both sides are unconditional statements about the pair
+$(N,T_N)$; $\mathrm{GRH}(N)$ enters only in making $T_N$ well-defined and self-adjoint.
+\end{remark}
+
+\subsection{The conditional Goldbach theorem}\label{sec:hypS-goldbach}
+\begin{theorem}[Goldbach conditional; \cite{li2026conditional} Thm.~1.1, \cite{zeng2026conditional} Prop.~4.1]
+\label{thm:goldbach-S}
+Assume $\mathrm{GRH}(N)$ for every sufficiently large even $N$, and Hypothesis $S$ with the
+prescribed function $h$. Then
+\[
+G(N)=c_\varphi S(N)+O_\varphi\Bigl(\frac{S(N)}{h(N)}\Bigr),
+\]
+with implied constant independent of $N$ and $h$; in particular $G(N)\sim c_\varphi S(N)$
+for all sufficiently large even $N$, and
+\begin{equation}\label{eq:rep-count}
+G(N)\gg_\varphi \frac{S(N)N}{(\log N)^2}
+\end{equation}
+as ordered representations $N=p_1+p_2$ with both primes in $[N/3,2N/3]$.
+Moreover \cite[Prop.~4.1]{zeng2026conditional}: let $\mathrm{GRH}$ hold, and suppose the
+hypothesis in question ($S$ or $R$) holds for all $N\ge N_S$, \emph{effectively}, with an
+explicit threshold $N_S$. Then binary Goldbach follows \emph{provided} $N_S\le
+4\times10^{18}$, the range $N<4\times10^{18}$ being covered by computation
+\cite{oliveira2014goldbach}; making $N_S$ explicit is a currently open task
+(Section~\ref{sec:future}).
+\end{theorem}
+
+The passage from the norm bound to \eqref{eq:rep-count} runs through the exact
+quadratic-form identity $G(N)=c_\varphi S(N)-\langle T_N v_N,v_N\rangle$ of
+\cite[Section 2.5]{li2026conditional} with a uniformly bounded Riesz vector $v_N$, followed by
+Cauchy--Schwarz; we do not repeat the (substantial) analytic apparatus of
+\cite{li2026conditional} here and use Theorem~\ref{thm:goldbach-S} as an axiomatic input.
+Its role in this paper is to make precise \emph{what must be proved}: any hypothesis that
+implies \eqref{eq:dictionary-S} for an admissible $h$ implies, together with
+$\mathrm{GRH}(N)$ and the effective clause, binary Goldbach.
+
+\subsection{The GRH baseline}\label{sec:hypS-baseline}
+Under $\mathrm{GRH}(N)$ alone, without any further hypothesis, Li--Liu prove the baseline
+\begin{equation}\label{eq:GRH-baseline}
+\norm{T_N}\le\norm{T_N}_{\mathrm{HS}}\ll(\log N)^2
+\qquad\text{\cite[Thm.~6.2]{li2026conditional}},
+\end{equation}
+and hence the zero-free region $X_N(q)\neq 0$ for $\Reop q>1-\eta_N^{\mathrm{GRH}}$ with
+\begin{equation}\label{eq:GRH-eta}
+\eta_N^{\mathrm{GRH}}\asymp \frac{S(N)}{N\log N}
+\qquad\text{\cite[(6.8)]{li2026conditional}}.
+\end{equation}
+Through \eqref{eq:dictionary-S} this says: $\mathrm{GRH}(N)$ already implies
+$S(N;h)$ for every admissible $h$ with $h(N)\lesssim S(N)/(\log N)^2$, and nothing better.
+The gain of a hypothesis $S(N;h)$ over the GRH-available width is
+\begin{equation}\label{eq:gain}
+\frac{\eta_N}{\eta_N^{\mathrm{GRH}}}
+\asymp \frac{h(N)^2(\log N)^4}{S(N)^2}\;\to\;\infty
+\qquad\text{\cite[(2.29)]{li2026conditional}},
+\end{equation}
+using $S(N)\ll\log\log N$. Thus \emph{the} Goldbach threshold is a bound on $\norm{T_N}$
+better than $(\log N)^2$ by a factor growing faster than $S(N)^2(\log N)^{-4}$-sized
+constants; in particular any uniform \emph{negative} power of $\log N$---the hypothesis
+$B_1$ of the next section---is more than sufficient, and the fixed-$h$ relative bound
+$W_1$ of Appendix~\ref{app:w1} is weaker still. This is the content of the ladder
+proved in Section~\ref{sec:ladder}.

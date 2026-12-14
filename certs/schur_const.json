@@ -1,0 +1,16 @@
+{
+ "expression": "4*log(40+sqrt(1601))",
+ "precision": 128,
+ "mid": 17.528731392261992,
+ "rad": 9.435790768974156e-16,
+ "contains": true,
+ "method": "flint-arb",
+ "recheck": {
+  "ok": true,
+  "passed": true,
+  "delta": 0,
+  "precision_recomputed": 256,
+  "reason": "recomputed interval (precision 256) contains the certified mid: delta=0 <= 1.887158153794831e-15"
+ },
+ "at": "2026-11-27T00:09:09.943Z"
+}

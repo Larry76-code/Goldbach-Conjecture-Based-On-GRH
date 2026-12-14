@@ -1,0 +1,184 @@
+%! ----------------------------------------------------------------------
+\section{The condition $B_1$ and the ladder $B_1\Rightarrow S$}\label{sec:ladder}
+
+\subsection{The condition $B_1$}\label{sec:ladder-B1}
+\begin{definition}\label{def:B1}
+Let $A>0$. We write $B_1(A)$ for the hypothesis: there exist an absolute constant $C$
+and a threshold $N_0$ such that
+\[
+\norm{T_N}\;\le\;C(\log N)^{-A}
+\qquad\text{for every even } N\ge N_0,
+\]
+where $T_N$ is the full Hardy operator \eqref{eq:TN} under $\mathrm{GRH}(N)$. We write
+$B_1^{(T)}(A)$ for the same statement with $T_N$ replaced by the truncated operator on
+$L^2(\Gamma_N(T),d\mu)$, at the fixed height window $T\ge2$. Since truncation is a
+compression and $T_N$ is self-adjoint, $\norm{T_N^{(T)}}\le\norm{T_N}$, so
+$B_1(A)\Rightarrow B_1^{(T)}(A)$.
+\end{definition}
+
+The hypothesis $B_1$ is a sufficient structural hypothesis on the family
+$\{(L'/L)(\tfrac12+s,\chi)\}_{\chi\in X_N^-}$ that closes the Goldbach chain: it asks for
+the full norm $\norm{T_N}$ to decay like a negative power of $\log N$, while
+$\mathrm{GRH}(N)$ alone only controls the Hilbert--Schmidt norm by $(\log N)^2$
+(Section~\ref{sec:hypS-baseline}). It is not minimal: Appendix~\ref{app:w1} shows that
+the fixed-$h$ relative bound $W_1$, which allows $\norm{T_N}$ to grow like $S(N)$,
+already implies positivity of $G(N)$. The purpose of this section is the elementary
+observation that \emph{any} $A>0$ suffices, with a fully explicit admissible function
+$h$; every step below is formalised in the companion module \texttt{GHProof.Ladder}
+(Appendix~\ref{app:repro}).
+
+\subsection{The elementary ladder}\label{sec:ladder-theorem}
+The proof decomposes into six elementary lemmas. Throughout, $N$ is even,
+$A>0$, and $C$ is the constant of $B_1(A)$; no squarefreeness is used anywhere in this
+section (the dictionary of Section~\ref{sec:hypS-dictionary} holds for general even
+$N$, as does the ladder).
+
+\begin{lemma}[Substitution of $\eta_N$]\label{lem:ladder-eta}
+With $h(N)=S(N)(\log N)^A/(2C)$,
+\[
+\eta_N=\frac{h(N)^2(\log N)^3}{N\,S(N)}
+=\frac{S(N)(\log N)^{2A+3}}{4C^2N}.
+\]
+\end{lemma}
+
+\begin{proof}
+Direct substitution: $h^2(\log N)^3=S(N)^2(\log N)^{2A+3}/(4C^2)$, divided by
+$N\,S(N)$. (Formalised as \texttt{GHProof.Ladder.eta\_identity}.)
+\end{proof}
+
+\begin{lemma}[Positivity and growth of $h$]\label{lem:ladder-h}
+$h(N)>0$ for all $N$, and $h(N)\to\infty$ as $N\to\infty$.
+\end{lemma}
+
+\begin{proof}
+$S(N)\ge2C_2>1$ \cite[(4.7)]{li2026conditional} gives
+$h(N)\ge(C_2/C)(\log N)^A\to\infty$. (Formalised as
+\texttt{GHProof.Ladder.h\_pos}.)
+\end{proof}
+
+\begin{lemma}[Admissibility]\label{lem:ladder-eta-small}
+$\eta_N\le1/4$ for all sufficiently large $N$; equivalently
+$\sqrt{1-\eta_N}\to1$ and $1/\sqrt{1-\eta_N}\ge1$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:ladder-eta} and $S(N)\ll\log\log N$ \cite[(4.7)]{li2026conditional},
+\[
+\eta_N\ll\frac{(\log\log N)(\log N)^{2A+3}}{N}\;\longrightarrow\;0,
+\]
+so $\eta_N\le1/4$ eventually; enlarging $N_0$ if necessary (which keeps $B_1(A)$ intact)
+we may assume it throughout. The reciprocal statement is the elementary fact
+$0\le\eta<1\Rightarrow1/\sqrt{1-\eta}\ge1$, with the $\eta\le1/4$ variant.
+(Formalised as \texttt{one\_le\_inv\_sqrt} / \texttt{one\_le\_inv\_sqrt\_of\_le\_fourth}
+and \texttt{eta\_tendsto\_zero} in \texttt{GHProof.Ladder}.)
+\end{proof}
+
+\begin{lemma}[Threshold substitution]\label{lem:ladder-subst}
+\[
+\frac{S(N)}{2h(N)}=\frac{C}{(\log N)^A}=C(\log N)^{-A}.
+\]
+\end{lemma}
+
+\begin{proof}
+\[
+\frac{S(N)}{2h(N)}=\frac{S(N)\cdot 2C}{2\,S(N)(\log N)^A}=C(\log N)^{-A}.
+\]
+(Formalised as \texttt{GHProof.Ladder.ladder\_substitution}.)
+\end{proof}
+
+\begin{lemma}[Inequality chain]\label{lem:ladder-chain}
+\[
+\norm{T_N}\;\le\;C(\log N)^{-A}
+\;\le\;\frac{C(\log N)^{-A}}{\sqrt{1-\eta_N}}
+=\frac{S(N)}{2h(N)\sqrt{1-\eta_N}}
+\]
+for all $N\ge N_0$.
+\end{lemma}
+
+\begin{proof}
+The first inequality is $B_1(A)$; the middle one is
+Lemma~\ref{lem:ladder-eta-small} ($1/\sqrt{1-\eta_N}\ge1$); the equality is
+Lemma~\ref{lem:ladder-subst} divided by $\sqrt{1-\eta_N}$.
+(Formalised as \texttt{GHProof.Ladder.ladder\_ineq\_chain}.)
+\end{proof}
+
+\begin{theorem}[Ladder $B_1\Rightarrow S$]\label{thm:ladder}
+Assume $B_1(A)$ for some $A>0$, with constants $C$ and $N_0$. Then Hypothesis $S$ holds
+with the explicit admissible function
+\begin{equation}\label{eq:h-choice}
+h(N)=\frac{S(N)(\log N)^A}{2C} .
+\end{equation}
+More precisely, for all even $N\ge N_0$ one has $h(N)\to\infty$,
+$\eta_N\le1/4$, and
+\begin{equation}\label{eq:ladder-threshold}
+\norm{T_N}\;\le\;C(\log N)^{-A}\;\le\;\frac{S(N)}{2h(N)\sqrt{1-\eta_N}},
+\end{equation}
+which by the dictionary \eqref{eq:dictionary-S} is exactly $S(N;h)$.
+\end{theorem}
+
+\begin{proof}
+Lemmas~\ref{lem:ladder-h}, \ref{lem:ladder-eta-small} verify the requirements on $h$ in
+Definition~\ref{def:S}; Lemma~\ref{lem:ladder-chain} is \eqref{eq:ladder-threshold}; the
+dictionary \eqref{eq:dictionary-S} converts the norm bound into the zero-avoidance
+assertion. (Formalised as \texttt{GHProof.Ladder.ladder\_core}.)
+\end{proof}
+
+Two structural remarks. First, the proof consumes nothing but (a) the two-sided bounds
+$2C_2\le S(N)\ll\log\log N$, and (b) the dictionary \eqref{eq:dictionary-S}; no sieve
+theory, no cancellation, and no analysis beyond the dictionary is used. Second, the choice
+\eqref{eq:h-choice} comes nowhere near saturating the $\eta_N\le1/4$ constraint
+($\eta_N\to0$); the constraint $h(N)\le\tfrac12\sqrt{NS(N)}(\log N)^{-3/2}$ is satisfied
+with enormous room, since $h(N)\ll(\log N)^{A+1}\ll\sqrt N$.
+
+\subsection{The conditional Goldbach corollary}\label{sec:ladder-goldbach}
+\begin{corollary}\label{thm:goldbach-conditional}
+Assume $B_1(A)$ for some $A>0$, together with $\mathrm{GRH}(N)$ for all even
+$N\ge N_0$. Then $G(N)\sim c_\varphi S(N)$ for all sufficiently large even $N$, and
+\eqref{eq:rep-count} holds. If, moreover, the bound $\norm{T_N}\le C(\log N)^{-A}$ holds
+\emph{effectively} (with explicit $C,N_0$) and the currently open effective threshold
+$N_S\le 4\times10^{18}$ of Theorem~\ref{thm:goldbach-S} holds, then binary Goldbach
+follows.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:ladder}, $B_1(A)$ implies $S(N;h)$ with $h$ as in
+\eqref{eq:h-choice}; Theorem~\ref{thm:goldbach-S} then gives
+$G(N)=c_\varphi S(N)+O_\varphi(S(N)/h(N))$ with $S(N)/h(N)\ll(\log N)^{-A}$, and the
+effective clause \cite[Prop.~4.1]{zeng2026conditional} closes the finite range. The
+effective threshold $N_S\le4\times10^{18}$ is recorded as the (documented)
+statement-only declaration \texttt{GHProof.Ladder.EffectiveThresholdOK}.
+\end{proof}
+
+\subsection{Relation to the GRH baseline and to the truncated operator}
+\label{sec:ladder-remarks}
+The ladder is insensitive to the size of the constant $C$: only the exponent $A>0$
+matters. Comparing with \eqref{eq:GRH-eta}--\eqref{eq:gain}, the hypothesis $S$ delivered
+by the ladder is strictly stronger than the $S$ implied by $\mathrm{GRH}(N)$ alone for
+\emph{every} $A>0$, since
+\[
+\frac{h(N)}{h^{\mathrm{GRH}}(N)}
+\;\asymp\;\frac{S(N)(\log N)^A}{2C}\cdot\frac{(\log N)^2}{S(N)}
+=\frac{(\log N)^{A+2}}{2C}\;\to\;\infty .
+\]
+This is the precise sense in which $B_1$ is a genuine spectral hypothesis.
+
+For the rest of the paper (Sections \ref{sec:rigidity}--\ref{sec:gap}) we work with the
+\emph{truncated} operator at fixed height $T$; squarefreeness of $N$ is assumed there,
+because the orthogonality \eqref{eq:odd-orth} on which the E1--E6 chain rests is
+specific to the odd-character family of squarefree even moduli. The equivalence theorem
+(Theorem~\ref{thm:main}) connects the point-value rigidity $R^{\sharp}(A)$ to
+$B_1^{(T)}(A)$. The proved implications assemble as follows:
+\[
+B_1(A)\;\Longrightarrow\;B_1^{(T)}(A)\;(\text{compression})
+\;\Longrightarrow\;R^{\flat}(A)\;(c=0)
+\quad\text{and}\quad
+R^{\sharp}(A)\;(c=0)\;\Longrightarrow\;B_1^{(T)}(A),
+\]
+together with the trivial restrictions $R^{\sharp}(A)\Rightarrow R^{\flat}(A)
+\Rightarrow R(A)$. Two bridges are currently \emph{open} and are stated explicitly in
+Remark~\ref{rem:bridges} and Section~\ref{sec:future}: (i) the grid-to-continuous
+bridge $R^{\flat}(A)\Rightarrow R^{\sharp}(A)$ (equivalently the diagonal-to-full-window
+bridge $R(A)\Rightarrow R^{\sharp}(A)$), and (ii) the height extension
+$B_1^{(T)}(A)\Rightarrow B_1(A)$, whose cost in a growing window is quantified in
+Remark~\ref{rem:height} ($o(1)$ in the exponent for any $T(N)=(\log N)^{O(1)}$, but
+which is not proved here).

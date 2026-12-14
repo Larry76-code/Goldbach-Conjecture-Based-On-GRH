@@ -1,0 +1,114 @@
+%! ----------------------------------------------------------------------
+\section{Proof details for E1--E6}\label{app:e1e6}
+This appendix collects the detailed derivations behind Section~\ref{sec:equivalence}.
+
+\subsection{E1: orthogonality, term by term}
+The odd-character orthogonality \eqref{eq:odd-orth} is the projection
+$\frac{2}{\varphi}\sum_{\chi\in X_N^-}\chi(n)\bar\chi(m)
+=\mathbf1_{n\equiv m}-\mathbf1_{n\equiv-m}$ of the full relation
+$\sum_{\chi\bmod N}\chi(n)\bar\chi(m)=\varphi(N)\mathbf1_{n\equiv m}$
+\cite{mathlib2020}, valid for $(nm,N)=1$; the $\Lambda$-weights kill the terms with
+$(n,N)>1$. Expanding the Dirichlet series of both logarithmic derivatives:
+\[
+P_N(s,z)=\frac{2}{\varphi}\sum_\chi\Bigl(\sum_n\frac{\Lambda(n)\chi(n)}{n^{1/2+s}}\Bigr)
+\Bigl(\sum_m\frac{\Lambda(m)\bar\chi(m)}{m^{1/2+z}}\Bigr)
+=\sum_{n,m}\Lambda(n)\Lambda(m)(\mathbf1_{n\equiv m}-\mathbf1_{n\equiv-m})
+n^{-1/2-s}m^{-1/2-z},
+\]
+which splits into $n=m$ (the diagonal $D_N(s+z)$), $n\equiv m$, $n\ne m$ (the shift sum
+$\mathcal S_N^{(\neq)}$), and $n\equiv-m$ (the mirror $-M_N$). The numerical check on the
+full odd family (2880 characters at $N=30030$) of the unnormalised orthogonality agrees
+to $4.5\times10^{-16}$.
+
+\subsection{E2: folding the Hadamard sum}
+For $\chi$ odd, $\kappa=1$:
+\[
+\frac{L'}{L}(s,\chi)=B_\chi(s)+\sum_\rho\Bigl(\frac{1}{s-\rho}+\frac{1}{\rho}\Bigr),
+\qquad
+B_\chi(s)=b(\chi)-\frac12\log\frac q\pi-\frac12\frac{\Gamma'}{\Gamma}\Bigl(\frac{s+1}{2}\Bigr),
+\]
+with the sum over symmetric pairs $\rho\leftrightarrow1-\bar\rho$; defining
+$C_\chi=\sum_\rho1/\rho$ by evaluation at $s=\tfrac12$ (a finite definition) and
+$\widetilde B_\chi=B_\chi+C_\chi$ folds the sum to
+$(L'/L)(\tfrac12+s,\chi)=\widetilde B_\chi(\tfrac12+s)+\sum_\gamma u_s(\gamma)$ under
+$\mathrm{GRH}$. On $\bfW$ the estimate
+$|\widetilde B_\chi(\tfrac12+s)|\ll\log(q(2+|s|))$ follows from the standard
+Stirling expansion of $(\Gamma'/\Gamma)$ and $b(\chi)=O(1)$; the series $\sum_\gamma
+u_s(\gamma)$ converges (Hadamard pairing) and is at distance $\ge\alpha_N$ from its
+poles on the lines $\sigma\in\{\alpha_N,\beta\}$.
+
+\subsection{E3: diagonal identity, term by term}
+\begin{align*}
+\frac{2}{\varphi}\sum_\chi\Bigl|\frac{L'}{L}(\tfrac12+s_0,\chi)\Bigr|^2
+&=\frac{2}{\varphi}\sum_\chi\frac{L'}{L}(\tfrac12+s_0,\chi)
+\frac{L'}{L}(\tfrac12+\bar s_0,\bar\chi)
+=P_N(s_0,\bar s_0)\\
+&=E_N(s_0,\bar s_0)+D_N(s_0+\bar s_0)+K_N(s_0,\bar s_0)
+=E_N(s_0,\bar s_0)+D_N(2\sigma_0)+K_N(s_0,\bar s_0).
+\end{align*}
+The identity is definitional; the certified numerical instances are listed in
+Appendix~\ref{app:anchors}. The $N=30030$ values
+$D_N(0.2)=21.864422531328$, $K_N=-4.932299041115$ supersede earlier truncated
+computations.
+
+\subsection{E4: the basis computation}
+For the arc $I_j$ of length $\Delta s_j=\Delta t$ centred at the grid point $s_j$, the
+functions $\hat e_j=e_j|1+s_j|/\sqrt{\Delta t}$ are an orthonormal system of
+$L^2(\Gamma_N(T),d\mu)$ to leading order. The kernel computation:
+\begin{align*}
+\langle\hat e_j,T\hat e_k\rangle
+&=\iint E_N(s,\bar z)\,\hat e_k(z)\,\overline{\hat e_j(s)}\,d\mu(z)\,d\mu(s)\\
+&=\frac{|1+s_j||1+s_k|}{\Delta t}\iint E_N(s,\bar z)\,e_j(s)e_k(z)\,
+\frac{|ds||dz|}{(1+s)(1+\bar z)|1+s|^2|1+z|^2}\\
+&=E_N(s_j,\bar s_k)\,\frac{\sqrt{\Delta s_j\Delta s_k}}{|1+s_j||1+s_k|}\bigl(1+O(\Delta t)\bigr),
+\end{align*}
+the phases $(1+s_j)(1+\bar s_k)$ affecting only the argument. Cauchy--Schwarz yields
+$|E_N(s_j,\bar s_k)|\le\norm T\,|1+s_j||1+s_k|/\sqrt{\Delta s_j\Delta s_k}$, and
+$|1+s|^2=(1+\sigma)^2+t^2\le(9/8)^2+T^2$ on $\Gamma_N(T)$. The two $O(\Delta t)$
+corrections in the derivation (the normalisation $\norm{\hat e_j}=1+O(\Delta t)$ and the
+arc-average versus centre-point evaluation) are absorbed into a factor $(1+O(1/T))$:
+the certified constant $1601.265625$ certifies the geometric factor
+$((9/8)^2+T^2)/\Delta t$ exactly, and the full forward constant is
+$F\,(\log N)^{O(1)}(1+O(1/T))$ (Remark~\ref{rem:bridges}).
+
+\subsection{E5: the double-sum expansion, term by term}
+\begin{align*}
+P_N(s,\bar z)={}&\frac{2}{\varphi}\sum_\chi
+\Bigl[\widetilde B_\chi(\tfrac12+s)+\sum_\gamma u_s(\gamma)\Bigr]
+\Bigl[\widetilde B_{\bar\chi}(\tfrac12+\bar z)+\sum_{\gamma'}\bar u_z(\gamma')\Bigr]\\
+={}&\frac{2}{\varphi}\sum_\chi\sum_{\gamma,\gamma'}u_s(\gamma)\bar u_z(\gamma')
++\frac{2}{\varphi}\sum_\chi\Bigl[
+\widetilde B_\chi(\tfrac12+s)\sum_{\gamma'}\bar u_z(\gamma')\\
+&\qquad+\widetilde B_{\bar\chi}(\tfrac12+\bar z)\sum_\gamma u_s(\gamma)
++\widetilde B_\chi(\tfrac12+s)\widetilde B_{\bar\chi}(\tfrac12+\bar z)\Bigr],
+\end{align*}
+where $\bar u_z(\gamma')=\overline{u_z(\gamma')}=1/(\bar z+i\gamma')$ and $\gamma'$ runs
+over the zeros of $L(\cdot,\bar\chi)$ at heights $-\gamma'$. Subtracting
+$D_N(s+\bar z)$ and $K_N(s,\bar z)$ gives \eqref{eq:E5} with the expectation term
+\eqref{eq:E5-E}, term by term with zero residual. The diagonal evaluation
+$s=\bar z=s_0$ yields $\Reop u_{s_0}(\gamma)=\sigma_0/(\sigma_0^2+(t_0-\gamma)^2)
+=w(\gamma)$, so the diagonal of the pair sum is exactly
+$\mathrm{Pair}_N(t_0)$ of \eqref{eq:pairsum}.
+
+\subsection{E6: the two composition routes}
+\emph{Symmetric Schur route.} $A_1=\sup_s\int|K(s,z)|d\mu(z)
+=\sup_s|1+s|^{-1}\int|E_N(s,\bar z)||dz|/|1+z|
+\le C_1(\log N)^{-A}\mu_1/(1+\alpha_N)$ and symmetrically $A_2\le$ the same bound, so
+$\norm{T_N^{(T)}}\le\sqrt{A_1A_2}\le C_1(\log N)^{-A}\mu_1/(1+\alpha_N)$; for the
+self-adjoint $T_N$ this equals the bound by the $\infty\to\infty$ norm.
+\emph{Riesz--Thorin route (no self-adjointness).}
+$\norm T_2\le\sqrt{\norm T_1\norm T_\infty}$ with
+$\norm T_\infty\le C_1(\log N)^{-A}\mu_1/(1+\alpha_N)$ and
+$\norm T_1=\sup_z\int|K(s,z)|d\mu(s)
+\le C_1(\log N)^{-A}\sqrt{(1+\beta)^2+T^2}\,\mu_3$,
+$\mu_3=\sum_{\sigma\in\{\alpha_N,\beta\}}\frac{2T}{(1+\sigma)^2\sqrt{(1+\sigma)^2+T^2}}$,
+hence $\norm{T_N^{(T)}}\le C_1(\log N)^{-A}
+\sqrt{\sqrt{(1+\beta)^2+T^2}\,\mu_3\,\mu_1/(1+\alpha_N)}
+=C_1S_N^{(\mathrm{fb})}(T)(\log N)^{-A}$. Both routes have exponent shift $c=0$.
+
+\subsection{The smeared variant ($c=1$)}
+If $R(A)$ is stated only for $\sigma_0$-bumps (quadratic forms
+$\int\int E_N(s,\bar z)\varphi_t(s)\bar\varphi_t(z)$ over a $t$-grid of spacing
+$\sigma_0$), then recovering the point values $E_N(s_j,\bar s_k)$ requires the covering
+number $2T/\sigma_0=2T\log N$ of bumps, i.e.\ exponent shift $c=1$; hence the
+point-value formulation of $R(A)$ is the canonical one.

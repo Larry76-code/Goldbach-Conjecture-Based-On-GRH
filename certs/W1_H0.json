@@ -1,0 +1,40 @@
+{
+ "description": "Explicit constants of the fixed-h relative bound W1 (Appendix E).",
+ "weight": "phi(u)=c0*exp(-1/((u-1/3)(2/3-u))) on [1/3,2/3], c0 normalises int phi du = 1",
+ "convention": "Phi(u)=sqrt(u)*phi(u), V(u)=Phi(u)-u*Phi_prime(u)=sqrt(u)*(phi(u)/2-u*phi_prime(u)); C_Q=(e^2/2pi)*int |V(u)|^2 du/u; H0=2*C_Q/c_phi; c=1/(sqrt(3)*H0)",
+ "method": "rigorous adaptive quadrature in Arb after t=atanh(6u-3); explicit tail bounds; independently recomputed at 512 bits (W1_H0_recheck512.json) and with mpmath",
+ "entries": [
+  {
+   "name": "c_phi",
+   "mid": "14.79702970925636208571185250464774126232907840823466158408577147654394193908",
+   "rad": "1.998982070541036417672326310235231293504406222907531298666000359651693206592e-48",
+   "precision": 256,
+   "contains": true,
+   "recheck_ok": true
+  },
+  {
+   "name": "C_Q",
+   "mid": "5901.884675645482585222511534570087773542978765240201528390449443016022366685",
+   "rad": "8.830506954430524746912287243070913772814870293538451252759035116134820635713e-48",
+   "precision": 256,
+   "contains": true,
+   "recheck_ok": true
+  },
+  {
+   "name": "H0",
+   "mid": "797.7120802769662154057164156195375333651894128134649616886223837496409813269",
+   "rad": "1.089609067675668177366057977144890659312900714136663946733111962565777581813e-46",
+   "precision": 256,
+   "contains": true,
+   "recheck_ok": true
+  },
+  {
+   "name": "c",
+   "mid": "0.0007237577109139043380747350859527249268850362849093179434197473397351653667084",
+   "rad": "9.886085827487945084401406320352386264319622121562080460459289417565675319463e-53",
+   "precision": 256,
+   "contains": true,
+   "recheck_ok": true
+  }
+ ]
+}

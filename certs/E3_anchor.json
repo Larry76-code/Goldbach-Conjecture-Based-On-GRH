@@ -1,0 +1,41 @@
+{
+ "at": "2026-11-27T05:24:58.696Z",
+ "entries": {
+  "e3_N210": {
+   "expr": "abs(8.304192278782 - (22.524919995025 - 12.373047816634 - 1.847679899609))",
+   "mid": 0,
+   "rad": 2.6885134959957573e-76,
+   "contains": true,
+   "method": "flint-arb",
+   "precision": 256,
+   "recheck_passed": true
+  },
+  "e3_N2310": {
+   "expr": "abs(13.283471983323 - (22.182038116993 - 7.962808044516 - 0.935758089153))",
+   "mid": 1e-12,
+   "rad": 2.0113352370744385e-29,
+   "contains": true,
+   "method": "flint-arb",
+   "precision": 256,
+   "recheck_passed": true
+  },
+  "e3_N30030": {
+   "expr": "abs(17.055281225454 - (21.864422531328 - 4.932299041115 + 0.123157735242))",
+   "mid": 1e-12,
+   "rad": 2.0113352370744385e-29,
+   "contains": true,
+   "method": "flint-arb",
+   "precision": 256,
+   "recheck_passed": true
+  },
+  "e3_N510510": {
+   "expr": "abs(18.681171275652 - (21.587241689004 - 2.876489229119 - 0.029581184232))",
+   "mid": 1e-12,
+   "rad": 2.0113352370744385e-29,
+   "contains": true,
+   "method": "flint-arb",
+   "precision": 256,
+   "recheck_passed": true
+  }
+ }
+}

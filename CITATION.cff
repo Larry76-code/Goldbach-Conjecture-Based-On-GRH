@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite the accompanying paper."
+title: "GHProof: machine-checked reductions for the binary Goldbach problem"
+abstract: "Lean 4 formalization and interval certificates accompanying the paper 'Zero-Pair Rigidity for Dirichlet L-Functions: the Reduction Ladder from Hypothesis S to R(A) and Binary Goldbach'."
+authors:
+  - name: "The GH-Proof Project"
+version: "0.1.0"
+date-released: "2026-12-14"
+license: Apache-2.0
+type: software
+repository-code: "https://github.com/Larry76-code/Goldbach-Conjecture-Based-On-GRH"

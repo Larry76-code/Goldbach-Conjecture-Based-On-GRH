@@ -1,0 +1,28 @@
+{
+ "id": "ratio_newton_k2_30030",
+ "probe": true,
+ "expression": "0.05287606328148027**2/(11298.627025*0.00535188952006173)",
+ "threshold": 1.5,
+ "cert": {
+  "ok": true,
+  "mid": 4.623654936015273e-05,
+  "rad": 1.823312624546102e-21,
+  "contains": true,
+  "method": "flint-arb",
+  "precision": 256,
+  "budget_ms": 60000,
+  "expression": "0.05287606328148027**2/(11298.627025*0.00535188952006173)",
+  "at": "2026-11-27T05:38:47.291Z"
+ },
+ "recheck": {
+  "ok": true,
+  "passed": true,
+  "mid": 4.623654936015273e-05,
+  "rad": 1.823312624546102e-21,
+  "delta": 0,
+  "method": "flint-arb",
+  "reason": "recomputed interval (precision 512) contains the certified mid: delta=0 <= 3.646625249092204e-21",
+  "at": "2026-11-27T05:38:47.472Z"
+ },
+ "verdict": "PASS: ratio << 1.5"
+}

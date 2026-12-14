@@ -1,0 +1,61 @@
+{
+ "at": "2026-11-27T05:31:07.534Z",
+ "C1": "R(A) hypothesis constant, supplied externally => Cprime in [C1^lo * S^lo, C1^hi * S^hi]",
+ "bounds": [
+  {
+   "name": "S_lo_sharp_selfadj_N30030_T40",
+   "expr": "2*(log(40/(1+1/log(30030)) + sqrt((40/(1+1/log(30030)))**2 + 1)) + log(40/(9/8) + sqrt((40/(9/8))**2 + 1)))/(1+1/log(30030))",
+   "mid": 15.595500342137951,
+   "rad": 4.676399609871194e-16,
+   "contains": true,
+   "method": "flint-arb",
+   "recheck_ok": true,
+   "recheck_passed": true,
+   "recheck_delta": 0
+  },
+  {
+   "name": "S_hi_universal_4asinh40",
+   "expr": "4*log(40 + sqrt(40**2 + 1))",
+   "mid": 17.528731392261992,
+   "rad": 9.435790768974156e-16,
+   "contains": true,
+   "method": "flint-arb",
+   "recheck_ok": true,
+   "recheck_passed": true,
+   "recheck_delta": 0
+  },
+  {
+   "name": "S_lo_sharp_selfadj_N510510_T40",
+   "expr": "2*(log(40/(1+1/log(510510)) + sqrt((40/(1+1/log(510510)))**2 + 1)) + log(40/(9/8) + sqrt((40/(9/8))**2 + 1)))/(1+1/log(510510))",
+   "mid": 15.934276254006773,
+   "rad": 8.543406600871877e-16,
+   "contains": true,
+   "method": "flint-arb",
+   "recheck_ok": true,
+   "recheck_passed": true,
+   "recheck_delta": 0
+  },
+  {
+   "name": "S_fallback_N30030_T40",
+   "expr": "sqrt(sqrt((9/8)**2 + 40**2) * (2*40*(1/((1+1/log(30030))**2)/sqrt((1+1/log(30030))**2 + 40**2) + 1/((9/8)**2)/sqrt((9/8)**2 + 40**2))) * (2*(log(40/(1+1/log(30030)) + sqrt((40/(1+1/log(30030)))**2 + 1)) + log(40/(9/8) + sqrt((40/(9/8))**2 + 1)))) / (1+1/log(30030)))",
+   "mid": 44.973064780746505,
+   "rad": 6.883035903479907e-16,
+   "contains": true,
+   "method": "flint-arb",
+   "recheck_ok": true,
+   "recheck_passed": true,
+   "recheck_delta": 0
+  },
+  {
+   "name": "S_fallback_N510510_T40",
+   "expr": "sqrt(sqrt((9/8)**2 + 40**2) * (2*40*(1/((1+1/log(510510))**2)/sqrt((1+1/log(510510))**2 + 40**2) + 1/((9/8)**2)/sqrt((9/8)**2 + 40**2))) * (2*(log(40/(1+1/log(510510)) + sqrt((40/(1+1/log(510510)))**2 + 1)) + log(40/(9/8) + sqrt((40/(9/8))**2 + 1)))) / (1+1/log(510510)))",
+   "mid": 45.91397281305097,
+   "rad": 1.415046519428862e-15,
+   "contains": true,
+   "method": "flint-arb",
+   "recheck_ok": true,
+   "recheck_passed": true,
+   "recheck_delta": 0
+  }
+ ]
+}

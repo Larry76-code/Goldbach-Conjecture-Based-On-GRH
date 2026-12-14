@@ -1,0 +1,33 @@
+%! ----------------------------------------------------------------------
+\section{Reproduction commands}\label{app:repro}
+
+\subsection{Lean library}
+The companion Lean library of Section~\ref{sec:verification} is available at
+\url{https://github.com/Larry76-code/Goldbach-Conjecture-Based-On-GRH}.
+Toolchain: Lean \texttt{v4.37.0-rc1} (\texttt{lean-toolchain}); mathlib pinned at
+commit \texttt{31ce06ea}\ldots (\texttt{lakefile.toml}). From the repository root:
+{\small\begin{verbatim}
+make                 # cache download + build + axiom audit + cert audit
+bash scripts/verify.sh    # same stages, scripted
+scripts/verify.ps1        # PowerShell variant
+python scripts/verify_build.py --log build.log        # axiom audit
+python scripts/verify_certs.py        # certificate audit (201 checks / 30 files)
+python scripts/w1_constants.py        # recompute the W1 constants (requires python-flint)
+\end{verbatim}}
+The reference build record is \texttt{BUILD.md}. The module list is
+\texttt{GHProof.Ladder}, \texttt{E1E6}, \texttt{FiniteCore}, \texttt{BlockIdentity},
+\texttt{Newton}, \texttt{Compression}, \texttt{CycleClasses},
+\texttt{PositiveSublemmas}, \texttt{CrossMap}, \texttt{Reduction},
+\texttt{Statement}, \texttt{PairedExplicit}, \texttt{WeilIdentity},
+\texttt{PSD}, \texttt{W1Sufficiency}, \texttt{W1Spec}, plus the root module.
+
+\subsection{Numerical anchors}
+From the repository root:
+\begin{verbatim}
+PYTHONUTF8=1 python scripts/anchor_base.py --check
+\end{verbatim}
+recomputes the anchor base of Appendix~\ref{app:anchors} (mpmath, 50-digit precision,
+Hurwitz zeta / FFT / M\"obius paths). The interval certificates are validated by
+\texttt{scripts/verify\_certs.py}; the explicit constants of Appendix~\ref{app:w1} are
+additionally recomputed by \texttt{scripts/w1\_constants.py}.
+

@@ -1,0 +1,47 @@
+%! ----------------------------------------------------------------------
+\section{Table of symbols}\label{app:symbols}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l l@{}}
+\toprule
+Symbol & meaning \\
+\midrule
+$N$ & squarefree even integer, $N\ge6$; ``all $N$'' = all such $N$ \\
+$\varphi$ & Euler's totient \\
+$X_N^-$ & odd Dirichlet characters mod $N$; $|X_N^-|=\varphi(N)/2$ \\
+$S(N)$ & singular series $2C_2\prod_{p\mid N,p>2}(p-1)/(p-2)$; $2C_2\le S(N)\ll\log\log N$ \\
+$\delta_N$ & $\sqrt{S(N)/N}(\log N)^{3/2}$ \\
+$h,\eta_N$ & admissible parameter; $\eta_N=h^2(\log N)^3/(NS(N))\le1/4$ \\
+$\alpha_N,\beta$ & $1/\log N$, $1/8$ \\
+$S_N,\Gamma_N$ & Hardy strip; two boundary lines $\{\alpha_N,\beta\}+i\RR$ \\
+$\Gamma_N(T)$ & $\Gamma_N\cap\{|t|\le T\}$; $T=40$ (also $20,60,160$ probes); $\Delta t=1$ \\
+$d\mu$ & $|ds|/|1+s|^2$ on $\Gamma_N(T)$ \\
+$\mu_1,\mu_3$ & $\int_{\Gamma_N(T)}|dz|/|1+z|$, $\int_{\Gamma_N(T)}|dz|/|1+z|^3$ \\
+$s_0,\sigma_0,t_0$ & $\tfrac12+\sigma_0+it_0$, $\sigma_0=1/\log N$, $t_0\in[0,T]$ \\
+$u_s(\gamma)$, $w(\gamma)$ & Cauchy kernel $1/(s-i\gamma)$; Poisson weight $\sigma_0/(\sigma_0^2+(t_0-\gamma)^2)$ \\
+$P_N,D_N,K_N$ & family kernel, diagonal, continued model \\
+$E_N$ & residual $P_N-D_N-K_N$ \\
+$T_N$, $T_N^{(T)}$ & Hardy operator; truncated operator on $L^2(\Gamma_N(T),d\mu)$ \\
+$B_1(A)$, $B_1^{(T)}(A)$ & $\norm{T_N}\le C(\log N)^{-A}$; truncated version \\
+$W_1$, $W_2$ & fixed-$h$ relative bound; single quadratic-form bound (Appendix~\ref{app:w1}) \\
+$C_Q$, $H_0$, $c$ & $\frac{e^2}{2\pi}\int_0^\infty|V|^2du/u$ with $\Phi=\sqrt u\varphi$; $2C_Q/c_\varphi$; $1/(\sqrt3H_0)$ (Appendix~\ref{app:w1}) \\
+$R(A)$, $R_{\max}(A)$ & zero-pair rigidity (diagonal family average $Q_2$; per-$\chi$ $Q_1$) \\
+$R^{\sharp}(A)$, $R^{\flat}(A)$ & continuous point-value form on $\Gamma_N(T)^2$; unit-grid form on $\Gamma_N^{\sharp}(T)^2$ \\
+$B_\chi,C_\chi,\widetilde B_\chi$ & archimedean term; $\sum_\rho1/\rho$; $B_\chi+C_\chi$ \\
+$P_{0,\chi},P_{1,\chi},K_\chi,X_\chi$ & linear statistic; its skew part; exact kernel; gauge shift \\
+$\mathrm{Pair}_N,\Wb_N,\Varop_N$ & family pair sum; family mean; family variance \\
+$E^{\mathrm{exact}},\widetilde E_N$ & six-piece expectation; gauge-shifted expectation \\
+$\mathcal D_\chi(s),W_\chi,R_\chi$ & zero disc (radius $7/2$); principal part; remainder \\
+$\mathrm{hDist},H_B$ & window distance hypothesis; window RH; $\mathrm{hDist}\Longleftarrow H_B\Longleftarrow\mathrm{GRH}$ \\
+$C_B$ & absolute constant of Theorem~\ref{thm:B2} \\
+$F$ & certified geometric forward factor $((9/8)^2+T^2)/\Delta t=1601.265625$; the full forward constant is $F(1+O(1/T))$ \\
+$S_N(T)$ & reverse constant $\mu_1/(1+\alpha_N)\le4\asinh T$ \\
+$C'$ & $C_1S_N(T)$ \\
+$C_{\mathrm{abs}}(N)$ & $(\varphi/4)[13.182135+827.649/\sqrt N]^2$ \\
+$\widehat h(\xi)$ & $\pi e^{-2\pi\sigma_0|\xi|}e^{-2\pi it_0\xi}$ \\
+$\widetilde D,\widetilde S_1,\widetilde M,\widetilde T^\pm$ & diagonal; Type-I; mirror; Type-II family objects \\
+$\Lambda$ & Fourier support parameter of the rate layer ($4+2A$) \\
+\bottomrule
+\end{tabular}
+\end{center}

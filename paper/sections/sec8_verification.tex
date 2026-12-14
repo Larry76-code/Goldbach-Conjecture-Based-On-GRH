@@ -1,0 +1,95 @@
+%! ----------------------------------------------------------------------
+\section{Machine verification and certificates}\label{sec:verification}
+
+\subsection{The companion Lean library \texttt{GHProof}}\label{sec:lean}
+The algebraic and finite-dimensional layer of this paper is formalised in a companion
+Lean~4 library, \texttt{GHProof}, built on mathlib \cite{mathlib2020}
+(the repository is available at \url{https://github.com/Larry76-code/Goldbach-Conjecture-Based-On-GRH}). The library consists of sixteen modules plus
+the root module:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{4.6cm} p{9.6cm}@{}}
+\toprule
+Module & content \\
+\midrule
+\texttt{GHProof.Ladder} & the ladder $B_1\Rightarrow S$: $\eta$-substitution, $h>0$,
+$1/\sqrt{1-\eta}\ge1$, threshold substitution, inequality chain, \texttt{ladder\_core} \\
+\texttt{GHProof.E1E6} & E1--E6 algebraic core: odd orthogonality, partial-fraction
+rearrangement, $T_N=P_N-D_N-K_N$ identities, Rayleigh/Gram core, $C'$, the $c=0$ map
+\texttt{RAmap} \\
+\texttt{GHProof.FiniteCore} & finite geometric synthesis $\sum_{j<j'}|Q|\le
+\tfrac12[(\sum\sqrt Q)^2-\sum Q]$, square-sum identities, $C_{\mathrm{abs}}$
+positivity/monotonicity, phase norm $|n^{-it}|=1$ \\
+\texttt{GHProof.BlockIdentity} & block objects $P,D,M$ and the identity $P=D-M$
+(\emph{statement-only module}, documented) \\
+\texttt{GHProof.Newton} & Newton equivalence of elementary-symmetric spectra \\
+\texttt{GHProof.Compression} & Schatten compression; the Hilbert--Schmidt ($p=2$) case
+is formalised, general Schatten-$p$ is recorded as a statement \\
+\texttt{GHProof.CycleClasses} & cyclic-class classification of the fourth-moment trace \\
+\texttt{GHProof.PositiveSublemmas} & positive sublemmas on the $D$-side \\
+\texttt{GHProof.CrossMap} & the equivalence bridge: $B_1$-quantifier calibration,
+$R(A)\Rightarrow B_1$ (conditional on the E4 bridge; unconditional statement recorded),
+$\widetilde E=\Wb^2+\Varop-T_N$, Weil main identities, E3 anchor numerals,
+$R(A)$ monotonicity and $\max$-reduction \\
+\texttt{GHProof.Reduction}, \texttt{.Statement}, \texttt{.PairedExplicit},
+\texttt{.WeilIdentity}, \texttt{.PSD} & the integrated finite cores of E1--E6 and of the
+quantitative gap: PSD/Gram lemmas, paired-window decomposition and cross bounds, finite
+discrete Weil identity, variance identities, Lemma D \\
+\texttt{GHProof.W1Sufficiency} & the fixed-$h$ relative bound $W_1$: the norm chain
+$G=cS-\langle T_Nv_N,v_N\rangle\ge(1-1/(2\sqrt3))cS$, and the fixed-$h$ dictionary \\
+\texttt{GHProof.W1Spec} & abstract statements of $W_1$, $W_2$ and $S$; $W_2\Rightarrow G>0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Build.} The toolchain is Lean \texttt{v4.37.0-rc1} (pinned by
+\texttt{lean-toolchain}) with mathlib pinned to commit \texttt{31ce06ea}\ldots (the full hash is
+recorded in \texttt{lakefile.toml}; official GitHub source). The reference build record (\texttt{BUILD.md} in the
+repository) reports: all sixteen modules compile with \texttt{exit=0} (checked module by module;
+sequential build to bound memory; \texttt{make build-parallel} is available).
+
+\textbf{Axiom audit.} The sources contain 185 \texttt{\#print axioms} commands; the audit
+yields 184 axiom reports, every one listing only
+\texttt{propext}, \texttt{Classical.choice}/\texttt{choice} and \texttt{Quot.sound}; the
+string \texttt{sorryAx} occurs zero times; and no source file
+(after stripping comments) contains a \texttt{sorry}, \texttt{admit},
+\texttt{native\_decide}, \texttt{implemented\_by}, \texttt{unsafe}, \texttt{axiom} or
+\texttt{opaque} declaration (\texttt{scripts/verify\_build.py --log build.log}).
+
+\textbf{Statement-only declarations (documented, complete list).} The following are
+explicitly recorded as statements rather than proofs:
+\texttt{EffectiveThresholdOK} (Ladder: the effective clause $N_S\le4\times10^{18}$);
+\texttt{ZeroPairRigidity}, \texttt{TnNormBound}, \texttt{E6Sufficiency} (E1E6: the
+analytic hooks of E5/E6); the D--M/PSD/$\alpha=0$ chain and the diagonal-bound statements
+(FiniteCore); the five statements of BlockIdentity (odd orthogonality, $P$-expansion,
+block identity, $K_N$ collapse); the six Newton statements; the Schatten-$p$ statements
+and \texttt{frobenius\_submatrix\_sq\_le\_stmt} (Compression);
+\texttt{P1aTypeBound} (PositiveSublemmas); \texttt{ra\_implies\_b1\_statement} and its
+shifted form (CrossMap). This matches the honesty boundary of Section~\ref{sec:intro-honesty}:
+the analytic inputs (partial fractions of $L(s,\chi)$, contour identities, the explicit
+formula) are cited from the literature or recorded as assumptions; the
+finite-dimensional and algebraic deductions are proved in Lean.
+
+\subsection{Certificates}\label{sec:certs}
+All numerical constants used in the paper are enclosed by interval certificates in the
+repository directory \texttt{certs/}: 30 certificate files (flint-arb intervals of
+precision 128 bits or higher, plus mpmath cross-checks), audited by
+\texttt{scripts/verify\_certs.py}, which reports \texttt{ALL CERTIFICATES PASS}
+(201 checks over 30 files; \texttt{flint=True, mpmath=True}). The certificates are
+produced by \texttt{gh\_arb\_certify} and independently recomputed by
+\texttt{gh\_arb\_recheck} (interval arithmetic, \cite{johansson2013rigorous}); the
+certified values used in the body are collected in Appendices~\ref{app:anchors} and~\ref{app:w1}. The
+arithmetic identities of E3 were additionally recomputed by three independent mpmath
+implementations (Hurwitz zeta + fast Fourier transform summation, $50$-digit precision),
+agreeing with the stepwise computations to $\le5\times10^{-13}$.
+
+\subsection{One-command verification}\label{sec:repro}
+From the repository root, \texttt{make} performs the complete pipeline: it downloads
+the mathlib cache (\texttt{lake exe cache get}), builds all sixteen modules
+sequentially, and then runs the axiom audit and the certificate audit; equivalently
+\texttt{bash scripts/verify.sh} (or PowerShell \texttt{scripts/verify.ps1}) runs the
+same stages. The numerical anchors of
+Appendix~\ref{app:anchors} reproduce with
+\texttt{PYTHONUTF8=1 <python> scripts/anchor\_base.py --check} from the project
+root (see Appendix~\ref{app:repro} for the full command list).

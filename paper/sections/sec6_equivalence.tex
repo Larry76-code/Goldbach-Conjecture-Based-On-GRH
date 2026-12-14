@@ -1,0 +1,453 @@
+%! ----------------------------------------------------------------------
+\section{The equivalence $B_1\Longleftrightarrow R(A)$: the six steps E1--E6}
+\label{sec:equivalence}
+
+\subsection{Overview}\label{sec:overview}
+This section proves the main equivalence of the paper. The route runs through six steps:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}c l@{}}
+\toprule
+Step & content \\
+\midrule
+E1 & object identity: odd-character orthogonality, $P_N=D_N-M_N+\mathcal S_N^{(\neq)}$ \\
+E2 & Hadamard partial fractions for $(L'/L)(\tfrac12+s,\chi)$ \\
+E3 & diagonal identity: $(2/\varphi)\sum_\chi|L'/L|^2=E_N+D_N+K_N$ \\
+E4 & Rayleigh evaluation: $B_1$ controls point values of $E_N$ \\
+E5 & pairing identity: $E_N(s,\bar z)=\mathrm{Pair}(s,z)-\mathcal E(s,z)$ exactly \\
+E6 & reverse composition: Schur test, $R(A)\Rightarrow B_1$, $c=0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Steps E1--E3 and E5 are exact identities (zero residual, no analytic hypothesis beyond the
+definitions); E4 is a strict inequality valid for any bounded operator (no self-adjointness
+needed); E6 is the Schur test plus the explicit evaluation of $\mu_1(\Gamma_N(T))$. The
+exponent shift is $c=0$ in both directions: the forward constant is
+$F=1601.265625$ and the reverse constant is $C'=C_1S_N(T)$ with
+$S_N(T)\le 4\asinh T=17.528731392261992$ (sharp probe $15.595500342137951$).
+Throughout this section $\mathrm{GRH}(N)$ is assumed for all squarefree even $N$ (so that
+$T_N$ is well-defined, self-adjoint, and zeros read $\rho=\tfrac12+i\gamma$), and $T\ge2$,
+$\Delta t=1$ are fixed.
+
+\subsection{E1: the object identity}\label{sec:e1}
+\begin{lemma}[E1, object identity]\label{lem:E1}
+For squarefree even $N$ and all $s,z$ with $\Reop s,\Reop z>0$ (wherever the right-hand
+sides converge absolutely or as limits of their convergent portions),
+\begin{equation}\label{eq:E1}
+P_N(s,z)=D_N(s+z)-M_N(s,z)+\mathcal S_N^{(\neq)}(s,z),
+\end{equation}
+where
+\begin{equation}\label{eq:E1-terms}
+M_N(s,z)=\sum_{n\equiv -m\bmod N}\frac{\Lambda(n)\Lambda(m)}{n^{1/2+s}m^{1/2+z}},
+\qquad
+\mathcal S_N^{(\neq)}(s,z)=\sum_{k\ge1}\sum_{(n,N)=1}\frac{\Lambda(n)\Lambda(n+kN)}
+{n^{1/2+s}(n+kN)^{1/2+z}}
+\end{equation}
+are the mirror sum and the off-diagonal shift sum. Consequently
+\begin{equation}\label{eq:E1-TN}
+E_N(s,z)=P_N-D_N-K_N=\mathcal S_N^{(\neq)}(s,z)-M_N(s,z)-K_N(s,z):
+\end{equation}
+the diagonal contribution $D_N$ cancels exactly. In the unnormalised form, writing
+$Q=(\varphi/2)P_N$,
+$Q(s,z)=(\varphi/2)\bigl(D_N-M_N\bigr)(s,z)+(\varphi/2)\mathcal S_N^{(\neq)}(s,z)$.
+\end{lemma}
+
+\begin{proof}
+Expand the Dirichlet series $-(L'/L)(\tfrac12+s,\chi)=\sum_n\Lambda(n)\chi(n)n^{-1/2-s}$
+for $\Reop s$ large and average over $X_N^-$ using the orthogonality \eqref{eq:odd-orth}:
+\[
+P_N(s,z)=\sum_{n,m}\Lambda(n)\Lambda(m)\,
+\bigl(\mathbf 1_{n\equiv m}-\mathbf 1_{n\equiv -m}\bigr)
+n^{-1/2-s}m^{-1/2-z}.
+\]
+The part $n=m$ is $\sum_{(n,N)=1}\Lambda(n)^2n^{-1-s-z}=D_N(s+z)$ exactly; the part
+$n\equiv m$, $n\ne m$ is $\mathcal S_N^{(\neq)}(s,z)$ (writing $m=n+kN$); the part
+$n\equiv -m$ is $-M_N(s,z)$. The $\Lambda$-weights vanish automatically for $(n,N)>1$.
+\end{proof}
+
+\smallskip
+\noindent\textbf{The two-point block form and the sieve-free relative bound.}
+On a dyadic partition $B_j=[2^j,2^{j+1})$ with weights $a_n=\Lambda(n)^2n^{-1-w}$,
+$(n,N)=1$, $w=0.2$, define the two-point blocks
+\[
+S_j(\chi;t)=\sum_{n\in B_j}a_n\chi(n)n^{-it},
+\qquad
+Q[j,j'](t)=\sum_{\chi\in X_N^-}S_j(\chi;t)\,\overline{S_{j'}(\chi;t)} .
+\]
+The same orthogonality gives the exact block identity
+$Q[j,j'](t)=(\varphi(N)/2)(\mathcal D[j,j'](t)-\mathcal M[j,j'](t))$, where
+$\mathcal D,\mathcal M$ collect the pairs with $n\equiv n'$ resp.\ $n\equiv -n'\bmod N$
+(the mirror term), each entry carrying the unimodular phase $(n/n')^{-it}$. Because $Q$ is
+a Gram matrix, $Q\succeq0$ and $|Q[j,j']|\le\sqrt{Q[j,j]Q[j',j']}$ (Cauchy--Schwarz). The
+following relative bound shows that the off-diagonal structure of the $D$-side is fully
+under control with no sieve input; it is the base on which the pair-layer gain of
+Sections \ref{sec:rigidity}--\ref{sec:gap} must operate.
+
+\begin{theorem}[D-side relative $N$-uniform bound, sieve-free]\label{thm:dside}
+For every squarefree even $N\ge6$, every $t\in\RR$ and every $B\ge2$,
+\begin{equation}\label{eq:Cabs}
+\sum_{1\le j<j'\le B}|Q[j,j'](t)|
+\;\le\;\frac12\Bigl[\Bigl(\sum_{j\le B}\sqrt{Q[j,j]}\Bigr)^2-\sum_{j\le B}Q[j,j]\Bigr]
+\;\le\;C_{\mathrm{abs}}(N)
+=\frac{\varphi(N)}{4}\Bigl[13.182135+\frac{827.649}{\sqrt N}\Bigr]^2 ,
+\end{equation}
+with $A(r)=\sum_{j\ge1}((j+1)\ln2)^2r^j=(\ln2)^2\,r(4-3r+r^2)/(1-r)^3$,
+$A(2^{-0.7})=13.1821345749\ldots$, $2A(2^{-0.2})=827.648531\ldots$;
+at $N=30030$, $C_{\mathrm{abs}}(N)=464394.48$ (closed form from the geometric-series constants above; not interval-certified, see Appendix~\ref{app:anchors}).
+\end{theorem}
+
+\begin{proof}
+The first inequality is the elementary identity
+$\sum_{j<j'}|Q[j,j']|\le\sum_{j<j'}\sqrt{Q[j,j]Q[j',j']}
+\le\tfrac12[(\sum\sqrt{Q[j,j]})^2-\sum Q[j,j]]$, obtained from Cauchy--Schwarz applied
+to the Gram matrix $Q$. For the diagonal, expand the block identity: since
+$|(n/n')^{-it}|=1$ termwise, each entry of $\mathcal D,\mathcal M$ has absolute value
+$a_na_{n'}$. The self part contributes
+$\sum_{n\in B_j}a_n^2\le((j+1)\ln2)^4\,2^{j}\cdot2^{-2.4j}=((j+1)\ln2)^4\,2^{-1.4j}$,
+using only $\Lambda(n)\le(j+1)\ln2$ on $B_j$ (no sieve bound). The shifted parts
+$n'=n\pm kN$ with $k\ge1$: for each admissible shift the same bound applies, and the
+number of admissible shifts is at most $2\cdot2^j/N$ on the $D$-side plus
+$2^{j+1}/N$ on the mirror side, at most $4\cdot2^j/N$ in total (the trivial count of
+$k$ with $2^j\le n,n+kN<2^{j+1}$ and of the mirror branch
+$2^{j+1}\le n+n'<2^{j+2}$). Hence
+\[
+Q[j,j](t)\;\le\;\frac{\varphi(N)}{2}\,\bigl((j+1)\ln2\bigr)^4
+\Bigl[2^{-1.4j}+\frac{4\cdot 2^{-0.4j}}{N}\Bigr],
+\]
+with no triangle-inequality shortcut. Taking square roots and summing the geometric
+series in $j$: with $A(r)=\sum_{j\ge1}((j+1)\ln2)^2r^j$,
+\[
+\sum_{j\le B}\sqrt{Q[j,j]}
+\le\sqrt{\varphi/2}\,\Bigl[A(2^{-0.7})+\frac{2A(2^{-0.2})}{\sqrt N}\Bigr],
+\]
+and the closed form $A(r)=(\ln2)^2r(4-3r+r^2)/(1-r)^3$ follows from
+$\sum_{j\ge1}(j+1)^2r^j=r(4-3r+r^2)/(1-r)^3$. The convergence in $j$ is geometric
+(rate $2^{-0.2}<1$ kills the polynomial $j^2$), which is the $\alpha=0$ gain: the bound
+is uniform in $B$ and $t$, giving
+$C_{\mathrm{abs}}(N)=(\varphi/4)[A(2^{-0.7})+2A(2^{-0.2})/\sqrt N]^2$.
+\end{proof}
+
+\subsection{E2: Hadamard partial fractions}\label{sec:e2}
+\begin{theorem}[Conductor-uniform strip theorem; quoted]\label{thm:B2}
+There exists an absolute constant $C_B>0$ such that for every conductor $q$, every
+nonprincipal $\chi\bmod q$, every $s$ with $-1\le\Reop s\le2$ and $L(s,\chi)\neq0$:
+the set $\{w:|w-(2+i\Imop s)|\le7/2,\ L(\chi,w)=0\}$ is finite,
+\[
+\sum_{w:\ |w-(2+i\Imop s)|\le 7/2}\ordop(\chi,w)\;\le\;C_B\log(q(|\Imop s|+2)),
+\]
+and
+\[
+\Bigl|\frac{L'}{L}(s,\chi)-\sum_{w:\ |w-(2+i\Imop s)|\le 7/2}
+\frac{\ordop(\chi,w)}{s-w}\Bigr|\;\le\;C_B\log(q(|\Imop s|+2)).
+\]
+This is the fully proved theorem \texttt{logDeriv\_LFunction\_strip} of the Lean library
+\texttt{grh-original}, quoted verbatim\footnote{Source of record:
+\texttt{GlobalInterpolation/LogDerivLFunctionStrip.lean:73} (library
+\texttt{grh-original}).}; the disc radius $7/2$ is fixed by that theorem and is not a free
+parameter.
+\end{theorem}
+
+The Hadamard folded form used in E5 is the classical consequence: with
+$B_\chi(s)=b(\chi)-\tfrac12\log(q/\pi)-\tfrac12(\Gamma'/\Gamma)((s+\kappa)/2)$
+($\kappa=1$ for odd $\chi$) and $C_\chi=(L'/L)(\tfrac12,\chi)-B_\chi(\tfrac12)$,
+under $\mathrm{GRH}(N)$,
+\begin{equation}\label{eq:hadamard}
+\frac{L'}{L}(\tfrac12+s,\chi)=\widetilde B_\chi(\tfrac12+s)+\sum_\gamma u_s(\gamma),
+\end{equation}
+with
+\[\widetilde B_\chi=B_\chi+C_\chi,\qquad u_s(\gamma)=\frac{1}{s-i\gamma},\]
+the symmetric sum over zeros converging by the order-one Hadamard product, with
+$|\widetilde B_\chi(\tfrac12+s)|\ll\log(q(2+|s|))=O(\log N)$ uniformly on $\bfW$.
+
+\subsection{E3: the diagonal identity}\label{sec:e3}
+\begin{lemma}[E3, diagonal identity]\label{lem:E3}
+For every squarefree even $N$ and every $s_0=\tfrac12+\sigma_0+it_0$,
+\begin{equation}\label{eq:E3}
+\frac{2}{\varphi(N)}\sum_{\chi\in X_N^-}\Bigl|\frac{L'}{L}(\tfrac12+s_0,\chi)\Bigr|^2
+=E_N(s_0,\bar s_0)+D_N(2\sigma_0)+K_N(s_0,\bar s_0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+$P_N(s_0,\bar s_0)=\frac{2}{\varphi}\sum_\chi(L'/L)(\tfrac12+s_0,\chi)
+(L'/L)(\tfrac12+\bar s_0,\bar\chi)$ and
+$(L'/L)(\tfrac12+\bar s_0,\bar\chi)=\overline{(L'/L)(\tfrac12+s_0,\chi)}$
+(coefficient conjugation), so $P_N(s_0,\bar s_0)$ is exactly the left-hand side; the
+identity is then the definition $E_N=P_N-D_N-K_N$ at $w=s_0+\bar s_0=2\sigma_0$. The
+four certified anchor instances are formalised as \texttt{anchor\_E3\_210},
+\texttt{anchor\_E3\_2310}, \texttt{anchor\_E3\_30030}, \texttt{anchor\_E3\_510510} in
+\texttt{GHProof.CrossMap}.
+\end{proof}
+
+The identity is definitional; its numerical verification is nevertheless a strong
+implementation check. At the fixed point $s_0=0.6+5i$ (i.e.\ $\sigma_0=0.1$, $t_0=5$; a legal instance of the identity, not at the rigidity scale $1/\log N$ of any of the anchor moduli) the certified
+values are, for $N=210,2310,30030,510510$:
+\begin{align*}
+\tfrac{2}{\varphi}\sum_\chi|L'/L|^2={}&8.304192278782,\ 13.283471983323,\\
+&17.055281225454,\ 18.681171275652
+\end{align*}
+against $E_N+D_N+K_N$ with zero residual (certified to $\le5\times10^{-13}$);
+in particular $D_N(0.2)=21.864422531328$ and $K_N=-4.932299041115$ at $N=30030$
+(Appendix~\ref{app:anchors}).
+
+\subsection{E4: Rayleigh evaluation}\label{sec:e4}
+\begin{lemma}[E4, Rayleigh evaluation]\label{lem:E4}
+Let $T$ be any bounded operator on $L^2(\Gamma_N(T),d\mu)$. Then for every pair of grid
+points $s_j=\sigma+ij$, $s_k=\sigma'+ik$ on $\Gamma_N(T)$ (grid spacing $\Delta t=1$),
+\[
+|E_N(s_j,\bar s_k)|\;\le\;\norm{T}\,\frac{|1+s_j|\,|1+s_k|}{\sqrt{\Delta s_j\,\Delta s_k}}
+\;\le\;\norm{T}\cdot F,
+\qquad
+F=\frac{(9/8)^2+T^2}{\Delta t},
+\]
+i.e.\ $F=1601.265625$ at $T=40$. The two corrections of order $O(\Delta t)$ in the proof
+(the normalisation $\norm{\hat e_j}=1+O(\Delta t)$ and the arc-average versus centre-point
+evaluation of $M_{jk}$) are absorbed into a factor $(1+O(1/T))$, so the certified number
+$1601.265625$ certifies exactly the geometric factor $((9/8)^2+T^2)/\Delta t$, and the
+exponent shift is unaffected. The same bound holds with $T=T_N^{(T)}$; in particular
+$B_1^{(T)}(A)$ implies
+\[
+|E_N(s_j,\bar s_k)|\le F\,C\,(1+O(1/T))\,(\log N)^{-A}
+\qquad\text{for all grid points }s_j,s_k\in\Gamma_N^{\sharp}(T),
+\]
+covering all off-diagonal pairs $j\ne k$ and both lines $\sigma\in\{\alpha_N,\beta\}$,
+i.e.\ the grid rigidity form $R^{\flat}(A)$ of Definition~\ref{def:Rsharp}.
+\end{lemma}
+
+\begin{proof}
+Let $e_j$ be the characteristic function of the arc $I_j\subset\Gamma_N(T)$ of length
+$\Delta s_j=\Delta t$ centred at $s_j$, and set $\hat e_j=e_j\,|1+s_j|/\sqrt{\Delta t}$,
+so that $\norm{\hat e_j}^2=\int|\hat e_j|^2d\mu=|1+s_j|^2/\Delta t\cdot
+\int_{I_j}|dz|/|1+z|^2=1+O(\Delta t)$ (the identity holds to leading order; the $O(\Delta t)$
+factor is absorbed by enlarging $F$ by $1+O(1/T)$, harmless for $T\ge2$, and we keep the
+clean grid constant). By the definition \eqref{eq:kernelK} of the kernel,
+\[
+M_{jk}:=\langle \hat e_j, T\hat e_k\rangle
+=E_N(s_j,\bar s_k)\,\frac{\sqrt{\Delta s_j\,\Delta s_k}}{|1+s_j|\,|1+s_k|}\,(1+O(\Delta t)),
+\]
+the phases $(1+s_j)(1+\bar s_k)$ affecting only the argument. Cauchy--Schwarz for any
+bounded operator (no self-adjointness required) gives
+$|M_{jk}|\le\norm{T}\,\norm{\hat e_j}\norm{\hat e_k}=\norm{T}$, hence the claim, since
+$|1+s_j||1+s_k|\le(1+\beta)^2+T^2=(9/8)^2+T^2$. The finite-dimensional core of this
+argument (Gram positive semidefiniteness, Rayleigh evaluation, entrywise bound) is
+formalised in \texttt{GHProof.E1E6} (\texttt{gram\_posSemidef},
+\texttt{gram\_rayleigh\_trace}, \texttt{gram\_entrywise\_abs\_le},
+\texttt{posSemidef\_diag\_le\_l2\_opNorm}, \texttt{posSemidef\_diag\_abs\_le\_l2\_opNorm}).
+\end{proof}
+
+\begin{remark}[Quantifier restriction to $\Gamma_N$]\label{rem:quant-restriction}
+The operator $T_N$ is defined only on the two boundary lines $\Gamma_N$, and the
+evaluation at interior points $\sigma\in(\alpha_N,\beta)$ is not a bounded functional on
+$L^2(\Gamma_N(T),d\mu)$. Attempting to recover interior values by subharmonic (Poisson)
+extension from the boundary crosses the portions $|t|>T$, where $B_1$ gives no control and
+the strongest available $\mathrm{GRH}$-level bound for $|L'/L|$ contributes a factor of
+size $(\log N)^{4+\eps}$ through $P_N$. Hence the rigidity statement $R(A)$ is quantified
+on $\Gamma_N(T)$ (two lines), and E6 below consumes only values on $\Gamma_N(T)$; this
+corrects earlier formulations that quantified an open interval
+$\sigma_0\in(1/\log N,1/8)$.
+\end{remark}
+
+\subsection{E5: the pairing identity}\label{sec:e5}
+\begin{lemma}[E5, pairing identity]\label{lem:E5}
+For all $s,z$ with $\Reop s,\Reop z>0$ (away from poles of $L$),
+\begin{equation}\label{eq:E5}
+E_N(s,\bar z)=\frac{2}{\varphi(N)}\sum_{\chi\in X_N^-}\sum_{\gamma,\gamma'}
+u_s(\gamma)\,\bar u_z(\gamma')-\mathcal E(s,z),
+\end{equation}
+with the explicit expectation-type term
+\begin{equation}\label{eq:E5-E}
+\begin{aligned}
+\mathcal E(s,z)={}&D_N(s+\bar z)+K_N(s,\bar z)
+-\frac{2}{\varphi(N)}\sum_{\chi\in X_N^-}\Bigl[
+\widetilde B_\chi(\tfrac12+s)\sum_{\gamma'}\bar u_z(\gamma')\\
+&\;+\widetilde B_{\bar\chi}(\tfrac12+\bar z)\sum_{\gamma}u_s(\gamma)
++\widetilde B_\chi(\tfrac12+s)\widetilde B_{\bar\chi}(\tfrac12+\bar z)\Bigr].
+\end{aligned}
+\end{equation}
+At the diagonal $s=\bar z=s_0$ this is the closure identity
+\eqref{eq:closure}: $\mathrm{Pair}_N(t_0)-\widetilde E_N(t_0)=T_N(s_0,\bar s_0)$, where
+$T_N(s_0,\bar s_0)=E_N(s_0,\bar s_0)$ is the point value.
+\end{lemma}
+
+\begin{proof}
+Substitute \eqref{eq:hadamard} for both factors of $P_N$ and expand the product termwise;
+subtract $D_N$ and $K_N$ as in \eqref{eq:EN-def}. Every step is an identity. The
+$w$-weighted form is the $\mathrm{GRH}$ reading of $\Reop u_{s_0}(\gamma)$; the weight
+$w(\gamma)=\sigma_0/(\sigma_0^2+(t_0-\gamma)^2)$ appearing in Section~\ref{sec:rigidity}
+is precisely this real part, not an independent smoothing.
+\end{proof}
+
+The interpretation ``$\mathcal E$ = expectation of the zero-pair count'' is not automatic:
+$\mathcal E$ contains the family means $\sum_\gamma u_s(\gamma)$ of one-level linear
+statistics, whose explicit main term is delivered by the Guinand--Weil family identity of
+Theorem~\ref{thm:gwfamily} (Section~\ref{sec:gw}); the identity \eqref{eq:E5} itself is
+unconditional. Combining Lemma~\ref{lem:E4} with Lemma~\ref{lem:E5}:
+
+\begin{proposition}[Forward direction]\label{prop:forward}
+Assume $B_1^{(T)}(A)$. Then the grid rigidity form $R^{\flat}(A)$ of
+Definition~\ref{def:Rsharp} holds with $C_1=F\,C\,(\log N)^{O(1)}\,(1+O(1/T))$, where
+$F=((9/8)^2+T^2)/\Delta t$ is the certified geometric factor ($1601.265625$ at
+$T=40$, $\Delta t=1$): by Lemma~\ref{lem:E4} and the pairing identity \eqref{eq:E5},
+\[
+\Bigl|\frac{2}{\varphi}\sum_{\chi}\sum_{\gamma,\gamma'}u_{s_j}(\gamma)\bar u_{s_k}(\gamma')
+-\mathcal E(s_j,s_k)\Bigr|
+\le F\,C\,(1+O(1/T))\,(\log N)^{-A}
+\qquad\forall\,s_j,s_k\in\Gamma_N^{\sharp}(T).
+\]
+In particular the diagonal form $R(A)$ holds at the grid points
+$t_0=j\in[0,T]\cap\ZZ$ with $C(A)=F\,C\,(1+O(1/T))$, and the $\Delta t=1$
+window-average form holds for all $t_0\in[0,T]$ with constant $1$:
+$|\langle T_N^{(T)}\varphi,\varphi\rangle|\le C(\log N)^{-A}$ for every normalised
+unit bump $\varphi$.
+\end{proposition}
+
+\begin{proof}
+Lemma~\ref{lem:E4} with $T=T_N^{(T)}$ and the identity \eqref{eq:E5}; the average form is
+$\langle T\varphi,\varphi\rangle=\int\int E_N(s,\bar z)\varphi(s)\bar\varphi(z)d\mu d\mu$
+and Cauchy--Schwarz.
+\end{proof}
+
+\subsection{E6: reverse composition}\label{sec:e6}
+\begin{lemma}[E6, Schur composition]\label{lem:E6}
+Suppose the continuous point-value rigidity statement $R^{\sharp}(A)$ of
+Definition~\ref{def:Rsharp} holds, i.e.\ $|E_N(s,\bar z)|\le C_1(\log N)^{-A}$ for all
+$(s,z)\in\Gamma_N(T)\times\Gamma_N(T)$. Then $B_1^{(T)}(A)$ holds with
+\begin{equation}\label{eq:Cprime}
+\norm{T_N^{(T)}}\;\le\;C_1\,S_N(T)\,(\log N)^{-A},
+\end{equation}
+with
+\begin{equation}\label{eq:SNT}
+S_N(T)=\frac{\mu_1}{1+\alpha_N}
+=\frac{2}{1+\alpha_N}\Bigl[\asinh\frac{T}{1+\alpha_N}+\asinh\frac{T}{1+\beta}\Bigr]
+\le 4\asinh T .
+\end{equation}
+At $T=40$: $S_N(40)\le 4\asinh 40=17.528731392261992$, with sharp value
+$S_{30030}(40)=15.595500342137951$; the certified fallback via the Riesz--Thorin
+interpolation $\norm{T}\le\sqrt{\norm{T}_1\norm{T}_\infty}$ gives
+$S_N^{(\mathrm{fb})}(40)=44.973064780746505$ at $N=30030$ (universal bound $\le50.12$).
+All constants are certified (Appendix~\ref{app:anchors}).
+\end{lemma}
+
+\begin{proof}
+The Schur test for the kernel $K(s,z)=E_N(s,\bar z)(1+z)/(1+s)$ of
+\eqref{eq:kernelK}: with $A_1=\sup_s\int_{\Gamma_N(T)}|K(s,z)|d\mu(z)$ and
+$A_2=\sup_z\int_{\Gamma_N(T)}|K(s,z)|d\mu(s)$ one has
+$\norm{T_N^{(T)}}_{L^2\to L^2}\le\sqrt{A_1A_2}$
+(proved by writing $|Tf|^2\le(\int|K||f|^2d\mu)(\int|K|d\mu)$ and Fubini; no
+self-adjointness is needed, and for the self-adjoint $T_N$ this is the symmetric Schur
+bound of the operator norm by its $\infty\to\infty$ norm). By Definition~\ref{def:Rsharp},
+\[
+A_1\le C_1(\log N)^{-A}\sup_s\frac{1}{|1+s|}\int_{\Gamma_N(T)}\frac{|dz|}{|1+z|}
+=\frac{C_1\mu_1}{1+\alpha_N}(\log N)^{-A},
+\]
+and identically $A_2\le C_1\mu_1(1+\alpha_N)^{-1}(\log N)^{-A}$ by symmetry. Hence
+$\norm{T_N^{(T)}}\le C_1(\log N)^{-A}\mu_1/(1+\alpha_N)$. The evaluation of $\mu_1$:
+$\int_{|t|\le T}|d(\sigma+it)|/|1+\sigma+it|=\int_{-T}^Tdt/\sqrt{(1+\sigma)^2+t^2}
+=2\asinh(T/(1+\sigma))$, summed over $\sigma\in\{\alpha_N,\beta\}$, and
+$\asinh(T/(1+\sigma))\le\asinh T$. The fallback replaces the symmetric Schur bound by the
+Riesz--Thorin bound $\norm T\le\sqrt{\norm T_1\norm T_\infty}$ with
+$\norm T_1=\sup_z\int|K|d\mu(s)\le C_1(\log N)^{-A}\sqrt{(1+\beta)^2+T^2}\,\mu_3$,
+$\mu_3=\int_{\Gamma_N(T)}|dz|/|1+z|^3=2T[(1+\alpha_N)^{-2}((1+\alpha_N)^2+T^2)^{-1/2}
++(1+\beta)^{-2}((1+\beta)^2+T^2)^{-1/2}]$.
+\end{proof}
+
+\begin{remark}[Exponent shift and smeared variant]\label{rem:fourline}
+The composition \eqref{eq:Cprime} has exponent shift $c=0$: the mapping $A\mapsto A'=A-c$
+is the identity, $C'=C_1S_N(T)$ with $S_N(T)$ an absolute (in $N$) constant at fixed $T$.
+In the \emph{smeared} formulation of $R(A)$---where only the quadratic forms
+$\int\int E_N(s,\bar z)w(s)\bar w(z)$ at bump scale $\sigma_0$ are hypothesised---recovering
+point values costs the covering number $2T/\sigma_0=2T\log N$, i.e.\ $c=1$ in that variant;
+this is why the point-value formulation is the canonical one. The decomposition
+$c=c_{\mathrm{const}}+c_{\mathrm{norm}}+c_{\mathrm{quant}}$ reads
+$c_{\mathrm{const}}=0$ (constants do not move exponents), $c_{\mathrm{norm}}=0$ (the
+Schur sup-to-norm cost is $O(1)$ in $N$), $c_{\mathrm{quant}}=0$ (point-value version;
+$=1$ smeared). The $c=0$ map is formalised as \texttt{Cprime} and
+\texttt{RAmap} (with \texttt{RAmap A 0 = A}) in \texttt{GHProof.E1E6}.
+\end{remark}
+
+\begin{remark}[Growing height window]\label{rem:height}
+If the height window grows, $T=T(N)$, then $S_N(T)\le 4\asinh T(N)=O(\log T(N))$; for any
+$T(N)=(\log N)^{O(1)}$ the reverse constant grows by
+$O(\log\log N)=(\log N)^{o(1)}$, i.e.\ the height layer contributes $c=o(1)$ to the
+exponent shift. At fixed $T=40$ (the certified numerical caliber) the contribution is
+exactly $0$.
+\end{remark}
+
+\subsection{The main theorem}\label{sec:main-theorem}
+\begin{theorem}[Main equivalence: $B_1^{(T)}\Longleftrightarrow R^{\sharp}(A)$, point-value
+version, $c=0$]\label{thm:main}
+Assume $\mathrm{GRH}(N)$ for all squarefree even $N$, and fix $T\ge2$, $\Delta t=1$.
+For every $A\ge0$ the following two implications hold with exponent shift $c=0$:
+\begin{enumerate}[label=(\roman*), leftmargin=3em]
+\item \emph{Forward.} $B_1^{(T)}(A)\Rightarrow R^{\flat}(A)$ (the grid rigidity form),
+with $C_1=F\,C\,(\log N)^{O(1)}\,(1+O(1/T))$, where
+$F=((9/8)^2+T^2)/\Delta t=1601.265625$ is the certified geometric factor at
+$T=40$; the diagonal restriction gives the family-average form $R(A)$ of
+\eqref{eq:RA-Q2} at the grid points $t_0\in[0,T]\cap\ZZ$, and the window-average form
+holds with constant $1$.
+\item \emph{Reverse.} $R^{\sharp}(A)\Rightarrow B_1^{(T)}(A)$: the continuous
+point-value rigidity statement of Definition~\ref{def:Rsharp} implies
+$\norm{T_N^{(T)}}\le C_1S_N(T)(\log N)^{-A}$ with $S_N(T)\le4\asinh T$ (sharp
+$15.595500342137951$ at $(N,T)=(30030,40)$; fallback $\le50.12$).
+\end{enumerate}
+Consequently $B_1^{(T)}$ and $R^{\sharp}(A)$ are equivalent hypotheses at the same
+exponent $A$: $C_1=F\,C\,(\log N)^{O(1)}\,(1+O(1/T))$ forward, $C=C_1S_N(T)$ reverse, $c=0$ in both
+directions. Together with the trivial restrictions
+$R^{\sharp}\Rightarrow R^{\flat}\Rightarrow R(A)$ of Definition~\ref{def:Rsharp} and
+the compression $B_1(A)\Rightarrow B_1^{(T)}(A)$, the proved implications read
+\begin{align*}
+B_1(A)\;\Longrightarrow\;B_1^{(T)}(A)
+&\;\Longrightarrow\;R^{\flat}(A)\;(c=0),
+\\
+R^{\sharp}(A)\;(c=0)\;\Longrightarrow\;B_1^{(T)}(A),
+&\qquad
+R^{\sharp}(A)\Longrightarrow R^{\flat}(A)\Longrightarrow R(A).
+\end{align*}
+The remaining bridges---$R^{\flat}(A)\Rightarrow R^{\sharp}(A)$ (equivalently
+$R(A)\Rightarrow R^{\sharp}(A)$) and the height extension
+$B_1^{(T)}(A)\Rightarrow B_1(A)$---are open and are stated as such in
+Remark~\ref{rem:bridges}. Inserting the ladder of Theorem~\ref{thm:ladder}, the
+conditional Goldbach chain reads
+\[
+B_1(A)\;\Longrightarrow\;S(N;h),\ h=S(N)(\log N)^A/(2C)
+\;\Longleftrightarrow\;\norm{T_N}\le\frac{S(N)}{2h\sqrt{1-\eta_N}},
+\]
+while $R^{\sharp}(A)$ reaches $S$ only through the open bridges
+$R^{\sharp}\Rightarrow B_1^{(T)}\Rightarrow B_1\Rightarrow S$.
+\end{theorem}
+
+\begin{proof}
+Combine Proposition~\ref{prop:forward} (Lemmas \ref{lem:E1}--\ref{lem:E5}) with
+Lemma~\ref{lem:E6}, and Theorem~\ref{thm:ladder} for the last line. The round trip
+$C\mapsto C_1=F\,C\,(1+O(1/T))\mapsto C'=C_1S_N(T)$ multiplies constants by
+$F\cdot S_N(T)\le1601.265625\times17.528731392262\approx 28068$ (Schur route;
+$\approx80255$ for the Riesz--Thorin fallback with universal bound $50.12$) without
+moving the exponent.
+\end{proof}
+
+\begin{remark}[The open bridges]\label{rem:bridges}
+The three rigidity forms of Definitions~\ref{def:RA} and \ref{def:Rsharp} carry the same
+exponent $A$ but are not interchangeable. What is proved above is:
+(a) $B_1^{(T)}(A)\Rightarrow R^{\flat}(A)$ (grid point values, constant
+$F\cdot(1+O(1/T))$) and the window-average form (constant $1$);
+(b) $R^{\sharp}(A)\Rightarrow B_1^{(T)}(A)$ (Schur test);
+(c) the restrictions $R^{\sharp}\Rightarrow R^{\flat}\Rightarrow R(A)$. The two
+converse bridges are \emph{open problems}: (i) the grid-to-continuous bridge
+$R^{\flat}(A)\Rightarrow R^{\sharp}(A)$, equivalently the diagonal-to-full-window bridge
+$R(A)\Rightarrow R^{\sharp}(A)$, and (ii) the height extension
+$B_1^{(T)}(A)\Rightarrow B_1(A)$. For (i), the natural route is a smoothness estimate for
+$E_N$ on the unit scale: under the window hypothesis $\mathrm{hDist}(N,T)$ of
+Theorem~\ref{thm:paired-uniform} the Cauchy kernel $u_{s_0}(\gamma)$ has derivatives controlled by
+$\log N$, so the passage from a unit-window average to a point value costs
+$(\log N)^{O(1)}$---a bound far weaker than the $(\log N)^{-A}$ target, which is why the
+bridge is exactly the rigidity content itself: \eqref{eq:RA-Q2} asserts that the
+$\sigma_0$-scale variation of the Cauchy kernel is cancelled against $\widetilde E_N$.
+Establishing the bridge would require a lemma of the form ``$R(A)$ plus
+$\mathrm{hDist}$ implies a $\sigma_0$-Lipschitz bound for the pair deviation'', which we
+do not know how to prove. For (ii), the cost of a growing window is quantified in
+Remark~\ref{rem:height} ($o(1)$ in the exponent for $T(N)=(\log N)^{O(1)}$), but the
+extension itself is not proved. Both bridges are listed as future directions in
+Section~\ref{sec:future}.
+\end{remark}

@@ -1,0 +1,35 @@
+{
+ "at": "2026-11-27T00:10:24.850Z",
+ "entries": {
+  "rayleigh_gram": {
+   "kind": "rayleigh-example",
+   "lam_max": {
+    "expr": "2**(-2/10) + 2**(-4/10) + 2**(-6/10)",
+    "mid": 2.28816280193777,
+    "rad": 9.121158349280003e-17,
+    "contains": true,
+    "method": "flint-arb",
+    "recheck_ok": true,
+    "recheck_passed": true
+   },
+   "RQ": {
+    "expr": "((2**(-1/10) + 2**(-2/10) + 2**(-3/10))**2)/3",
+    "mid": 2.280865907844578,
+    "rad": 6.223836356808875e-17,
+    "contains": true,
+    "method": "flint-arb",
+    "recheck_ok": true,
+    "recheck_passed": true
+   },
+   "gap": {
+    "expr": "((2**(-2/10) + 2**(-4/10) + 2**(-6/10))) - (((2**(-1/10) + 2**(-2/10) + 2**(-3/10))**2)/3)",
+    "mid": 0.0072968940931921475,
+    "rad": 3.5028257109396184e-19,
+    "contains": true,
+    "method": "flint-arb",
+    "recheck_ok": true,
+    "recheck_passed": true
+   }
+  }
+ }
+}

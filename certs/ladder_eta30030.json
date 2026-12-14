@@ -1,0 +1,84 @@
+{
+ "at": "2026-11-27T05:25:43.448Z",
+ "caliber": {
+  "N": 30030,
+  "S": "15.595500342137951",
+  "A": 1,
+  "C": 10
+ },
+ "results": {
+  "eta1_def": {
+   "ok": true,
+   "mid": 0.15124019883609346,
+   "rad": 5.5377494497731306e-18,
+   "contains": true,
+   "method": "flint-arb",
+   "precision": 256,
+   "budget_ms": 60000,
+   "expression": "((S * log(N)**A / (2*C))**2 * log(N)**3) / (N*S)",
+   "at": "2026-11-27T05:25:42.427Z"
+  },
+  "eta2_closed": {
+   "ok": true,
+   "mid": 0.15124019883609346,
+   "rad": 5.5377494497731306e-18,
+   "contains": true,
+   "method": "flint-arb",
+   "precision": 256,
+   "budget_ms": 60000,
+   "expression": "S * log(N)**(2*A+3) / (4 * C**2 * N)",
+   "at": "2026-11-27T05:25:42.609Z"
+  },
+  "eta1_minus_eta2": {
+   "ok": true,
+   "mid": -4.3180842775472223e-78,
+   "rad": 4.513480995186068e-77,
+   "contains": true,
+   "method": "flint-arb",
+   "precision": 256,
+   "budget_ms": 60000,
+   "expression": "(((S * log(N)**A / (2*C))**2 * log(N)**3) / (N*S)) - (S * log(N)**(2*A+3) / (4 * C**2 * N))",
+   "at": "2026-11-27T05:25:42.785Z"
+  },
+  "h_value": {
+   "ok": true,
+   "mid": 8.03944312269743,
+   "rad": 7.417118645462315e-16,
+   "contains": true,
+   "method": "flint-arb",
+   "precision": 256,
+   "budget_ms": 60000,
+   "expression": "S * log(N)**A / (2*C)",
+   "at": "2026-11-27T05:25:42.951Z"
+  },
+  "eta_le_quarter": {
+   "ok": true,
+   "mid": -0.09875980116390654,
+   "rad": 5.5377494497731306e-18,
+   "contains": true,
+   "method": "flint-arb",
+   "precision": 256,
+   "budget_ms": 60000,
+   "expression": "(S * log(N)**(2*A+3) / (4 * C**2 * N)) - 1/4",
+   "at": "2026-11-27T05:25:43.118Z"
+  }
+ },
+ "conclusions": {
+  "identity_match": "|eta1 - eta2| <= 4.52e-77 (rad), mid -4.32e-78: PASS",
+  "h_positive": "h = 8.03944312269743 +- 7.42e-16 > 0: PASS",
+  "eta_le_quarter": "eta - 1/4 = -0.09875980116390654 +- 5.54e-18 < 0: PASS",
+  "eta_value": "0.15124019883609346 +- 5.54e-18"
+ },
+ "recheck": {
+  "target": "eta1_minus_eta2",
+  "ok": false,
+  "passed": false,
+  "mid": 0,
+  "rad": 0,
+  "delta": 0,
+  "method": "flint-arb",
+  "reason": "recomputation failed: NameError: name 'S' is not defined",
+  "at": "2026-11-27T05:25:43.286Z"
+ },
+ "rerun_command": "gh_arb_certify({expression: ..., precision: 256, params: {N:'30030', S:'15.595500342137951', A:'1', C:'10'}})"
+}

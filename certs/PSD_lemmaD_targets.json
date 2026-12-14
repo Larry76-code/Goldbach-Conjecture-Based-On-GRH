@@ -1,0 +1,115 @@
+{
+ "at": "2026-11-27T03:31:46.312Z",
+ "entries": {
+  "log105": {
+   "expr": "log(105)",
+   "mid": 4.653960350157523,
+   "rad": 2.973683115649241e-16,
+   "contains": true,
+   "method": "flint-arb",
+   "precision": 128,
+   "recheck_ok": true,
+   "recheck_passed": true,
+   "recheck_delta": 0
+  },
+  "log1155": {
+   "expr": "log(1155)",
+   "mid": 7.051855622955894,
+   "rad": 1.7200989042260803e-16,
+   "contains": true,
+   "method": "flint-arb",
+   "precision": 128,
+   "recheck_ok": true,
+   "recheck_passed": true,
+   "recheck_delta": 0
+  },
+  "target_A1_105": {
+   "expr": "1/log(105)",
+   "mid": 0.21487076054830437,
+   "rad": 9.569148546458753e-18,
+   "contains": true,
+   "method": "flint-arb",
+   "precision": 128,
+   "recheck_ok": true,
+   "recheck_passed": true,
+   "recheck_delta": 0
+  },
+  "target_A1_1155": {
+   "expr": "1/log(1155)",
+   "mid": 0.14180664685543215,
+   "rad": 8.438976023272963e-18,
+   "contains": true,
+   "method": "flint-arb",
+   "precision": 128,
+   "recheck_ok": true,
+   "recheck_passed": true,
+   "recheck_delta": 0
+  },
+  "target_A05_105": {
+   "expr": "1/sqrt(log(105))",
+   "mid": 0.46354154134047615,
+   "rad": 2.0836389368071518e-17,
+   "contains": true,
+   "method": "flint-arb",
+   "precision": 128,
+   "recheck_ok": true,
+   "recheck_passed": true,
+   "recheck_delta": 0
+  },
+  "target_A05_1155": {
+   "expr": "1/sqrt(log(1155))",
+   "mid": 0.37657223325071665,
+   "rad": 1.7958555174281152e-17,
+   "contains": true,
+   "method": "flint-arb",
+   "precision": 128,
+   "recheck_ok": true,
+   "recheck_passed": true,
+   "recheck_delta": 0
+  },
+  "target_A2_105": {
+   "expr": "1/log(105)**2",
+   "mid": 0.04616944373860676,
+   "rad": 3.870463936463056e-19,
+   "contains": true,
+   "method": "flint-arb",
+   "precision": 128,
+   "recheck_ok": true,
+   "recheck_passed": true,
+   "recheck_delta": 0
+  },
+  "target_A2_1155": {
+   "expr": "1/log(1155)**2",
+   "mid": 0.020109125092381247,
+   "rad": 3.131126366526283e-19,
+   "contains": true,
+   "method": "flint-arb",
+   "precision": 128,
+   "recheck_ok": true,
+   "recheck_passed": true,
+   "recheck_delta": 0
+  },
+  "q105": {
+   "expr": "2/48",
+   "mid": 0.041666666666666664,
+   "rad": 2.3129646346357427e-18,
+   "contains": true,
+   "method": "flint-arb",
+   "precision": 128,
+   "recheck_ok": true,
+   "recheck_passed": true,
+   "recheck_delta": 0
+  },
+  "q1155": {
+   "expr": "2/480",
+   "mid": 0.004166666666666667,
+   "rad": 5.782411586589357e-20,
+   "contains": true,
+   "method": "flint-arb",
+   "precision": 128,
+   "recheck_ok": true,
+   "recheck_passed": true,
+   "recheck_delta": 0
+  }
+ }
+}

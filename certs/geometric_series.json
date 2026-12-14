@@ -1,0 +1,24 @@
+{
+ "at": "2026-11-27T00:10:24.850Z",
+ "sigma": "geometric series constants for reduction Lean lemma (3)",
+ "entries": {
+  "geom_alpha02": {
+   "kind": "geometric-series",
+   "alpha": "0.2 (=1/5)",
+   "expr": "1/(2**(1/5) - 1)",
+   "mid": 6.725023958872575,
+   "rad": 3.1308691797429107e-16,
+   "contains": true,
+   "method": "flint-arb"
+  },
+  "geom_alpha04": {
+   "kind": "geometric-series",
+   "alpha": "0.4 (=2/5)",
+   "expr": "1/(2**(2/5) - 1)",
+   "mid": 3.1298129601266695,
+   "rad": 3.0996081135892066e-17,
+   "contains": true,
+   "method": "flint-arb"
+  }
+ }
+}

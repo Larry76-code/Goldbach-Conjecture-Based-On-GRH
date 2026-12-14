@@ -1,0 +1,159 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{microtype}
+\setlength{\emergencystretch}{3em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+% ---- notation ----
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\frachalf}{\tfrac12}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\DeclareMathOperator{\asinh}{asinh}
+\DeclareMathOperator{\ordop}{ord}
+\DeclareMathOperator{\Reop}{Re}
+\DeclareMathOperator{\Imop}{Im}
+\DeclareMathOperator{\Varop}{Var}
+\DeclareMathOperator{\cond}{cond}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\cX}{X_{N}^{-}}
+\newcommand{\GamN}{\Gamma_{\!N}}
+\newcommand{\GamNT}{\Gamma_{\!N}(T)}
+\newcommand{\alN}{\alpha_{N}}
+\newcommand{\bfW}{W_{N}(T)}
+\newcommand{\Et}{\widetilde{E}}
+\newcommand{\Wb}{\overline{W}}
+\newcommand{\Dh}{\widehat{h}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\GL}{\mathrm{GRH}}
+\newcommand{\src}[1]{\footnote{\small \texttt{#1}.}}
+
+\title{Zero-Pair Rigidity for Dirichlet $L$-Functions:\\ the Reduction Ladder from Hypothesis $S$ to $R(A)$ and Binary Goldbach}
+\author{The GH-Proof Collaboration\thanks{Anonymous for peer review; correspondence via the editors.}}
+\date{November 28, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $N$ range over squarefree even integers, let $X_N^-$ denote the family of odd Dirichlet
+characters modulo $N$, and let $T_N$ be the Hardy-space operator attached to the residual
+$E_N=P_N-D_N-K_N$ built from the logarithmic derivatives of $L(s,\chi)$, $\chi\in X_N^-$.
+We give a complete, fully written-out reduction process from the spectral zero-avoidance
+Hypothesis~$S$ of Li--Liu to zero-pair rigidity $R(A)$, and back down to the binary Goldbach
+problem.
+
+First, we prove by elementary arithmetic the ladder $B_1\Rightarrow S$: if the operator norms
+$\norm{T_N}$ decay like $C(\log N)^{-A}$ for some $A>0$, then Hypothesis~$S$ holds for the
+explicit choice $h(N)=S(N)(\log N)^A/(2C)$ of the admissible parameter, and consequently
+(with $\mathrm{GRH}(N)$ and the effective finite-verification clause $N_S\le 4\times 10^{18}$)
+binary Goldbach follows. The zero--norm dictionary $S(N;h)\iff \norm{T_N}\le S(N)/(2h\sqrt{1-\eta_N})$
+underlies every step.
+
+Second, we establish the main equivalence of the paper between the decay
+hypothesis $B_1^{(T)}(A)$ for the truncated operator and the continuous point-value
+zero-pair rigidity $R^{\sharp}(A)$:
+$\norm{T_N^{(T)}}\le C(\log N)^{-A}$ holds for all squarefree even $N$ if and only if
+$|E_N(s,\bar z)|\le C_1(\log N)^{-A}$ holds for all $(s,z)\in\Gamma_N(T)^2$,
+with exponent shift $c=0$ in both directions (forward constant
+$F=1601.265625$ at $T=40$; reverse constant $C'=C_1S_N(T)\le C_1\cdot4\asinh 40$).
+The proof runs through six steps E1--E6 (orthogonality identity, Hadamard partial
+fractions, diagonal identity, Rayleigh evaluation, pairing identity, and reverse Schur
+composition), each reproduced with complete details. The diagonal pair-deviation form
+$R(A)$---the statement that the weighted double sum
+$\frac{2}{\varphi(N)}\sum_{\chi\in X_N^-}\sum_{\gamma,\gamma'}w(\gamma)w(\gamma')$ over
+pairs of zeros deviates from the explicit expectation $\widetilde E_N$ by at most
+$C(A)(\log N)^{-A}$, uniformly in the window---follows from $R^{\sharp}(A)$ trivially;
+the converse bridge, as well as the height extension from the truncated to the full
+operator, are stated as open problems.
+
+Third, we locate the quantitative gap. The paired explicit formula (an unconditional exact
+identity, with uniform error exponent $c=3<4+A$ under the window hypothesis
+$\mathrm{hDist}$, implied by the windowed $\mathrm{GRH}$) compresses the distance between the
+best $\mathrm{GRH}$-level input and $R(A)$ from $(\log N)^{4+A+\eps}$ to $(\log N)^{1+A+\eps}$.
+The Guinand--Weil family identity $\widetilde E_N=\Wb_N^{\,2}+\Varop_N-T_N(s_0,\bar s_0)$, which is
+exact and unconditional, shows that the single remaining open problem is the family
+$2$-level density on Fourier support $\Lambda=4+2A$ at relative precision $(\log N)^{-(2+A)}$,
+a statement strictly stronger than the proved Montgomery range $\alpha\le 1$ and the known
+$2$-level range $\sum|\xi|<2$.
+
+Finally, we record a strictly weaker sufficient target for positivity, the fixed-$h$
+relative bound $W_1$ of Appendix~\ref{app:w1}: it is implied by $B_1$ and by $R(A)$, it
+permits $\norm{T_N}\lesssim S(N)\ll\log\log N$, and it is equivalent to a zero-free
+region of the spectral function at a fixed admissible width. Its explicit constant and
+sufficiency proof are given and machine-checked. Thus $B_1$ is sufficient but not
+minimal.
+
+None of $S$, $B_1$, $R(A)$, or Goldbach is proved in this paper; the main theorem is an
+equivalence between hypotheses, and every conditional statement carries its hypotheses
+explicitly: notably $\mathrm{GRH}(N)$, the window hypothesis $\mathrm{hDist}$, and the
+currently open effective threshold $N_S\le4\times10^{18}$. A machine-checked core of the
+algebraic layer accompanies the text: a companion Lean~4 library built on mathlib
+(sixteen modules plus the root module, with 184 axiom reports lying within the
+propext/choice/Quot.sound whitelist and no \texttt{sorry} in the sources) together with
+30 interval-certificate files passing 201 independent checks.
+\end{abstract}
+
+\smallskip
+\noindent\textbf{2020 Mathematics Subject Classification.} 11P32 (primary); 11M06, 11M26, 11M41, 47B34.
+
+\smallskip
+\noindent\textbf{Keywords.} Binary Goldbach; zero--norm dictionary; operator norm; Dirichlet
+$L$-functions; pair correlation; zero-pair rigidity; Guinand--Weil explicit formula; Lean; Arb.
+
+\tableofcontents
+
+\input{sections/sec1_introduction}
+\input{sections/sec2_notation}
+\input{sections/sec3_hypothesisS}
+\input{sections/sec4_ladder}
+\input{sections/sec5_rigidity}
+\input{sections/sec6_equivalence}
+\input{sections/sec7_gap}
+\input{sections/sec8_verification}
+\input{sections/sec9_future}
+
+\appendix
+\input{sections/appA_symbols}
+\input{sections/appB_e1e6}
+\input{sections/appC_anchors}
+\input{sections/appD_repro}
+\input{sections/appE_w1}
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

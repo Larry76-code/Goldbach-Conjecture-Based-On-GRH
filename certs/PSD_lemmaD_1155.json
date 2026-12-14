@@ -1,0 +1,114 @@
+{
+ "at": "2026-11-27T03:31:46.312Z",
+ "f_chi": "f_chi(s)=(L'/L)(1/2+it,chi); G1 t=0.5+2j (j=0..5) J=6; q=2/phi=2/480",
+ "method_rigorous": "Cauchy contour (r=1e-3,N=12,a=3) + rigorous M_a bound; flint acb interval arithmetic.",
+ "min_qnorm2": {
+  "lo": "0.05420095199621842",
+  "hi": "0.054200952112343014",
+  "mid": "0.054200952054280715",
+  "n": 386,
+  "interval_lo": "0.05420095199621842",
+  "interval_hi": "0.054200952112343014"
+ },
+ "max_qnorm2": {
+  "lo": "155461.4760713431",
+  "hi": "155461.4761514223",
+  "mid": "155461.4761113827",
+  "n": 268,
+  "interval_lo": "155461.4760713431",
+  "interval_hi": "155461.4761514223"
+ },
+ "char8_rank8": {
+  "lo": "0.1155199280074269",
+  "hi": "0.11551992827889591",
+  "mid": "0.11551992814316141",
+  "n": 136
+ },
+ "char9_rank9": {
+  "lo": "0.17275621880482314",
+  "hi": "0.17275621895146187",
+  "mid": "0.17275621887814252",
+  "n": 1126
+ },
+ "trace": {
+  "interval_lo": "224079.90507757541",
+  "interval_hi": "224079.90523331764",
+  "mid": "224079.90515544653"
+ },
+ "targets": {
+  "logd": 7.051855622955894,
+  "target_A1": 0.14180664685543215
+ },
+ "ratios": {
+  "min_over_target_A1": {
+   "expr": "0.054200952054280715/(1/log(1155))",
+   "mid": 0.38221728851354225,
+   "rad": 1.685553812419948e-17,
+   "contains": true,
+   "method": "flint-arb",
+   "precision": 128,
+   "recheck_ok": true,
+   "recheck_passed": true,
+   "recheck_delta": 0
+  },
+  "max_over_target_A1": {
+   "expr": "155461.4761113827/(1/log(1155))",
+   "mid": 1096291.8844690775,
+   "rad": 1.3503189882110022e-11,
+   "contains": true,
+   "method": "flint-arb",
+   "precision": 128,
+   "recheck_ok": true,
+   "recheck_passed": true,
+   "recheck_delta": 0
+  },
+  "tr_over_Jtarget_A1": {
+   "expr": "224079.90515544653/(6*(1/log(1155)))",
+   "mid": 263363.1898603098,
+   "rad": 1.2308718637805095e-11,
+   "contains": true,
+   "method": "flint-arb",
+   "precision": 128,
+   "recheck_ok": true,
+   "recheck_passed": true,
+   "recheck_delta": 0
+  }
+ },
+ "inequalities": {
+  "min_lt_target": {
+   "expr": "(1/log(1155)) - 0.054200952112343014",
+   "mid": 0.08760569474308914,
+   "rad": 1.022626174515144e-18,
+   "contains": true,
+   "method": "flint-arb",
+   "precision": 128,
+   "recheck_ok": true,
+   "recheck_passed": true,
+   "recheck_delta": 0
+  },
+  "char8_le_target": {
+   "expr": "(1/log(1155)) - 0.11551992827889591",
+   "mid": 0.02628671857653625,
+   "rad": 1.241156980584956e-18,
+   "contains": true,
+   "method": "flint-arb",
+   "precision": 128,
+   "recheck_ok": true,
+   "recheck_passed": true,
+   "recheck_delta": 0
+  },
+  "char9_gt_target": {
+   "expr": "0.17275621880482314 - (1/log(1155))",
+   "mid": 0.03094957194939098,
+   "rad": 2.257108411900027e-19,
+   "contains": true,
+   "method": "flint-arb",
+   "precision": 128,
+   "recheck_ok": true,
+   "recheck_passed": true,
+   "recheck_delta": 0
+  },
+  "deletable_count_A1": 8,
+  "fraction": "8/240 = 3.33%"
+ }
+}

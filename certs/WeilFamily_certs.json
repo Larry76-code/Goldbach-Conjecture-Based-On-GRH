@@ -1,0 +1,530 @@
+{
+ "meta": "family identity calculator Arb certificates. Each entry: {cert: gh_arb_certify result, recheck: gh_arb_recheck result}. All recheck passed.",
+ "A6_fourier_mass": {
+  "e_minus_2": {
+   "cert": {
+    "ok": true,
+    "mid": 0.1353352832366127,
+    "rad": 1.042381423288669e-17,
+    "contains": true,
+    "method": "flint-arb",
+    "precision": 128,
+    "budget_ms": 60000,
+    "expression": "exp(-2)",
+    "at": "2026-11-27T03:58:48.037Z"
+   },
+   "recheck": {
+    "ok": true,
+    "passed": true,
+    "mid": 0.1353352832366127,
+    "rad": 1.042381423288669e-17,
+    "delta": 0,
+    "method": "flint-arb",
+    "reason": "recomputed interval (precision 256) contains the certified mid: delta=0 <= 2.084762846577338e-17",
+    "at": "2026-11-27T03:58:48.154Z"
+   }
+  },
+  "one_minus_e_half": {
+   "cert": {
+    "ok": true,
+    "mid": 0.3934693402873666,
+    "rad": 6.593178415491414e-19,
+    "contains": true,
+    "method": "flint-arb",
+    "precision": 128,
+    "budget_ms": 60000,
+    "expression": "1 - exp(-1/2)",
+    "at": "2026-11-27T03:58:48.272Z"
+   },
+   "recheck": {
+    "ok": true,
+    "passed": true,
+    "mid": 0.3934693402873666,
+    "rad": 6.593178415491414e-19,
+    "delta": 0,
+    "method": "flint-arb",
+    "reason": "recomputed interval (precision 256) contains the certified mid: delta=0 <= 1.3186356830982827e-18",
+    "at": "2026-11-27T03:58:48.386Z"
+   }
+  }
+ },
+ "A2_Abar_log_and_model": {
+  "log_q_pi": {
+   "q1155": {
+    "cert": {
+     "ok": true,
+     "mid": 2.953562868553247,
+     "rad": 3.015033283256556e-17,
+     "contains": true,
+     "method": "flint-arb",
+     "precision": 128,
+     "budget_ms": 60000,
+     "expression": "log(1155/pi)/2",
+     "at": "2026-11-27T03:58:48.500Z"
+    },
+    "recheck": {
+     "ok": true,
+     "passed": true,
+     "mid": 2.953562868553247,
+     "rad": 3.015033283256556e-17,
+     "delta": 0,
+     "method": "flint-arb",
+     "reason": "recomputed interval (precision 256) contains the certified mid: delta=0 <= 6.030066566513112e-17",
+     "at": "2026-11-27T03:58:48.614Z"
+    }
+   },
+   "q15015": {
+    "cert": {
+     "ok": true,
+     "mid": 4.236037547284015,
+     "rad": 1.906152233376053e-16,
+     "contains": true,
+     "method": "flint-arb",
+     "precision": 128,
+     "budget_ms": 60000,
+     "expression": "log(15015/pi)/2",
+     "at": "2026-11-27T03:58:48.726Z"
+    },
+    "recheck": {
+     "ok": true,
+     "passed": true,
+     "mid": 4.236037547284015,
+     "rad": 1.906152233376053e-16,
+     "delta": 0,
+     "method": "flint-arb",
+     "reason": "recomputed interval (precision 256) contains the certified mid: delta=0 <= 3.812304466752106e-16",
+     "at": "2026-11-27T03:58:48.841Z"
+    }
+   },
+   "q30030": {
+    "cert": {
+     "ok": true,
+     "mid": 4.582611137563988,
+     "rad": 1.4669930617557898e-16,
+     "contains": true,
+     "method": "flint-arb",
+     "precision": 128,
+     "budget_ms": 60000,
+     "expression": "log(30030/pi)/2",
+     "at": "2026-11-27T03:58:48.956Z"
+    },
+    "recheck": {
+     "ok": true,
+     "passed": true,
+     "mid": 4.582611137563988,
+     "rad": 1.4669930617557898e-16,
+     "delta": 0,
+     "method": "flint-arb",
+     "reason": "recomputed interval (precision 256) contains the certified mid: delta=0 <= 2.9339861235115797e-16",
+     "at": "2026-11-27T03:58:49.068Z"
+    }
+   }
+  },
+  "model_half_log_qt0_2pi": {
+   "q30030_t20": {
+    "cert": {
+     "ok": true,
+     "mid": 5.733903684061011,
+     "rad": 4.059277148435961e-16,
+     "contains": true,
+     "method": "flint-arb",
+     "precision": 128,
+     "budget_ms": 60000,
+     "expression": "log(30030*20/(2*pi))/2",
+     "at": "2026-11-27T03:58:49.182Z"
+    },
+    "recheck": {
+     "ok": true,
+     "passed": true,
+     "mid": 5.733903684061011,
+     "rad": 4.059277148435961e-16,
+     "delta": 0,
+     "method": "flint-arb",
+     "reason": "recomputed interval (precision 256) contains the certified mid: delta=0 <= 8.118554296871922e-16",
+     "at": "2026-11-27T03:58:49.297Z"
+    }
+   },
+   "q30030_t5": {
+    "cert": {
+     "ok": true,
+     "mid": 5.040756503501066,
+     "rad": 3.1809588051954343e-16,
+     "contains": true,
+     "method": "flint-arb",
+     "precision": 128,
+     "budget_ms": 60000,
+     "expression": "log(30030*5/(2*pi))/2",
+     "at": "2026-11-27T03:58:49.422Z"
+    },
+    "recheck": {
+     "ok": true,
+     "passed": true,
+     "mid": 5.040756503501066,
+     "rad": 3.1809588051954343e-16,
+     "delta": 0,
+     "method": "flint-arb",
+     "reason": "recomputed interval (precision 256) contains the certified mid: delta=0 <= 6.361917610390869e-16",
+     "at": "2026-11-27T03:58:49.534Z"
+    }
+   },
+   "q1155_t5": {
+    "cert": {
+     "ok": true,
+     "mid": 3.4117082344903245,
+     "rad": 5.085630967762537e-17,
+     "contains": true,
+     "method": "flint-arb",
+     "precision": 128,
+     "budget_ms": 60000,
+     "expression": "log(1155*5/(2*pi))/2",
+     "at": "2026-11-27T03:58:49.648Z"
+    },
+    "recheck": {
+     "ok": true,
+     "passed": true,
+     "mid": 3.4117082344903245,
+     "rad": 5.085630967762537e-17,
+     "delta": 0,
+     "method": "flint-arb",
+     "reason": "recomputed interval (precision 256) contains the certified mid: delta=0 <= 1.0171261935525075e-16",
+     "at": "2026-11-27T03:58:49.762Z"
+    }
+   },
+   "q15015_t20": {
+    "cert": {
+     "ok": true,
+     "mid": 5.387330093781038,
+     "rad": 3.6201179768156976e-16,
+     "contains": true,
+     "method": "flint-arb",
+     "precision": 128,
+     "budget_ms": 60000,
+     "expression": "log(15015*20/(2*pi))/2",
+     "at": "2026-11-27T03:58:49.877Z"
+    },
+    "recheck": {
+     "ok": true,
+     "passed": true,
+     "mid": 5.387330093781038,
+     "rad": 3.6201179768156976e-16,
+     "delta": 0,
+     "method": "flint-arb",
+     "reason": "recomputed interval (precision 256) contains the certified mid: delta=0 <= 7.240235953631395e-16",
+     "at": "2026-11-27T03:58:49.991Z"
+    }
+   }
+  }
+ },
+ "A3_what_closed_form": {
+  "n2_t5": {
+   "magnitude": {
+    "cert": {
+     "ok": true,
+     "mid": 2.059175775603968,
+     "rad": 7.43076222995391e-17,
+     "contains": true,
+     "method": "flint-arb",
+     "precision": 128,
+     "budget_ms": 60000,
+     "expression": "pi * exp(-2*pi*0.096993660531709075152722218595644132*log(2))",
+     "at": "2026-11-27T03:59:20.780Z"
+    },
+    "recheck": {
+     "ok": true,
+     "passed": true,
+     "mid": 2.059175775603968,
+     "rad": 7.43076222995391e-17,
+     "delta": 0,
+     "method": "flint-arb",
+     "reason": "recomputed interval (precision 256) contains the certified mid: delta=0 <= 1.486152445990782e-16",
+     "at": "2026-11-27T03:59:20.896Z"
+    }
+   },
+   "real": {
+    "cert": {
+     "ok": true,
+     "mid": -2.0116396609850327,
+     "rad": 6.234774423110745e-17,
+     "contains": true,
+     "method": "flint-arb",
+     "precision": 128,
+     "budget_ms": 60000,
+     "expression": "pi * exp(-2*pi*0.096993660531709075152722218595644132*log(2)) * cos(2*pi*5*log(2))",
+     "at": "2026-11-27T03:59:21.012Z"
+    },
+    "recheck": {
+     "ok": true,
+     "passed": true,
+     "mid": -2.0116396609850327,
+     "rad": 6.234774423110745e-17,
+     "delta": 0,
+     "method": "flint-arb",
+     "reason": "recomputed interval (precision 256) contains the certified mid: delta=0 <= 1.246954884622149e-16",
+     "at": "2026-11-27T03:59:21.125Z"
+    }
+   },
+   "imag": {
+    "cert": {
+     "ok": true,
+     "mid": -0.43989856692904233,
+     "rad": 3.75972808649328e-18,
+     "contains": true,
+     "method": "flint-arb",
+     "precision": 128,
+     "budget_ms": 60000,
+     "expression": "-(pi * exp(-2*pi*0.096993660531709075152722218595644132*log(2))) * sin(2*pi*5*log(2))",
+     "at": "2026-11-27T03:59:21.241Z"
+    },
+    "recheck": {
+     "ok": true,
+     "passed": true,
+     "mid": -0.43989856692904233,
+     "rad": 3.75972808649328e-18,
+     "delta": 0,
+     "method": "flint-arb",
+     "reason": "recomputed interval (precision 256) contains the certified mid: delta=0 <= 7.51945617298656e-18",
+     "at": "2026-11-27T03:59:21.354Z"
+    }
+   }
+  },
+  "n3_t5": {
+   "magnitude": {
+    "cert": {
+     "ok": true,
+     "mid": 1.6083415269075114,
+     "rad": 8.81707351492445e-17,
+     "contains": true,
+     "method": "flint-arb",
+     "precision": 128,
+     "budget_ms": 60000,
+     "expression": "pi * exp(-2*pi*0.096993660531709075152722218595644132*log(3))",
+     "at": "2026-11-27T03:59:21.468Z"
+    },
+    "recheck": {
+     "ok": true,
+     "passed": true,
+     "mid": 1.6083415269075114,
+     "rad": 8.81707351492445e-17,
+     "delta": 0,
+     "method": "flint-arb",
+     "reason": "recomputed interval (precision 256) contains the certified mid: delta=0 <= 1.76341470298489e-16",
+     "at": "2026-11-27T03:59:21.584Z"
+    }
+   },
+   "real": {
+    "cert": {
+     "ok": true,
+     "mid": -1.606813336366126,
+     "rad": 4.5674847716192773e-17,
+     "contains": true,
+     "method": "flint-arb",
+     "precision": 128,
+     "budget_ms": 60000,
+     "expression": "pi * exp(-2*pi*0.096993660531709075152722218595644132*log(3)) * cos(2*pi*5*log(3))",
+     "at": "2026-11-27T03:59:21.702Z"
+    },
+    "recheck": {
+     "ok": true,
+     "passed": true,
+     "mid": -1.606813336366126,
+     "rad": 4.5674847716192773e-17,
+     "delta": 0,
+     "method": "flint-arb",
+     "reason": "recomputed interval (precision 256) contains the certified mid: delta=0 <= 9.134969543238555e-17",
+     "at": "2026-11-27T03:59:21.817Z"
+    }
+   },
+   "imag": {
+    "cert": {
+     "ok": true,
+     "mid": -0.07009542960239198,
+     "rad": 1.5049414191741494e-18,
+     "contains": true,
+     "method": "flint-arb",
+     "precision": 128,
+     "budget_ms": 60000,
+     "expression": "-(pi * exp(-2*pi*0.096993660531709075152722218595644132*log(3))) * sin(2*pi*5*log(3))",
+     "at": "2026-11-27T03:59:21.931Z"
+    },
+    "recheck": {
+     "ok": true,
+     "passed": true,
+     "mid": -0.07009542960239198,
+     "rad": 1.5049414191741494e-18,
+     "delta": 0,
+     "method": "flint-arb",
+     "reason": "recomputed interval (precision 256) contains the certified mid: delta=0 <= 3.0098828383482987e-18",
+     "at": "2026-11-27T03:59:22.044Z"
+    }
+   }
+  },
+  "n997_t5": {
+   "magnitude": {
+    "cert": {
+     "ok": true,
+     "mid": 0.04673665788853274,
+     "rad": 4.865870223145679e-19,
+     "contains": true,
+     "method": "flint-arb",
+     "precision": 128,
+     "budget_ms": 60000,
+     "expression": "pi * exp(-2*pi*0.096993660531709075152722218595644132*log(997))",
+     "at": "2026-11-27T03:59:22.170Z"
+    },
+    "recheck": {
+     "ok": true,
+     "passed": true,
+     "mid": 0.04673665788853274,
+     "rad": 4.865870223145679e-19,
+     "delta": 0,
+     "method": "flint-arb",
+     "reason": "recomputed interval (precision 256) contains the certified mid: delta=0 <= 9.731740446291358e-19",
+     "at": "2026-11-27T03:59:22.282Z"
+    }
+   },
+   "real": {
+    "cert": {
+     "ok": true,
+     "mid": -0.046217081892319385,
+     "rad": 2.6832559172708947e-18,
+     "contains": true,
+     "method": "flint-arb",
+     "precision": 128,
+     "budget_ms": 60000,
+     "expression": "pi * exp(-2*pi*0.096993660531709075152722218595644132*log(997)) * cos(2*pi*5*log(997))",
+     "at": "2026-11-27T03:59:22.397Z"
+    },
+    "recheck": {
+     "ok": true,
+     "passed": true,
+     "mid": -0.046217081892319385,
+     "rad": 2.6832559172708947e-18,
+     "delta": 0,
+     "method": "flint-arb",
+     "reason": "recomputed interval (precision 256) contains the certified mid: delta=0 <= 5.3665118345417894e-18",
+     "at": "2026-11-27T03:59:22.512Z"
+    }
+   },
+   "imag": {
+    "cert": {
+     "ok": true,
+     "mid": 0.006949570630506148,
+     "rad": 3.026891798393622e-19,
+     "contains": true,
+     "method": "flint-arb",
+     "precision": 128,
+     "budget_ms": 60000,
+     "expression": "-(pi * exp(-2*pi*0.096993660531709075152722218595644132*log(997))) * sin(2*pi*5*log(997))",
+     "at": "2026-11-27T03:59:22.626Z"
+    },
+    "recheck": {
+     "ok": true,
+     "passed": true,
+     "mid": 0.006949570630506148,
+     "rad": 3.026891798393622e-19,
+     "delta": 0,
+     "method": "flint-arb",
+     "reason": "recomputed interval (precision 256) contains the certified mid: delta=0 <= 6.053783596787244e-19",
+     "at": "2026-11-27T03:59:22.740Z"
+    }
+   }
+  },
+  "n997_t0": {
+   "magnitude": {
+    "cert": {
+     "ok": true,
+     "mid": 0.04673665788853274,
+     "rad": 4.865870223145679e-19,
+     "contains": true,
+     "method": "flint-arb",
+     "precision": 128,
+     "budget_ms": 60000,
+     "expression": "pi * exp(-2*pi*0.096993660531709075152722218595644132*log(997))",
+     "at": "2026-11-27T03:59:22.854Z"
+    },
+    "recheck": {
+     "ok": true,
+     "passed": true,
+     "mid": 0.04673665788853274,
+     "rad": 4.865870223145679e-19,
+     "delta": 0,
+     "method": "flint-arb",
+     "reason": "recomputed interval (precision 256) contains the certified mid: delta=0 <= 9.731740446291358e-19",
+     "at": "2026-11-27T03:59:22.966Z"
+    }
+   },
+   "real": {
+    "cert": {
+     "ok": true,
+     "mid": 0.04673665788853274,
+     "rad": 4.865870223145679e-19,
+     "contains": true,
+     "method": "flint-arb",
+     "precision": 128,
+     "budget_ms": 60000,
+     "expression": "pi * exp(-2*pi*0.096993660531709075152722218595644132*log(997)) * cos(2*pi*0*log(997))",
+     "at": "2026-11-27T03:59:23.080Z"
+    },
+    "recheck": {
+     "ok": true,
+     "passed": true,
+     "mid": 0.04673665788853274,
+     "rad": 4.865870223145679e-19,
+     "delta": 0,
+     "method": "flint-arb",
+     "reason": "recomputed interval (precision 256) contains the certified mid: delta=0 <= 9.731740446291358e-19",
+     "at": "2026-11-27T03:59:23.193Z"
+    }
+   },
+   "imag": {
+    "cert": {
+     "ok": true,
+     "mid": 0,
+     "rad": 0,
+     "contains": true,
+     "method": "flint-arb",
+     "precision": 128,
+     "budget_ms": 60000,
+     "expression": "-(pi * exp(-2*pi*0.096993660531709075152722218595644132*log(997))) * sin(2*pi*0*log(997))",
+     "at": "2026-11-27T03:59:23.306Z"
+    },
+    "recheck": {
+     "ok": true,
+     "passed": true,
+     "mid": 0,
+     "rad": 0,
+     "delta": 0,
+     "method": "flint-arb",
+     "reason": "recomputed interval (precision 256) contains the certified mid: delta=0 <= 0",
+     "at": "2026-11-27T03:59:23.418Z"
+    }
+   }
+  }
+ },
+ "A4_DN_finite_sum": {
+  "expr": "(log(17)**2)*(17**(-1.2)) + (log(19)**2)*(19**(-1.2)) + (log(23)**2)*(23**(-1.2)) + (log(29)**2)*(29**(-1.2)) + (log(31)**2)*(31**(-1.2)) + (log(37)**2)*(37**(-1.2)) + (log(41)**2)*(41**(-1.2)) + (log(43)**2)*(43**(-1.2)) + (log(47)**2)*(47**(-1.2)) + (log(53)**2)*(53**(-1.2)) + (log(59)**2)*(59**(-1.2)) + (log(61)**2)*(61**(-1.2))",
+  "finite_sum_n61": {
+   "cert": {
+    "ok": true,
+    "mid": 2.153405556763087,
+    "rad": 6.278807161406558e-17,
+    "contains": true,
+    "method": "flint-arb",
+    "precision": 128,
+    "budget_ms": 60000,
+    "expression": "(log(17)**2)*(17**(-1.2)) + (log(19)**2)*(19**(-1.2)) + (log(23)**2)*(23**(-1.2)) + (log(29)**2)*(29**(-1.2)) + (log(31)**2)*(31**(-1.2)) + (log(37)**2)*(37**(-1.2)) + (log(41)**2)*(41**(-1.2)) + (log(43)**2)*(43**(-1.2)) + (log(47)**2)*(47**(-1.2)) + (log(53)**2)*(53**(-1.2)) + (log(59)**2)*(59**(-1.2)) + (log(61)**2)*(61**(-1.2))",
+    "at": "2026-11-27T03:59:23.532Z"
+   },
+   "recheck": {
+    "ok": true,
+    "passed": true,
+    "mid": 2.153405556763087,
+    "rad": 6.278807161406558e-17,
+    "delta": 0,
+    "method": "flint-arb",
+    "reason": "recomputed interval (precision 256) contains the certified mid: delta=0 <= 1.2557614322813115e-16",
+    "at": "2026-11-27T03:59:23.646Z"
+   }
+  }
+ }
+}

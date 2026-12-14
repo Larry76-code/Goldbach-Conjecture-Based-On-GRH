@@ -1,0 +1,18 @@
+name = "ghproof"
+version = "0.1.0"
+defaultTargets = ["GHProof"]
+
+# These options match the settings under which every module was verified.
+[leanOptions]
+autoImplicit = true
+maxHeartbeats = 4000000
+
+# mathlib pinned to the revision used for the paper's formalization.
+# For a fast first build run:  lake exe cache get  (downloads prebuilt oleans)
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+
+[[lean_lib]]
+name = "GHProof"

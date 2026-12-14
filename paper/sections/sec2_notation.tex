@@ -1,0 +1,83 @@
+%! ----------------------------------------------------------------------
+\section{Notation and standing conventions}\label{sec:notation}
+
+Throughout, $N$ denotes a \emph{squarefree even} integer, $N\ge 6$ (so that
+$-1\not\equiv 1\pmod N$ and odd characters modulo $N$ exist); statements quantified over
+``all $N$'' mean all squarefree even $N\ge 6$ unless a threshold $N_0$ is specified.
+We write $\varphi$ for Euler's totient, $\Lambda$ for the von Mangoldt function,
+$\Gamma$ for the gamma function, and
+$\asinh(x)=\log(x+\sqrt{x^2+1})$. The symbol $\eps$ denotes an arbitrarily small
+positive quantity; implied constants in $\ll$, $O(\cdot)$ may depend on $\eps$ and on the
+fixed parameters $\varphi$ (the weight function) and $T$ (the height window), but never on
+$N$, unless explicitly subscripted.
+
+\begin{itemize}[leftmargin=2em, itemsep=2pt, topsep=2pt]
+\item $X_N^-=\{\chi\bmod N:\chi(-1)=-1\}$, the odd Dirichlet characters modulo $N$;
+$|X_N^-|=\varphi(N)/2$. We systematically use the normalisation
+$\frac{2}{\varphi(N)}\sum_{\chi\in X_N^-}$, which equals the mean over the family.
+\item $S(N)=2C_2\prod_{p\mid N,\,p>2}(p-1)/(p-2)$ is the singular series,
+with $C_2=\prod_{p>2}(1-(p-1)^{-2})$ the twin-prime constant; one has
+$S(N)\ge 2C_2>1$ and $S(N)\ll\log\log N$, and
+$C_2 N/\varphi(N)\ll S(N)\ll N/\varphi(N)$ \cite[(4.7)]{li2026conditional}.
+\item $\delta_N=\sqrt{S(N)/N}\,(\log N)^{3/2}$ \cite[(1.5)]{li2026conditional}.
+\item $\eta_N=h(N)^2(\log N)^3/(N S(N))$, where $h$ is the admissible parameter of
+Hypothesis $S$; the constraint $\eta_N\le 1/4$ is part of the hypothesis.
+\item $\alpha_N=1/\log N$, $\beta=1/8$,
+$S_N=\{\alpha_N<\sigma<\beta\}$ (the Hardy strip), and
+$\Gamma_N=\{\sigma\in\{\alpha_N,\beta\},\ t\in\RR\}$ its two boundary lines
+\cite[(2.14)--(2.15)]{li2026conditional}.
+\item $\Gamma_N(T)=\Gamma_N\cap\{|t|\le T\}$ the truncated window at height $T\ge2$;
+the numerical certificates use $T=40$ (also $T=20,60,160$ for cross-checks), and
+$\Delta t=1$ is the fixed grid spacing on $\Gamma_N(T)$.
+\item $\bfW=\{s:\alpha_N\le\sigma\le\beta,\ |t|\le T\}$ the closed strip window.
+\item $d\mu(s)=|ds|/|1+s|^2$ on $\Gamma_N(T)$; $L^2(\Gamma_N(T))=L^2(\Gamma_N(T),d\mu)$.
+\item $\mu_1=\int_{\Gamma_N(T)}|dz|/|1+z|=2\bigl[\asinh(T/(1+\alpha_N))+
+\asinh(T/(1+\beta))\bigr]\le 4\asinh T$.
+\item $\sigma_0=1/\log N$ (the rigidity scale; note $\sigma_0=\alpha_N$),
+$s_0=\tfrac12+\sigma_0+it_0$ with $t_0\in[0,T]$, and
+\[
+u_s(\gamma)=\frac{1}{s-i\gamma},
+\qquad
+w(\gamma)=\frac{\sigma_0}{\sigma_0^2+(t_0-\gamma)^2}=\Reop u_{s_0}(\gamma)
+\]
+the Cauchy point kernel and its Poisson real part at the scale $\sigma_0$.
+\item $\mathrm{GRH}(N)$: the generalised Riemann hypothesis at modulus $N$ in the form
+used by \cite[pp.~2--3]{li2026conditional}---every nontrivial zero of $L(s,\chi)$,
+$\chi\bmod N$, lies on $\Reop s=\tfrac12$; under $\mathrm{GRH}(N)$ the operator $T_N$ is
+compact, Hilbert--Schmidt and self-adjoint, the residual $E_N$ is holomorphic on
+$0<\Reop s,\Reop z<3/2$, and zeros are written $\rho=\tfrac12+i\gamma$
+\cite[(2.13), Prop.~4.5, Prop.~5.3]{li2026conditional}.
+\item $G(N)=\#\{p_1,p_2:p_1+p_2=N\}$ the Goldbach count; $c_\varphi$ the weighted
+Hardy--Littlewood constant depending on the admissible weight $\varphi$
+\cite{li2026conditional}.
+\item $\ordop(\chi,w)$ denotes the order of vanishing of $L(s,\chi)$ at $w$.
+\item $C_B$ denotes the absolute conductor-uniform constant of the strip theorem
+Theorem~\ref{thm:B2}; $C(A)$ the constant of the diagonal rigidity hypothesis $R(A)$
+(Definition~\ref{def:RA}); $C_1=C_1(A)$ the constant of the point-value rigidity
+hypothesis $R^{\sharp}(A)$ (Definition~\ref{def:Rsharp}; Theorem~\ref{thm:main} writes
+$C_1=F\,C$); $C$, $N_0$ those of $B_1(A)$.
+
+\end{itemize}
+
+We record the two elementary orthogonalities used throughout, which are valid for
+squarefree even $N$ and $(nm,N)=1$:
+\begin{equation}\label{eq:odd-orth}
+\frac{2}{\varphi(N)}\sum_{\chi\in X_N^-}\chi(n)\bar\chi(m)
+= \mathbf 1_{n\equiv m\bmod N}-\mathbf 1_{n\equiv -m\bmod N},
+\end{equation}
+the odd-character projection of the full orthogonality relation
+\cite{mathlib2020}; and its conjugate-linear partner
+$\frac{2}{\varphi(N)}\sum_{\chi\in X_N^-}\chi(n)\chi(m)
+=\mathbf 1_{nm\equiv 1\bmod N}-\mathbf 1_{nm\equiv -1\bmod N}$.
+For real parts, writing $\Reop a\,\Reop b=\tfrac14(ab+\bar a b+a\bar b+\bar a\bar b)$,
+these yield the four-term expansion used in Section~\ref{sec:gw}.
+All sums over zeros $\sum_\gamma$, $\sum_{\gamma,\gamma'}$ are ordered and include the
+diagonal $\gamma=\gamma'$ and multiplicities; the pair sum
+$\sum_{\gamma,\gamma'}w(\gamma)w(\gamma')$ equals $(\sum_\gamma w(\gamma))^2$ exactly.
+
+Two further conventions: (i) all identities labelled ``exact'' are algebraic identities
+with zero residual, valid without any unproved analytic hypothesis; (ii) all numerical
+values labelled ``certified'' are enclosed by flint-arb intervals at 128-bit precision
+with independent recomputation (\texttt{gh\_arb\_certify} + \texttt{gh\_arb\_recheck}),
+see Section~\ref{sec:verification} and Appendix~\ref{app:anchors}. Values labelled
+``probe'' are double-precision computations used for orientation only.

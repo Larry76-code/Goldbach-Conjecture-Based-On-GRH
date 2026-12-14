@@ -1,0 +1,200 @@
+%! ----------------------------------------------------------------------
+\section{The fixed-$h$ relative bound $W_1$}\label{app:w1}
+
+This appendix records a sufficient target for the positivity of $G(N)$ that is
+strictly weaker than the condition $B_1$ of Section~\ref{sec:ladder}, together with
+its explicit constant and its machine-checked sufficiency proof. It is logically
+independent of the main equivalence theorem: $B_1$ is used there because it is
+equivalent to $R(A)$, whereas positivity alone needs only a fixed value of the
+admissible parameter $h$ in Hypothesis~$S$.
+
+\subsection{The target and its constant}
+
+Let $\varphi$ be a nonzero weight function on $[0,1]$, supported in $[1/3,2/3]$,
+symmetric about $1/2$, and nonnegative; $\varphi(N)$ continues to denote Euler's
+totient. We normalise $\int_0^1\varphi(u)\,du=1$ and put
+\[
+  c_\varphi=\int_0^1\varphi(u)^2\,du>0 .
+\]
+Following Li--Liu \cite[(2.5)]{li2026conditional}, set
+\[
+  \Phi(u)=\sqrt{u}\,\varphi(u),\qquad
+  V(u)=\Phi(u)-u\Phi'(u)=\sqrt{u}\Bigl(\frac{\varphi(u)}{2}-u\varphi'(u)\Bigr),
+\]
+and define the absolute constant
+\[
+  C_Q=\frac{e^2}{2\pi}\int_0^\infty \frac{|V(u)|^2}{u}\,du
+     =\frac{e^2}{2\pi}\int_0^1\Bigl(\frac{\varphi(u)}{2}-u\varphi'(u)\Bigr)^2du .
+\]
+By Proposition~7.4 of \cite{li2026conditional}, the Riesz vector of the
+quadratic form satisfies $Q_N=\norm{v_N}^2\le C_Q$ (their inequality (7.15)).
+Set
+\[
+  H_0=\frac{2C_Q}{c_\varphi},\qquad
+  c=\frac{1}{\sqrt3\,H_0}.
+\]
+
+\begin{definition}[The relative bound $W_1$]\label{def:w1}
+We say that $W_1$ holds if, for every sufficiently large even $N$ satisfying
+$\mathrm{GRH}(N)$, the spectral function $X_N(q)$ has no zeros in
+$\Reop q>1-\eta_N$, where
+\[
+  \eta_N=\frac{H_0^2(\log N)^3}{N\,S(N)}.
+\]
+\end{definition}
+
+By the zero--norm dictionary \eqref{eq:dictionary-intro} (Li--Liu
+\cite[Thm.~6.1, Eq.~(2.28)]{li2026conditional}), $W_1$ is equivalent to
+\[
+  \norm{T_N}\le \frac{S(N)}{2H_0\sqrt{1-\eta_N}} .
+\]
+Since $S(N)\ge2C_2>0$ (Li--Liu \cite[(4.7)]{li2026conditional}), $\eta_N\to0$;
+for all sufficiently large $N$ we have $\eta_N\le1/4$ and
+$\sqrt{1-\eta_N}\ge\sqrt3/2$, hence $W_1$ implies the simpler bound
+\begin{equation}\label{eq:w1-norm}
+  \norm{T_N}\le\frac{S(N)}{\sqrt3\,H_0}=c\,S(N).
+\end{equation}
+It is this consequence, not the zero-free statement itself, that is used for
+positivity below; the bound \eqref{eq:w1-norm} is a convenient sufficient form
+of $W_1$.
+
+For later use we also define the single-quadratic-form statement $W_2(\delta)$,
+$\delta\in(0,1)$:
+\begin{equation}\label{eq:w2}
+  W_2(\delta):\qquad \langle T_Nv_N,v_N\rangle\le(1-\delta)c_\varphi S(N).
+\end{equation}
+It is not an independent hypothesis: by the Hardy identity
+$G(N)=c_\varphi S(N)-\langle T_Nv_N,v_N\rangle$ it is equivalent to the
+positive-proportional lower bound $G(N)\ge\delta c_\varphi S(N)$.
+
+\subsection{Relation with $B_1$, $R(A)$ and $S$}
+
+\begin{proposition}\label{prop:w1-implications}
+The following implications hold for all admissible parameters:
+\begin{enumerate}[label=(\roman*)]
+\item $B_1(A)\Rightarrow W_1$ for every $A>0$, and $R(A)\Rightarrow W_1$;
+  consequently $R\Rightarrow W_1$.
+\item $W_1\Rightarrow W_2(1-1/(2\sqrt3))$.
+\item $W_2(\delta)\Rightarrow G(N)\ge\delta c_\varphi S(N)>0$.
+\item $W_1$ does not imply $B_1(A)$ for any $A>0$, and does not imply $S$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) $B_1(A)$ gives $\norm{T_N}\le C(\log N)^{-A}=o(S(N))$, while $W_1$ is
+implied by the bound $\norm{T_N}\le cS(N)$; thus $B_1(A)$ implies $W_1$ for
+large $N$. The equivalence $R(A)\Leftrightarrow B_1(A)$ of Theorem~C gives
+$R(A)\Rightarrow W_1$, and $R\Rightarrow R(A)$ gives the last claim.
+(ii) By Cauchy--Schwarz, $|\langle T_Nv_N,v_N\rangle|\le Q_N\norm{T_N}\le
+C_QcS(N)=c_\varphi S(N)/(2\sqrt3)=(1-1/(2\sqrt3))c_\varphi S(N)$.
+(iii) This is the Hardy identity $G(N)=c_\varphi S(N)-\langle T_Nv_N,v_N\rangle$.
+(iv) A family with $\norm{T_N}\asymp S(N)/(2H_0)$ (of the order of $S(N)\asymp\log\log N$,
+up to the fixed factor $1/(2H_0)$) satisfies the exact $W_1$ bound
+$\norm{T_N}\le S(N)/(2H_0\sqrt{1-\eta_N})$ for large $N$, but violates $B_1(A)$
+for every $A>0$ and violates $\norm{T_N}=o(S(N))$; hence neither $B_1$ nor $S$ is
+a consequence of $W_1$.
+\end{proof}
+
+Thus $B_1$ is sufficient but not minimal. The implications of the paper sharpen
+to
+\[
+  R(A)\Rightarrow B_1(A)\Rightarrow S\Rightarrow W_1\Rightarrow W_2\Rightarrow G>0
+\]
+(up to the stated parameters). In particular $W_1$ is strictly weaker than
+$B_1(0)$: the latter is $\norm{T_N}\le C$, while $W_1$ permits the slow growth
+$\norm{T_N}\lesssim S(N)\ll\log\log N$.
+
+\subsection{The fixed-$h$ sufficiency}
+
+\begin{theorem}\label{thm:w1-suff}
+Assume $\mathrm{GRH}(N)$ for every sufficiently large even $N$, and assume $W_1$.
+Then for all sufficiently large even $N$,
+\[
+  G(N)\ge \Bigl(1-\frac{1}{2\sqrt3}\Bigr)c_\varphi S(N)>0 .
+\]
+Consequently, if the effective finite-verification clause $N_S\le4\times10^{18}$
+of \cite[Prop.~4.1]{zeng2026conditional} is supplied (the range below being
+covered by computation), the binary Goldbach conjecture follows. No asymptotic
+formula is required.
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:w1-norm} and the exact quadratic-form identity
+$G(N)=c_\varphi S(N)-\langle T_Nv_N,v_N\rangle$, we have
+$|\langle T_Nv_N,v_N\rangle|\le Q_N\norm{T_N}\le C_QcS(N)
+=c_\varphi S(N)/(2\sqrt3)$. Hence
+$G(N)\ge(1-1/(2\sqrt3))c_\varphi S(N)>0$.
+\end{proof}
+
+Li--Liu's Theorem~1.1 is stated with $h(N)\to\infty$, but the divergence of $h$
+is used only to improve the error $O(S(N)/h(N))$ to $o(S(N))$; the substitution
+(2.28) and the estimate $G(N)=c_\varphi S(N)+O_\varphi(S(N)/h(N))$ are valid
+verbatim for fixed $h=H_0$ \cite[Thm.~1.1 and its proof]{li2026conditional}.
+Positivity needs only the fixed proportion above. The admissibility condition
+$\eta_N\le1/4$ holds above an absolute threshold in $N$.
+
+\subsection{Explicit constants}
+
+Take
+\[
+  \varphi(u)=c_0\exp\Bigl(-\frac{1}{(u-\frac13)(\frac23-u)}\Bigr)
+  \quad\text{on }\Bigl[\frac13,\frac23\Bigr],\qquad
+  \varphi=0\ \text{elsewhere},
+\]
+where $c_0$ is chosen so that $\int_0^1\varphi=1$. (Li--Liu's normalisation
+$0\le\varphi\le1$ is not used in any identity; the constants $H_0$ and $c$ are
+invariant under $\varphi\mapsto\lambda\varphi$.) The resulting constants are:
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}l l l@{}}
+\toprule
+quantity & value & radius \\
+\midrule
+$c_\varphi$ & $14.7970297092563620857$ & $2.0\times10^{-48}$ \\
+$C_Q$ & $5901.88467564548258522$ & $8.8\times10^{-48}$ \\
+$H_0$ & $797.71208027696621541$ & $1.1\times10^{-46}$ \\
+$c$ & $7.2375771091390433807\times10^{-4}$ & $9.9\times10^{-53}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The values are enclosed by Arb intervals computed by rigorous adaptive quadrature
+after the substitution $s=6u-3=\tanh t$, which makes the integrands entire and
+permits explicit tail bounds. The certificate is \texttt{certs/W1\_H0.json};
+\texttt{scripts/verify\_certs.py} checks it, and an independent 512-bit
+recomputation is recorded in \texttt{certs/W1\_H0\_recheck512.json}.
+
+The admissibility threshold $\eta_N\le1/4$ holds for $N\ge2.7\times10^{10}$; at
+$N=4\times10^{18}$ (with $S(N)=2$, a representative value) one has $\eta_N=6.25\times10^{-9}$,
+$cS(N)=1.4475\times10^{-3}$ and $\delta_N=1.98\times10^{-7}$, so $W_1$ is
+strictly weaker than $R$ at that height. The threshold $cS(N)$ equals the pure
+Cauchy--Schwarz positivity threshold $c_\varphi S(N)/C_Q$ divided by $2\sqrt3$.
+
+\subsection{Formalisation}
+
+The sufficiency theorem is formalised in the module
+\texttt{GHProof.W1Sufficiency}. For arbitrary reals $S,c,C_Q,Q_N,T,q,G$ with
+$Q_N\le C_Q$, $T\le S/(\sqrt3 H_0)$ (where $H_0=2C_Q/c$), $|q|\le Q_NT$ and
+$G=cS-q$, the theorem \texttt{w1\_sufficiency\_sharp} proves
+\[
+  G\ge\Bigl(1-\frac1{2\sqrt3}\Bigr)cS>0;
+\]
+\texttt{w1\_sufficiency} records the weaker constant $2/3$, and
+\texttt{w1\_of\_zeroFreeWidth} formalises the fixed-$h$ dictionary
+$\eta\le1/4,\ T\le S/(2H_0\sqrt{1-\eta})\Rightarrow T\le S/(\sqrt3H_0)$.
+The abstract statements of $W_1$, $W_2$ and $S$ are in
+\texttt{GHProof.W1Spec}. All exported declarations depend only on
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\subsection{Where the remaining gap is}
+
+Relative to the GRH baseline $\norm{T_N}\ll(\log N)^2$ (Li--Liu
+Theorem~6.2), $W_1$ requires
+\[
+  \norm{T_N}\le cS(N)\quad\text{with}\quad \frac{(\log N)^2}{cS(N)}=(\log N)^{2+o(1)},
+\]
+equivalently a width gain $(\log N)^{4+o(1)}$. In the notation of
+Section~\ref{sec:gap} this is the $A=0$ end of the $R(A)$ scale. The paired
+explicit formula of Section~\ref{sec:gap} pays three of the four logarithmic
+powers (the uniform error exponent $c=3$), leaving $(\log N)^{1+\eps}$; closing
+this last power requires zero repulsion beyond the GRH-level input, which is not
+available. Thus $W_1$ is not proved in this paper either.

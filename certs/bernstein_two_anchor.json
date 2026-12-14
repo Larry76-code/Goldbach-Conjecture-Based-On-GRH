@@ -1,0 +1,26 @@
+{
+ "at": "2026-11-27T05:21:36.791Z",
+ "expression": "2**(-200)",
+ "params": {},
+ "cert": {
+  "ok": true,
+  "mid": 6.223015277861142e-61,
+  "rad": 0,
+  "contains": true,
+  "method": "flint-arb",
+  "precision": 128,
+  "budget_ms": 60000,
+  "expression": "2**(-200)",
+  "at": "2026-11-27T05:21:36.420Z"
+ },
+ "recheck": {
+  "ok": true,
+  "passed": true,
+  "mid": 6.223015277861142e-61,
+  "rad": 0,
+  "delta": 0,
+  "method": "flint-arb",
+  "reason": "recomputed interval (precision 256) contains the certified mid: delta=0 <= 0",
+  "at": "2026-11-27T05:21:36.621Z"
+ }
+}

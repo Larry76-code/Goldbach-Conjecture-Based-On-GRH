@@ -1,0 +1,105 @@
+%! ----------------------------------------------------------------------
+\section{Future directions}\label{sec:future}
+
+The results of this paper reduce the Goldbach problem, conditionally, to a single sharply
+stated input (Theorem~\ref{thm:rate-layer}), and they open several concrete lines of
+attack, which we list with the precise statements they would close.
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=3em, itemsep=4pt]
+\item \textbf{The rate layer (the unique remaining gap).} Establish the family
+$2$-level density of the odd characters modulo squarefree even $N$ at scale
+$\sigma_0=1/\log N$ on Fourier support $\Lambda=4+2A$ with relative precision
+$(\log N)^{-(2+A)}$ (Theorem~\ref{thm:rate-layer}). Any unconditional or
+$\mathrm{GRH}$-conditional theorem of this type---even for a single $A\ge0$---closes
+the chain: together with Theorems~\ref{thm:main}, \ref{thm:ladder},
+\ref{thm:goldbach-S} and the effective clause it implies binary Goldbach. The natural
+substeps are: (a) an unconditional Type-I ($\widetilde S_1,\widetilde M$) evaluation at
+fixed $N$ with explicit error, along the lines of the function-field Type-I
+computations \cite{bui2020typei}; (b) a ratios-conjecture-free treatment of the Type-II
+terms $\widetilde T^\pm$ for the odd-character family.
+
+\item \textbf{The open bridges of Theorem~\ref{thm:main}.} Prove the two missing
+implications that connect the rigidity forms: (a) the grid-to-continuous bridge
+$R^{\flat}(A)\Rightarrow R^{\sharp}(A)$, equivalently the diagonal-to-full-window bridge
+$R(A)\Rightarrow R^{\sharp}(A)$; the natural statement here is a lemma of the form
+$R(A)$ plus $\mathrm{hDist}(N,T)$ implies a $\sigma_0$-Lipschitz bound for the pair
+deviation. Item (b) is the height extension $B_1^{(T)}(A)\Rightarrow B_1(A)$ for a growing
+window $T=T(N)$, whose exponent cost is quantified in Remark~\ref{rem:height}.
+Closing (a) upgrades the headline equivalence of Theorem~\ref{thm:main} to
+$B_1^{(T)}\Longleftrightarrow R(A)$ in the diagonal family-average form; closing both
+upgrades it to $B_1\Longleftrightarrow R(A)$ for the full operator, which together with
+Theorem~\ref{thm:ladder} completes the chain from $R(A)$ to Goldbach.
+
+\item \textbf{Explicit main terms for the Guinand--Weil two-level cross terms.}
+Promote the identity of Theorem~\ref{thm:gw-expansion} from an exact bookkeeping
+statement to an explicit asymptotic: compute the main terms of
+$\widetilde S_1,\widetilde M,\widetilde T^\pm$ (Type-I/II family objects) to the
+precision required by the rate layer, including the $t_0$-dependence through the phase
+$e^{-2\pi it_0\log n}$. This amounts to a conductor-uniform two-level explicit formula
+for the odd Dirichlet family, generalising the one-level template
+\cite{mackall2016lowlying,hughes2002linear}.
+
+\item \textbf{PSD-kernel positivity as an independent line.} Study the Gram kernel
+$K(s,z)=(2/\varphi)\sum_\chi(L'/L)(s,\chi)(L'/L)(z,\chi)$ through its
+positive-semidefinite structure rather than through its norm. The quantified lower
+bounds of Proposition~\ref{prop:lemmaD} show that $\chi$-truncated and fixed-dimensional
+Galerkin model classes miss the target by large certified factors; a positivity
+argument that uses the \emph{full} family simultaneously (e.g.\ a concentration
+inequality on the spectrum of $K$, or a second-moment bound on the per-character
+deviations of Proposition~\ref{prop:Q1Q2}(iv)) would bypass those lower bounds
+entirely, because they are lower bounds on subclasses.
+
+\item \textbf{Effective threshold $N_S\le4\times10^{18}$.} Make explicit the
+``sufficiently large'' constant of the conditional Goldbach theorem
+\cite[Thm.~1.1]{li2026conditional} and of its effective clause
+\cite[Prop.~4.1]{zeng2026conditional}, in order to close the finite-verification clause
+that completes the conditional chain. Concretely: trace the constants of
+Theorem~\ref{thm:goldbach-S} through the Hardy quadratic form and the baseline
+Theorem~6.2 of \cite{li2026conditional}, and derive an explicit $N_S$; any
+$N_S\le4\times10^{18}$ suffices, the range below being verified computationally
+\cite{oliveira2014goldbach}. The Lean declaration
+\texttt{GHProof.Ladder.EffectiveThresholdOK} is the formal placeholder for this
+statement.
+
+\item \textbf{Formalisation of the analytic layer.} Extend the Lean library
+\texttt{GHProof} from the algebraic/finite-dimensional core to the analytic steps:
+contour integrals and the residue theorem (the Cauchy integral formula is available in
+mathlib \cite{mathlib2020}), the partial-fraction decomposition of entire functions of
+order one, and the Guinand--Weil contour derivation. This would convert the quoted
+Theorem~\ref{thm:B2} and the statement-only analytic hooks (\texttt{E6Sufficiency},
+\texttt{ZeroPairRigidity}) into library theorems, making the entire E1--E6 chain
+machine-checked end to end.
+
+\item \textbf{Quantitative comparison with random-matrix theory.} Compare the
+rigidity scale $\sigma_0=1/\log N$ and the expectation functional $\widetilde E_N$ with
+the Montgomery pair-correlation prediction \cite{montgomery1973pair}, the Katz--Sarnak
+symmetry classification \cite{katzSarnak1999}, and the rigidity theory of determinantal
+point processes \cite{charlier2020rigidity}. A precise conjecture for the $t_0$-uniform
+$2$-level deviation at support $\Lambda=4$ (the $A=0$ case)---including its
+$\mathrm{Var}\approx0.09(\log N)^2$ scale---would give the rate layer a concrete target
+and a falsifiable numerical signature (extending the panel of
+Section~\ref{sec:empirical} to larger conductors with certified zero sets).
+
+\item \textbf{Conductor-uniform explicit bounds beyond the GRH window.} Generalise the
+strip theorem (Theorem~\ref{thm:B2}) and the paired explicit formula (Theorems
+\ref{thm:paired-identity}--\ref{thm:paired-uniform}) from the windowed hypotheses $\mathrm{hDist}/H_B$ to
+general $L$-functions and to the unconditional setting: explicit conductor-uniform
+bounds for $|L'/L|$ and for disc zero-counts in the bulk strip
+$[\tfrac12+\alpha_N,\tfrac58]$, for families beyond the odd Dirichlet characters
+(e.g.\ primitive characters of large conductor, quadratic twists, Maass-form
+$L$-functions). Such bounds would replace the window hypothesis by a theorem and would
+make the compression of Corollary~\ref{cor:gap-compression} unconditional in the input
+direction.
+\item \textbf{The fixed-$h$ relative bound $W_1$.} Prove the zero-free statement of
+Appendix~\ref{app:w1}, equivalently the operator-norm bound $\norm{T_N}\le cS(N)$ with
+the explicit constant $c=7.2376\ldots\times10^{-4}$; by Theorem~\ref{thm:w1-suff} this
+already gives $G(N)\ge(1-1/(2\sqrt3))c_\varphi S(N)>0$, hence binary Goldbach together
+with the effective finite-verification clause. Relative to the GRH baseline
+$\norm{T_N}\ll(\log N)^2$ this asks for a gain $(\log N)^{2+o(1)}$ in norm
+(equivalently $(\log N)^{4+o(1)}$ in zero-free width), the $A=0$ end of
+Theorem~\ref{thm:rate-layer}; the paired explicit formula leaves a single logarithmic
+power of this gain open. This target is strictly weaker than $B_1$, but it does not
+remove the parity obstruction discussed in Section~\ref{sec:future}: a proof must
+supply Type-II (zero-pair) information.
+
+\end{enumerate}

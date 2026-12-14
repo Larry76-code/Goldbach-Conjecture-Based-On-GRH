@@ -1,0 +1,251 @@
+%! ----------------------------------------------------------------------
+\section{Zero-pair rigidity $R(A)$}\label{sec:rigidity}
+
+\subsection{The zero-pair object and its weights}\label{sec:rigidity-objects}
+Throughout this section $N$ is squarefree even, $T\ge2$ is fixed, $\sigma_0=1/\log N$,
+$s_0=\tfrac12+\sigma_0+it_0$ with $t_0\in[0,T]$, and $\chi\in X_N^-$. Recall the Poisson
+weight
+\[
+w(\gamma)=\frac{\sigma_0}{\sigma_0^2+(t_0-\gamma)^2}=\Reop u_{s_0}(\gamma),
+\qquad
+u_s(\gamma)=\frac{1}{s-i\gamma},
+\]
+the real part of the Cauchy point kernel, at the scale $\sigma_0$. The choice of scale is
+forced by the E1--E6 chain: $\sigma_0=\alpha_N$ is the left boundary line of
+$\Gamma_N$, and the Poisson kernel is the exact real part produced by the Hadamard
+partial fractions of $(L'/L)(\tfrac12+s,\chi)$ (Section~\ref{sec:e2}); a smooth weight of
+width $\sigma_0$ is the natural analogue of the exponential-moment test functions through
+which rigidity is characterised for determinantal point processes
+\cite{charlier2020rigidity}.
+
+For each $\chi\in X_N^-$ we write its zeros under the $\mathrm{GRH}(N)$ reading as
+$\rho=\tfrac12+i\gamma$; the definitions below make sense for general $\rho$ by replacing
+$w(\gamma)$ with $\Reop 1/(s_0-\rho)$ (unconditional reading), and reduce to the
+$w$-weighted form under $\mathrm{GRH}(N)$. Define the one-level statistic and its pair sum:
+\begin{equation}\label{eq:Wchi}
+W_\chi(t_0)=\sum_{\gamma}w(\gamma),
+\qquad
+\sum_{\gamma,\gamma'}w(\gamma)w(\gamma')=W_\chi(t_0)^2
+\end{equation}
+(ordered pairs, diagonal included, multiplicities included). The family objects are the
+mean, the variance, and the family pair sum:
+\begin{equation}\label{eq:family-objects}
+\Wb_N(t_0)=\frac{2}{\varphi(N)}\sum_{\chi\in X_N^-}W_\chi(t_0),
+\qquad
+\Varop_N(t_0)=\frac{2}{\varphi(N)}\sum_{\chi\in X_N^-}\bigl(W_\chi(t_0)-\Wb_N(t_0)\bigr)^2,
+\end{equation}
+\begin{equation}\label{eq:pairsum}
+\mathrm{Pair}_N(t_0):=\frac{2}{\varphi(N)}\sum_{\chi\in X_N^-}\sum_{\gamma,\gamma'}
+w(\gamma)w(\gamma')
+=\frac{2}{\varphi(N)}\sum_{\chi\in X_N^-}W_\chi(t_0)^2
+=\Wb_N(t_0)^2+\Varop_N(t_0),
+\end{equation}
+the last equality being the elementary variance identity (formalised as
+\texttt{pairMeanOdd\_eq\_Wbar\_sq\_add\_Var} in the companion module
+\texttt{GHProof.CrossMap}).
+
+\subsection{The expectation functional $\widetilde E_N$}\label{sec:rigidity-Etilde}
+The expectation term against which the pair sum is measured is obtained by expanding the
+partial-fraction formula for $L'/L$ and bookkeeping every term; we give the full chain,
+which is an identity at each step.
+
+Write the Hadamard decomposition (Theorem~\ref{thm:B2} below, at the level of
+$(L'/L)$) in the folded form
+\begin{equation}\label{eq:Btilde}
+\frac{L'}{L}(\tfrac12+s,\chi)=\widetilde B_\chi(\tfrac12+s)+\sum_\gamma u_s(\gamma),
+\qquad
+\widetilde B_\chi(s)=B_\chi(s)+C_\chi,
+\end{equation}
+where
+$B_\chi(s)=b(\chi)-\tfrac12\log(q/\pi)-\tfrac12(\Gamma'/\Gamma)((s+\kappa)/2)$ with
+$\kappa=1$ for odd $\chi$, and
+$C_\chi=\sum_\rho 1/\rho=(L'/L)(\tfrac12,\chi)-B_\chi(\tfrac12)$ is defined by
+evaluation, so no convergence issue arises; on the window one has
+$|\widetilde B_\chi(\tfrac12+s)|\ll\log(q(2+|s|))$ uniformly. Set
+\begin{equation}\label{eq:P0P1}
+P_{0,\chi}(s_0)=\sum_\gamma u_{s_0}(\gamma),
+\qquad
+P_{1,\chi}(t_0)=\sum_\gamma\frac{(t_0-\gamma)w(\gamma)}{\sigma_0},
+\end{equation}
+\begin{equation}\label{eq:Kchi}
+K_\chi=\sum_{\gamma,\gamma'}\Reop\Bigl(\frac{1}{s_0-\rho}\,\frac{1}{\bar s_0-\bar\rho'}\Bigr).
+\end{equation}
+The identities
+\begin{align}
+\Bigl|\frac{L'}{L}(s_0,\chi)\Bigr|^2
+&=|B_\chi|^2+2\Reop\bigl(\overline B_\chi(P_{0,\chi}+C_\chi)\bigr)
++2\Reop\bigl(P_{0,\chi}\,\overline C_\chi\bigr)+|C_\chi|^2+K_\chi,
+\label{eq:i1}\\
+T_N(s_0,\bar s_0)
+&=\frac{2}{\varphi(N)}\sum_{\chi\in X_N^-}\Bigl|\frac{L'}{L}(s_0,\chi)\Bigr|^2
+-D_N(2\sigma_0)-K_N(s_0,\bar s_0)
+\label{eq:i2}\\
+K_\chi&=\sum_{\gamma,\gamma'}w(\gamma)w(\gamma')+X_\chi,\\
+X_\chi&=\frac{1}{\sigma_0^2}\sum_{\gamma,\gamma'}(t_0-\gamma)(t_0-\gamma')w(\gamma)w(\gamma')
+\label{eq:i4}
+\end{align}
+hold termwise (the first by expanding $|B+A|^2$ with $A=P_{0,\chi}+C_\chi$; the second is
+the E3 diagonal identity of Section~\ref{sec:e3}; the third is the real-part expansion of
+$u_{s_0}(\gamma)\overline{u_{s_0}(\gamma')}$).
+
+\begin{definition}[Expectation functional]\label{def:Etilde}
+Define
+\begin{equation}\label{eq:Eexact}
+E^{\mathrm{exact}}_N(t_0)=D_N(2\sigma_0)+K_N(s_0,\bar s_0)
+-\frac{2}{\varphi(N)}\sum_{\chi\in X_N^-}\Bigl[
+|B_\chi|^2+2\Reop\bigl(\overline B_\chi(P_{0,\chi}+C_\chi)\bigr)
++2\Reop\bigl(P_{0,\chi}\,\overline C_\chi\bigr)+|C_\chi|^2\Bigr],
+\end{equation}
+and the gauge-shifted expectation
+\begin{equation}\label{eq:Etilde-def}
+\widetilde E_N(t_0)=E^{\mathrm{exact}}_N(t_0)-\frac{2}{\varphi(N)}\sum_{\chi\in X_N^-}X_\chi(t_0).
+\end{equation}
+\end{definition}
+
+
+
+The six pieces of $E^{\mathrm{exact}}$ are: the diagonal $D_N(2\sigma_0)$; the
+continued-model kernel $K_N(s_0,\bar s_0)$; and, per character, $|B_\chi|^2$, the linear
+cross terms $2\Reop(\overline B_\chi(P_{0,\chi}+C_\chi))$ and
+$2\Reop(P_{0,\chi}\overline C_\chi)$, and $|C_\chi|^2$. The gauge shift
+$-(2/\varphi)\sum_\chi X_\chi$ folds the exact kernel $K_\chi$ into the
+$w$-product form. Two calibration conventions are in force: the only free parameter is the
+constant $C(A)$ of Definition~\ref{def:RA} (it may depend on $A$ but not on $N$); and no
+term of order $O((\log N)^{-\alpha})$, $\alpha>0$, may be absorbed into $\widetilde E_N$,
+which prevents the trivialising device of defining the deviation into the expectation.
+
+\subsection{The rigidity hypotheses $R(A)$ and $R_{\max}(A)$}\label{sec:rigidity-RA}
+\begin{definition}[Zero-pair rigidity]\label{def:RA}
+Let $A\ge0$. \emph{Zero-pair rigidity} $R(A)$ is the hypothesis: there exists a constant
+$C(A)>0$ such that for every squarefree even $N$ and every $t_0\in[0,T]$,
+\begin{equation}\label{eq:RA-Q2}
+\Bigl|\mathrm{Pair}_N(t_0)-\widetilde E_N(t_0)\Bigr|
+=\Bigl|\frac{2}{\varphi(N)}\sum_{\chi\in X_N^-}\sum_{\gamma,\gamma'}w(\gamma)w(\gamma')
+-\widetilde E_N(t_0)\Bigr|
+\;\le\;C(A)(\log N)^{-A}.
+\end{equation}
+The \emph{strengthened per-character form} $R_{\max}(A)$ is the hypothesis: there exists
+$C(A)>0$ such that for every squarefree even $N$, every $t_0\in[0,T]$ and every
+$\chi\in X_N^-$,
+\begin{equation}\label{eq:RA-Q1}
+\Bigl|\sum_{\gamma,\gamma'}w(\gamma)w(\gamma')-\widetilde E_{N,\chi}(t_0)\Bigr|
+\;\le\;C(A)(\log N)^{-A},
+\end{equation}
+where the per-character expectations $\widetilde E_{N,\chi}(t_0)$ satisfy the bookkeeping
+identity $\frac{2}{\varphi(N)}\sum_{\chi\in X_N^-}\widetilde E_{N,\chi}(t_0)
+=\widetilde E_N(t_0)$.
+\end{definition}
+
+\begin{definition}[Point-value and grid rigidity forms]\label{def:Rsharp}
+Let $A\ge0$ and let
+$\Gamma_N^{\sharp}(T)=\{\sigma+ij:\sigma\in\{\alpha_N,\beta\},\ j\in\ZZ,\ |j|\le T\}$
+be the unit grid ($\Delta t=1$) on the truncated boundary lines.
+\begin{enumerate}[label=(\roman*), leftmargin=3em]
+\item $R^{\sharp}(A)$ \emph{(continuous point-value form)}: there exists $C_1>0$ such
+that for every squarefree even $N$,
+\begin{equation}\label{eq:RA-point}
+|E_N(s,\bar z)|\le C_1(\log N)^{-A}
+\qquad\forall\,(s,z)\in\Gamma_N(T)\times\Gamma_N(T);
+\end{equation}
+by Lemma~\ref{lem:E5} this is the pair-deviation bound for the full Cauchy-kernel
+double sum on the whole window, off-diagonal included.
+\item $R^{\flat}(A)$ \emph{(grid form)}: the same inequality restricted to
+$(s_j,s_k)\in\Gamma_N^{\sharp}(T)^2$.
+\end{enumerate}
+Then $R^{\sharp}(A)\Rightarrow R^{\flat}(A)\Rightarrow R(A)$: the first restriction is
+immediate, and the second is the diagonal evaluation $s=\bar z=s_0$ combined with the
+closure identity \eqref{eq:closure} (each grid point $t_0=j$ with $j\in[0,T]\cap\ZZ$
+gives \eqref{eq:RA-Q2} with $C(A)=C_1$). The converse bridges
+$R^{\flat}(A)\Rightarrow R^{\sharp}(A)$ and $R(A)\Rightarrow R^{\sharp}(A)$ are
+\emph{open} and are discussed in Remark~\ref{rem:bridges}.
+\end{definition}
+
+The family-average form \eqref{eq:RA-Q2} ($Q_2$) is the pair-correlation
+reading of the point-value form $R^{\sharp}(A)$ (its restriction to the diagonal
+$s=\bar z=s_0$ through the closure identity \eqref{eq:closure}); the chain
+$R^{\sharp}\Rightarrow R^{\flat}\Rightarrow R(A)$ is proved in
+Definition~\ref{def:Rsharp}, while the forward step E4 of
+Section~\ref{sec:equivalence} produces the grid form $R^{\flat}$ and the reverse step
+E6 consumes the continuous form $R^{\sharp}$. The per-character form \eqref{eq:RA-Q1}
+($Q_1$) is the strengthening. A third reading---a literal sup over individual pairs, requiring
+$|w(\gamma)w(\gamma')-E_{\gamma,\gamma'}|\le(\log N)^{-A}$ pairwise---is excluded a
+priori: at $\gamma=\gamma'=t_0$ one has $w(t_0)w(t_0)=\sigma_0^{-2}=(\log N)^2$, far
+larger than $(\log N)^{-A}$. The only meaningful ``max'' readings are the window-total
+deviations, per family ($Q_2$) or per character ($Q_1$).
+
+\begin{proposition}[Basic relations]\label{prop:Q1Q2}
+For every $A\ge0$:
+\begin{enumerate}[label=(\roman*), leftmargin=3em]
+\item Monotonicity: if $0\le A\le A'$, then $R(A')\Rightarrow R(A)$ (same constant $C$);
+likewise for $R_{\max}$ (formalised as \texttt{RA\_antitone} in the companion module
+\texttt{GHProof.CrossMap}).
+\item $R_{\max}(A)\Rightarrow R(A)$: the triangle inequality over the family average,
+with constant $2C(A)$ absorbed into the free constant (formalised as
+\texttt{RAmax\_imp\_RA}, ibid.).
+\item $R(A)\not\Rightarrow R_{\max}(A)$ in general: without further structure the
+per-character deviations may cancel in the family average, so that the family deviation is
+$\le(\log N)^{-A}$ while individual deviations are as large as
+$\varphi(N)^{1/2}$-multiples of it.
+\item \emph{Open question.} A second-moment hypothesis of the form
+$\frac{2}{\varphi}\sum_\chi|\mathrm{Dev}_\chi|^2\le C'(\log N)^{-2A}$ implies only
+$\max_\chi|\mathrm{Dev}_\chi|\le(\varphi C'/2)^{1/2}(\log N)^{-A}
+\asymp N^{1/2-o(1)}(\log N)^{-A}$, far from the per-character target
+$(\log N)^{-A}$; a bridge $R(A)\Rightarrow R_{\max}(A+\tfrac12+o(1))$ would require a
+much stronger variance threshold (of order $(\log N)^{-2A-1}\,N^{-1}$), and no such
+bound is currently available. The literature anchors only the linear one-level statistics
+\cite{hughes2002linear,mackall2016lowlying}, and the $Q_1/Q_2$ shape at the two-level is
+conjecture-level \cite{bui2020typei}. We do not use this bridge anywhere.
+\end{enumerate}
+\end{proposition}
+
+\subsection{The Guinand--Weil family identity}\label{sec:rigidity-gw}
+The following identity is the structural core of the paper's expectation theory. It is
+\emph{exact} (zero residual) and \emph{unconditional}: it requires neither
+$\mathrm{GRH}$ nor any density hypothesis, and it holds for fixed $N$, not in a limit.
+
+\begin{theorem}[Guinand--Weil family identity]\label{thm:gwfamily}
+For every squarefree even $N$ and every $t_0\in[0,T]$,
+\begin{equation}\label{eq:closure}
+\mathrm{Pair}_N(t_0)-\widetilde E_N(t_0)=T_N(s_0,\bar s_0),
+\end{equation}
+equivalently
+\begin{equation}\label{eq:gw-identity}
+\widetilde E_N(t_0)=\Wb_N(t_0)^2+\Varop_N(t_0)-T_N(s_0,\bar s_0).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Substituting \eqref{eq:i1} into \eqref{eq:i2} and unfolding gives
+$T_N(s_0,\bar s_0)=\frac{2}{\varphi}\sum_\chi K_\chi-E^{\mathrm{exact}}_N(t_0)$;
+combining with \eqref{eq:i4} and the definition \eqref{eq:Etilde-def} of the gauge,
+\[
+\mathrm{Pair}_N(t_0)-\widetilde E_N(t_0)
+=\frac{2}{\varphi}\sum_\chi\bigl(K_\chi-X_\chi\bigr)-\widetilde E_N(t_0)
+=\frac{2}{\varphi}\sum_\chi K_\chi-E^{\mathrm{exact}}_N(t_0)
+=T_N(s_0,\bar s_0),
+\]
+the second equality using $\widetilde E_N=E^{\mathrm{exact}}-(2/\varphi)\sum_\chi X_\chi$.
+Equation \eqref{eq:gw-identity} follows from the variance identity in
+\eqref{eq:pairsum}. Each step is a termwise identity; the $w$-weighted reading of
+\eqref{eq:i4} is the $\mathrm{GRH}(N)$ specialisation, while the general-$\rho$ reading
+(with $w(\gamma)$ replaced by $\Reop 1/(s_0-\rho)$) is unconditional.
+\end{proof}
+
+Two consequences deserve emphasis. First, the rigidity statement $R(A)$ is equivalent, at
+the diagonal $s_0$, to a point-value bound on the residual:
+\begin{equation}\label{eq:R-diag-point}
+R(A)\ \text{at}\ s_0\ \Longleftrightarrow\
+|E_N(s_0,\bar s_0)|=|T_N(s_0,\bar s_0)|\le C_1(\log N)^{-A}
+\ \text{for all}\ t_0\in[0,T],
+\end{equation}
+by \eqref{eq:closure}; this is the bridge that Section~\ref{sec:e5}--\ref{sec:e6} extends
+to the full window $\Gamma_N(T)\times\Gamma_N(T)$. Second, the expectation is of honest
+size: $\widetilde E_N$ contains the principal terms $\Wb_N^2\asymp(\log N)^2/4$ and
+$\Varop_N$ (numerically $\approx0.09(\log N)^2$, see Appendix~\ref{app:anchors}), i.e.
+$\widetilde E_N=\Theta((\log N)^2)$, whereas the target deviation in
+\eqref{eq:RA-Q2} is $(\log N)^{-A}$; the cancellation of these principal terms against
+$\mathrm{Pair}_N$ is exactly the rigidity content, and the closed evaluation of
+$\widetilde E_N$ is delivered by the explicit formulas of Section~\ref{sec:gw} (not by
+the identity \eqref{eq:closure} itself, which is exact but does not evaluate the pieces).
+We record the numerical scale: at $N=30030$ one has $(\log N)^2\approx106.3$ while
+$(\log N)^{-1}\approx0.097$; the principal-term slippage is about $1100\times$ at $A=1$.

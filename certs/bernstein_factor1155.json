@@ -1,0 +1,26 @@
+{
+ "at": "2026-11-27T05:21:47.716Z",
+ "expression": "(1 + (1/log(1155))/(4*40))**-200 / ((1/log(1155))/(4*40))",
+ "params": {},
+ "cert": {
+  "ok": true,
+  "mid": 945.0943867578352,
+  "rad": 1.1605079652565331e-14,
+  "contains": true,
+  "method": "flint-arb",
+  "precision": 128,
+  "budget_ms": 60000,
+  "expression": "(1 + (1/log(1155))/(4*40))**-200 / ((1/log(1155))/(4*40))",
+  "at": "2026-11-27T05:21:47.362Z"
+ },
+ "recheck": {
+  "ok": true,
+  "passed": true,
+  "mid": 945.0943867578352,
+  "rad": 1.1605079652565331e-14,
+  "delta": 0,
+  "method": "flint-arb",
+  "reason": "recomputed interval (precision 256) contains the certified mid: delta=0 <= 2.3210159305130662e-14",
+  "at": "2026-11-27T05:21:47.553Z"
+ }
+}

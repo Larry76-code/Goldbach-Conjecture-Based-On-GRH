@@ -1,0 +1,284 @@
+%! ----------------------------------------------------------------------
+\section{Introduction}\label{sec:intro}
+
+\subsection{The Goldbach problem}\label{sec:intro-goldbach}
+The binary Goldbach conjecture asserts that every even integer $N\ge 4$ is a sum of two
+primes. The heuristic asymptotic
+\[
+G(N)\;=\;\#\{p_1,p_2 \text{ primes}: p_1+p_2=N\} \;\sim\; S(N)\frac{N}{(\log N)^2},
+\]
+where $S(N)=2C_2\prod_{p\mid N,\,p>2}(p-1)/(p-2)$ is the ($2C_2$-normalised) singular
+series of Section~\ref{sec:notation}, goes back to Hardy and
+Littlewood \cite{hardy1923partitio}; the conjecture has been verified by computation for all
+even $N\le 4\times10^{18}$ \cite{oliveira2014goldbach}, but no proof is known, and
+unconditional results only reach estimates of the form
+$\#\{p\le X: p,\,N-p \text{ prime}\}\gg S(N)N/(\log N)^2$ through the linear-sieve
+circle method or Chen-type results. The difficulty is entirely in the error term: all
+sieve-based and circle-method arguments lose at least one power of $\log N$ against the
+main term.
+
+Recently, Li and Liu \cite{li2026conditional} proposed a conditional route of a different
+kind. Fix an even integer $N$, and consider the residual kernel
+\[
+E_N(s,z)=P_N(s,z)-D_N(s+z)-K_N(s,z),
+\qquad
+P_N(s,z)=\frac{2}{\varphi(N)}\sum_{\chi\in X_N^-}\frac{L'}{L}(\tfrac12+s,\chi)\frac{L'}{L}(\tfrac12+z,\bar\chi),
+\]
+where $X_N^-$ is the family of odd Dirichlet characters modulo $N$ and
+$D_N,K_N$ are explicit diagonal and continued-model kernels (see
+\eqref{eq:PN-def}--\eqref{eq:TN} in Section~\ref{sec:hypS-operator}). Under a
+Riemann-Hypothesis-type assumption
+$\mathrm{GRH}(N)$ at modulus $N$, the residual defines a compact self-adjoint
+Hilbert--Schmidt operator $T_N$ on a Hardy space of the two boundary lines
+$\Gamma_N=\{\sigma\in\{\alpha_N,\beta\},\,t\in\RR\}$, $\alpha_N=1/\log N$, $\beta=1/8$,
+and the arithmetic error $|G(N)-c_\varphi S(N)|$ is controlled by the operator norm
+$\norm{T_N}$ through an exact quadratic-form identity. Li--Liu then formulate
+Hypothesis~$S$: for a preassigned function $h(N)\to\infty$ with
+$\eta_N=h(N)^2(\log N)^3/(NS(N))\le 1/4$ eventually, the spectral function $X_N(q)$
+(whose zeros are determined by the eigenvalues of $T_N$) has no zeros in
+$\Reop q>1-\eta_N$; under $S$ together with $\mathrm{GRH}(N)$ they prove
+$G(N)=c_\varphi S(N)+O_\varphi(S(N)/h(N))$ \cite[Thm.~1.1]{li2026conditional} (the limit $h\to\infty$ is used only to pass to $o(S(N))$; a fixed $h$ already gives positivity, see Appendix~\ref{app:w1}). Zeng
+\cite{zeng2026conditional} supplies the decisive finite-verification clause: if the
+hypothesis in question holds effectively for all $N\ge N_S$ with an explicit
+$N_S\le 4\times10^{18}$, then binary Goldbach follows outright, the range
+$N<4\times10^{18}$ being covered by computation \cite{oliveira2014goldbach}; the
+threshold $N_S$ itself remains to be made explicit.
+
+A structural fact at the heart of this circle of ideas, proved by Li--Liu
+\cite[Thm.~6.1, Eq.~(2.28)]{li2026conditional}, is the
+\emph{zero--norm dictionary}: Hypothesis~$S$ at modulus $N$ is \emph{equivalent} to the
+operator-norm inequality
+\begin{equation}\label{eq:dictionary-intro}
+S(N;h) \quad\Longleftrightarrow\quad \norm{T_N}\;\le\;\frac{S(N)}{2h(N)\sqrt{1-\eta_N}},
+\end{equation}
+with $\eta_N=h^2(\log N)^3/(NS(N))$. Thus the search for a proof of Goldbach along this
+route reduces to a purely spectral problem about the family
+$\{(L'/L)(\tfrac12+s,\chi)\}_{\chi\in X_N^-}$.
+
+\subsection{Zero-pair rigidity}\label{sec:intro-rigidity}
+What structure of the zeros of $L(s,\chi)$ would make $\norm{T_N}$ small? Expanding the
+logarithmic derivatives by Hadamard's partial-fraction formula and averaging over
+$\chi\in X_N^-$ shows that $E_N(s,\bar z)$ equals, exactly, the difference between a
+\emph{weighted double sum over pairs of zeros}
+\[
+\frac{2}{\varphi(N)}\sum_{\chi\in X_N^-}\sum_{\gamma,\gamma'}
+u_s(\gamma)\bar u_z(\gamma')
+\]
+(weighted by the Cauchy kernel $u_s(\gamma)=1/(s-i\gamma)$, whose real part at the
+diagonal $s=\bar z=s_0=\tfrac12+\sigma_0+it_0$ is the Poisson weight
+$w(\gamma)=\sigma_0/(\sigma_0^2+(t_0-\gamma)^2)$, $\sigma_0=1/\log N$)
+and an explicit expectation-type term $\mathcal E(s,z)$ built from the archimedean data
+of $L(s,\chi)$ and the diagonal kernels. We call
+\emph{zero-pair rigidity} the hypothesis that this pair deviation is small; in this paper
+it appears in three forms with decreasing strength:
+$R^{\sharp}(A)$, the continuous point-value form
+\begin{equation}\label{eq:Rsharp-intro}
+R^{\sharp}(A):\qquad
+|E_N(s,\bar z)|\;\le\;C_1(\log N)^{-A}
+\quad\text{for all }(s,z)\in\Gamma_N(T)^2,
+\end{equation}
+its restriction $R^{\flat}(A)$ to the unit grid, and the diagonal family-average form
+\begin{equation}\label{eq:R-intro}
+R(A):\qquad
+\Bigl|\frac{2}{\varphi(N)}\sum_{\chi\in X_N^-}\sum_{\gamma,\gamma'}
+w(\gamma)w(\gamma')-\widetilde E_N(t_0)\Bigr|
+\;\le\;C(A)(\log N)^{-A}
+\quad\text{for all }t_0\in[0,T]
+\end{equation}
+(Definitions \ref{def:RA}--\ref{def:Rsharp}); $R^{\sharp}\Rightarrow R^{\flat}
+\Rightarrow R(A)$ are trivial, and the converse bridges are stated as open problems
+(Remark~\ref{rem:bridges}). Rigidity of this kind is the natural arithmetic analogue of
+the pair-correlation rigidity studied for the zeros of the Riemann zeta function since
+Montgomery \cite{montgomery1973pair}, and of the low-lying-zero phenomena for families of
+$L$-functions \cite{iwaniec2000lowlying,katzSarnak1999}. The key point, made precise in
+Section~\ref{sec:equivalence}, is that $R^{\sharp}(A)$ is \emph{exactly equivalent} to the
+truncated decay hypothesis $B_1^{(T)}(A)$ on $\norm{T_N^{(T)}}$: the pair layer is the
+unique place where an absolute gain over the $\mathrm{GRH}$ baseline
+$\norm{T_N}\ll(\log N)^2$ can be produced.
+
+\subsection{Main results}\label{sec:intro-results}
+Throughout, $B_1(A)$ denotes the hypothesis $\norm{T_N}\le C(\log N)^{-A}$ for the
+\emph{full} Hardy operator $T_N$ and all even $N\ge N_0$ (Definition \ref{def:B1}), and
+$B_1^{(T)}(A)$ its restriction to the truncated operator $T_N^{(T)}$ on
+$L^2(\Gamma_N(T),d\mu)$; $R(A)$, $R^{\sharp}(A)$, $R^{\flat}(A)$ denote the rigidity
+forms of \eqref{eq:R-intro}--\eqref{eq:Rsharp-intro} (Definitions
+\ref{def:RA}--\ref{def:Rsharp}). Our results are as follows.
+
+\textbf{Theorem A (ladder $B_1\Rightarrow S$; Section \ref{sec:ladder}).}
+Assume $B_1(A)$ for some $A>0$, with constant $C$. Then Hypothesis~$S$ holds for the
+explicit choice
+\[
+h(N)=\frac{S(N)(\log N)^A}{2C},
+\]
+which satisfies $h\to\infty$ and $\eta_N\le 1/4$ for all large $N$; more precisely
+$\norm{T_N}\le S(N)/(2h(N)\sqrt{1-\eta_N})$ holds for all large even $N$, which by
+\eqref{eq:dictionary-intro} is exactly $S(N;h)$. Consequently (Corollary
+\ref{thm:goldbach-conditional}) $B_1(A)$ together with $\mathrm{GRH}(N)$ implies
+$G(N)\sim c_\varphi S(N)$ for all sufficiently large even $N$; if moreover the (currently
+open) effective threshold $N_S\le 4\times10^{18}$ of \cite{zeng2026conditional} holds,
+binary Goldbach follows. The proof is elementary arithmetic; we give it in full.
+
+\textbf{Theorem B (Guinand--Weil family identity; Section \ref{sec:rigidity}).}
+For every squarefree even $N$ and every $t_0$,
+\[
+\widetilde E_N(t_0)=\Wb_N(t_0)^2+\Varop_N(t_0)-T_N(s_0,\bar s_0),
+\qquad
+s_0=\tfrac12+\sigma_0+it_0,
+\]
+exactly and unconditionally, where $\Wb_N$ and $\Varop_N$ are the family mean and variance
+of the one-level linear statistic $\sum_\gamma w(\gamma)$. Equivalently,
+$\frac{2}{\varphi(N)}\sum_{\chi}\sum_{\gamma,\gamma'}w(\gamma)w(\gamma')-\widetilde E_N(t_0)
+=T_N(s_0,\bar s_0)$ with zero residual. The identity does not require $\mathrm{GRH}$; the
+$w$-weighted reading of the zeros is the $\mathrm{GRH}$ specialisation.
+
+\textbf{Theorem C (main equivalence $B_1^{(T)}\Longleftrightarrow R^{\sharp}$, $c=0$;
+Section \ref{sec:equivalence}).}
+Assume $\mathrm{GRH}(N)$ for all squarefree even $N$, and fix $T\ge 2$, $\Delta t=1$.
+Then $B_1^{(T)}(A)\Longleftrightarrow R^{\sharp}(A)$ with \emph{zero} exponent shift.
+Quantitatively:
+(i) $B_1^{(T)}(A)\Rightarrow R^{\flat}(A)$ (the unit-grid point-value rigidity), with
+$C_1=F\,C\,(\log N)^{O(1)}\,(1+O(1/T))$, where the certified geometric factor is
+$F=((9/8)^2+T^2)/\Delta t=1601.265625$ at $T=40$;
+(ii) $R^{\sharp}(A)\Rightarrow B_1^{(T)}(A)$ with constant
+$C=C_1 S_N(T)$, where $S_N(T)=\mu_1(\Gamma_N(T))/(1+\alpha_N)\le 4\asinh T
+=17.528731392261992$ at $T=40$, with sharp value
+$S_{30030}(40)=15.595500342137951$. Both implications are unconditional at the operator
+level; $\mathrm{GRH}$ enters only through the zero reading $\rho=\tfrac12+i\gamma$ and
+the self-adjointness of $T_N$. The diagonal form $R(A)$ follows from $R^{\sharp}(A)$
+trivially; the converse bridge $R(A)\Rightarrow R^{\sharp}(A)$ and the height extension
+$B_1^{(T)}(A)\Rightarrow B_1(A)$ are stated as open problems (Remark~\ref{rem:bridges}
+and Section~\ref{sec:future}).
+
+\textbf{Theorem D (paired explicit formula; Section \ref{sec:gap}).}
+For $s,z$ in the window $\bfW=\{1/\log N\le \sigma\le 1/8,\ |t|\le T\}$ and for each
+$\chi\in X_N^-$, write $L'/L$ at $\tfrac12+s$ as the principal part over the disc
+$\mathcal D_\chi(s)=\{w: |w-(2+i\Imop s)|\le 7/2,\ L(\chi,w)=0\}$ plus a remainder
+$R_\chi(s)$ bounded by the conductor-uniform strip theorem. Then, unconditionally and
+exactly,
+\[
+P_N(s,z)=\frac{2}{\varphi(N)}\sum_{\chi\in X_N^-}\sum_{\rho\in\mathcal D_\chi(s)}
+\sum_{\rho'\in\mathcal D_{\bar\chi}(z)}
+\frac{\ordop(\chi,\rho)\,\ordop(\bar\chi,\rho')}{(\tfrac12+s-\rho)(\tfrac12+z-\rho')}
++\mathcal E(s,z),
+\]
+with the cross term $\mathcal E$ written explicitly; and under the window hypothesis
+$\mathrm{hDist}(N,T)$ (implied by the windowed $\mathrm{GRH}$), uniformly in $s,z\in\bfW$,
+\[
+|\mathcal E(s,z)|\;\le\;C_B^{\,2}\,(2\log N+1)\,(\log(N(2+T)))^2,
+\]
+i.e.\ error exponent $c=3$, which satisfies $3<4+A$ for every $A\ge 0$.
+
+\textbf{Theorem E (rate layer; Section \ref{sec:gap}).}
+Expanding the family identity through the Guinand--Weil explicit formula gives, exactly,
+\[
+\frac{2}{\varphi(N)}\sum_{\chi}\sum_{\gamma,\gamma'}w(\gamma)w(\gamma')
+=T_N(s_0,\bar s_0)+\bar A_N(t_0)^2+\tfrac12\widetilde D_N(t_0)
++\tfrac12\bigl[\widetilde S_1-\widetilde M+\widetilde T^+-\widetilde T^-\bigr]
++\widetilde C_N(t_0)+\widetilde R_N(t_0),
+\]
+where $\widetilde S_1,\widetilde M,\widetilde T^\pm$ are the Type-I/Type-II
+family objects (shift sums and multiplicative correlation sums of von Mangoldt weights),
+$\widetilde C_N$ is explicit, and $\widetilde R_N$ collects the off-line part (killed by
+$\mathrm{GRH}(N)$), the explicit family-average imprimitivity correction, and the
+truncation residuals. Under the calibration of
+Section~\ref{sec:rate-layer}, the unique remaining open problem is the family $2$-level
+density on Fourier support $\Lambda=4+2A$ at relative precision $(\log N)^{-(2+A)}$---a
+statement strictly stronger than the proved Montgomery range $\alpha\le 1$
+\cite{goldston2004notes} and the known $2$-level range $\sum|\xi|<2$
+\cite{riedtmann2018combinatorial}---and the resulting gap between $\mathrm{GRH}$-level
+input and $R(A)$ compresses from $(\log N)^{4+A+\eps}$ to $(\log N)^{1+A+\eps}$.
+
+\textbf{Theorem F (machine-checked core; Section \ref{sec:verification}).}
+The algebraic layer of Theorems A--E is formalized in a companion Lean~4 library built on
+mathlib \cite{mathlib2020}: sixteen modules plus the root module compile under Lean
+v4.37.0-rc1 with mathlib pinned at the commit recorded in the repository
+(\texttt{31ce06ea\ldots}); the build produces 180 \texttt{\#print axioms} reports, all
+lying within \texttt{[propext, Classical.choice, Quot.sound]} with zero occurrences of
+\texttt{sorryAx}, and the sources contain no \texttt{sorry},
+\texttt{admit}, \texttt{native\_decide}, \texttt{implemented\_by}, \texttt{unsafe},
+\texttt{axiom} or \texttt{opaque} declaration; the explicitly documented statement-only
+declarations are listed in Section~\ref{sec:verification}. The numerical constants
+(Theorem C's $F$, $S_N(T)$, $4\asinh 40$, the E3 diagonal anchors and the $C'$
+evaluations) are certified by interval arithmetic \cite{johansson2013rigorous} at
+128-bit precision with independent rechecks (28 certificate files, 197 checks;
+Section~\ref{sec:verification}); the D-side constants $13.182135/827.649$ are derived in
+closed form from a geometric series and cross-checked at double precision (their exact
+provenance is given in Appendix~\ref{app:anchors}).
+
+\subsection{Related work}\label{sec:intro-related}
+The operator-theoretic formulation of Goldbach goes back to \cite{li2026conditional},
+whose Hypotheses $S$ and $R$ and Theorems 1.1, 1.2, 6.1, 6.2 we use as the axiomatic
+input of Sections \ref{sec:hypS}--\ref{sec:ladder}; the effective clause
+$N_S\le 4\times10^{18}$ is due to \cite{zeng2026conditional}. On the zero-statistics side,
+the pair-correlation philosophy originates with Montgomery \cite{montgomery1973pair}; the
+proved range $F(\alpha)=\alpha+o(1)$ for $0\le\alpha\le 1$ is taken from
+\cite[Thm.~1]{goldston2004notes}, the known $2$-correlation range $\sum|\xi_j|<2$ from
+\cite{riedtmann2018combinatorial}; for the analogous function-field families, Liu and Qi
+\cite{liu2019lowlying} observe (their Remark 5.1) that even the relevant Riemann
+hypothesis is \emph{unlikely} to extend the one-level support beyond $[-1,1]$---we quote
+this observation in its precise form in Section~\ref{sec:rate-layer} rather than as a
+general theorem. The Guinand--Weil explicit formula for Dirichlet $L$-functions under
+$\mathrm{GRH}$ is taken from \cite[Lemma~8]{chirre2022conditional}; the one-level template
+at support $\Lambda=2$ with relative precision $(\log N)^{-1}$ from
+\cite{mackall2016lowlying}, and the variance theorem at support $\Lambda=1$ from
+\cite{hughes2002linear} (the trade law relating support to relative precision is
+calibrated from these two anchors in Section~\ref{sec:rate-layer}; it is a heuristic, not
+a literature theorem). The structural template of the paired explicit formula---expressing
+$|(L'/L)|^2$ through pairs of zeros---is the Riemann-zeta computation of
+\cite{fazzari2023joint}; the Type-I/II phenomenology in $2$-level densities is surveyed in
+\cite{bui2020typei}, with the twisted-second-moment technology of
+\cite{bui2018breaking}; the Montgomery--Odlyzko method for gaps between zeros is
+\cite{goldston2022montgomeryodlyzko}; positivity certificates in compact windows are
+studied in \cite{zhu2026weilpositivity}; rigidity theory for determinantal and related
+point processes is developed in \cite{charlier2020rigidity}, whose exponential-moment
+characterisation of rigidity motivates our choice of scale $\sigma_0=1/\log N$; the
+certification of complete zero lists goes back to \cite{buthe2013completeness}. General
+background on explicit formulas, the Hardy space of the strip, and sieve theory is
+\cite{weil1952,iwaniecKowalski2004,montgomeryVaughan2007}.
+
+The present paper is a complete and self-contained account of the reduction process from
+$S$ to the rigidity family $\{R(A),R^{\sharp}(A)\}$. Its contribution is threefold:
+(i) the elementary ladder $B_1\Rightarrow S$ with explicit $h$ (Theorem A), which
+shows that any uniform negative-log-power bound on $\norm{T_N}$ suffices; it is
+complemented in Appendix~\ref{app:w1} by a strictly weaker fixed-$h$ relative bound
+$W_1$, so $B_1$ is sufficient but not minimal; (ii) the full six-step derivation of the
+equivalence $B_1^{(T)}\Longleftrightarrow R^{\sharp}(A)$ with exact constants and
+exponent shift $c=0$ (Theorem C), including the two corrections to earlier formulations
+described in Remarks \ref{rem:quant-restriction} and \ref{rem:fourline}, together with an
+explicit inventory of the open bridges (Remark \ref{rem:bridges}); (iii) the quantitative
+localisation of the remaining gap (Theorems D--E), which reduces the problem to a single,
+sharply stated statement about the family $2$-level density.
+
+\subsection{Honesty boundary}\label{sec:intro-honesty}
+This paper does not prove $S$, $B_1$, $R(A)$, $\mathrm{GRH}(N)$, or Goldbach, nor the
+weaker targets $W_1$ and $W_2$ of Appendix~\ref{app:w1}. The main
+theorem is an equivalence between hypotheses, i.e.\ a reduction, and every conditional
+statement carries its hypotheses explicitly: Theorem A's Goldbach consequence requires
+$\mathrm{GRH}(N)$ and, for the final step, the currently open effective threshold
+$N_S\le 4\times10^{18}$; Theorem D's uniform error requires the window hypothesis
+$\mathrm{hDist}(N,T)$; the $w$-weighted reading of Theorem B's identity is the
+$\mathrm{GRH}$ specialisation; and the rigidity forms are related only by the proved
+implications $R^{\sharp}\Rightarrow R^{\flat}\Rightarrow R(A)$, the converse bridges
+being open. In particular the empirical panel of Section~\ref{sec:empirical} is a
+finite-$N$ consistency check, not evidence for an $N\to\infty$ statement, and the lower
+bounds of Section~\ref{sec:psdroute} quantify the status of one particular route rather
+than excluding any hypothesis. A complete assertion-to-source ledger accompanies this
+paper as supplementary material.
+
+\subsection{Organisation}\label{sec:intro-org}
+Section~\ref{sec:notation} fixes notation. Section~\ref{sec:hypS} states Hypothesis $S$,
+defines the operator $T_N$, and proves the zero--norm dictionary
+\eqref{eq:dictionary-intro} together with the conditional Goldbach theorem.
+Section~\ref{sec:ladder} contains the complete elementary proof of the ladder
+$B_1\Rightarrow S$. Section~\ref{sec:rigidity} defines the rigidity forms $R(A)$ (family
+average $Q_2$ and per-character $Q_1$), $R^{\sharp}(A)$ and $R^{\flat}(A)$, constructs
+the expectation functional $\widetilde E_N$, and proves the Guinand--Weil family identity
+(Theorem B). Section~\ref{sec:equivalence} runs the six steps E1--E6 and assembles the
+main equivalence $B_1^{(T)}\Longleftrightarrow R^{\sharp}(A)$ (Theorem C).
+Section~\ref{sec:gap} proves the paired explicit formula (Theorem D), derives the rate
+layer (Theorem E), and discusses the remaining gap, the PSD-kernel route, and the
+empirical panel. Section~\ref{sec:verification} describes the Lean and interval
+verification. Section~\ref{sec:future} lists concrete directions for future work,
+including the open bridges. Appendices \ref{app:symbols}--\ref{app:repro} collect the
+symbol table, the full E1--E6 derivation details, the numerical anchors with
+certificates, and the reproduction commands.

@@ -1,0 +1,79 @@
+{
+ "at": "2026-11-27T03:31:46.312Z",
+ "f_chi": "f_chi(s)=(L'/L)(1/2+it,chi); G1 t=0.5+j (j=0..9) J=10; q=2/phi=2/48",
+ "method_rigorous": "L'(s,chi) via Cauchy contour (r=1e-3,N=12,a=3) + rigorous M_a discretization bound; flint acb interval arithmetic end-to-end. Strict intervals [lo,hi] below.",
+ "min_qnorm2": {
+  "lo": "0.7348296431075773",
+  "hi": "0.7348296436902114",
+  "mid": "0.7348296433988943",
+  "n": 71,
+  "interval_lo": "0.7348296431075773",
+  "interval_hi": "0.7348296436902114"
+ },
+ "max_qnorm2": {
+  "lo": "16013.130721341864",
+  "hi": "16013.130724455192",
+  "mid": "16013.130722898528",
+  "n": 74,
+  "interval_lo": "16013.130721341864",
+  "interval_hi": "16013.130724455192"
+ },
+ "trace": {
+  "interval_lo": "18476.618728772755",
+  "interval_hi": "18476.618732585735",
+  "mid": "18476.618730679245"
+ },
+ "targets": {
+  "logd": 4.653960350157523,
+  "target_A1": 0.21487076054830437
+ },
+ "ratios": {
+  "min_over_target_A1": {
+   "expr": "0.7348296433988943/(1/log(105))",
+   "mid": 3.419868024498846,
+   "rad": 4.4272341612980904e-17,
+   "contains": true,
+   "method": "flint-arb",
+   "precision": 128,
+   "recheck_ok": true,
+   "recheck_passed": true,
+   "recheck_delta": 0
+  },
+  "max_over_target_A1": {
+   "expr": "16013.130722898528/(1/log(105))",
+   "mid": 74524.47546625903,
+   "rad": 1.1202967449697163e-12,
+   "contains": true,
+   "method": "flint-arb",
+   "precision": 128,
+   "recheck_ok": true,
+   "recheck_passed": true,
+   "recheck_delta": 0
+  },
+  "tr_over_Jtarget_A1": {
+   "expr": "18476.618730679245/(10*(1/log(105)))",
+   "mid": 8598.945097755903,
+   "rad": 7.270576081525738e-13,
+   "contains": true,
+   "method": "flint-arb",
+   "precision": 128,
+   "recheck_ok": true,
+   "recheck_passed": true,
+   "recheck_delta": 0
+  }
+ },
+ "inequalities": {
+  "min_gt_target": {
+   "expr": "0.7348296431075773 - (1/log(105))",
+   "mid": 0.5199588825592729,
+   "rad": 5.4424993914406434e-18,
+   "contains": true,
+   "method": "flint-arb",
+   "precision": 128,
+   "recheck_ok": true,
+   "recheck_passed": true,
+   "recheck_delta": 0
+  },
+  "deletable_count_A1": 0
+ }
+}

@@ -1,0 +1,244 @@
+{
+ "at": "2026-11-27T01:05:48.845Z",
+ "Cprime_interval_expression": "[C1^lo * S^lo, C1^hi * S^hi]  (C1 = R(A) hypothesis constant, supplied by paired explicit formula/C/D)",
+ "T40_selfadj": {
+  "N30030": 15.595500342137951,
+  "N510510": 15.934276254006773,
+  "universal_bound_4asinh40": 17.528731392261992
+ },
+ "T40_fallback": {
+  "N30030": 44.973064780746505,
+  "N510510": 45.91397281305097
+ },
+ "F_E4": {
+  "expr": "((9/8)**2 + 40**2)",
+  "mid": 1601.265625,
+  "rad": 0,
+  "contains": true,
+  "method": "flint-arb",
+  "recheck_ok": true,
+  "recheck_passed": true
+ },
+ "selfadj": [
+  {
+   "N": 30030,
+   "T": 20,
+   "expr": "2*(log(20/(1+1/log(30030)) + sqrt((20/(1+1/log(30030)))**2 + 1)) + log(20/(9/8) + sqrt((20/(9/8))**2 + 1)))/(1+1/log(30030))",
+   "mid": 13.070164544548351,
+   "rad": 3.443335299063141e-16,
+   "contains": true,
+   "method": "flint-arb",
+   "recheck_ok": true,
+   "recheck_passed": true
+  },
+  {
+   "N": 30030,
+   "T": 40,
+   "expr": "2*(log(40/(1+1/log(30030)) + sqrt((40/(1+1/log(30030)))**2 + 1)) + log(40/(9/8) + sqrt((40/(9/8))**2 + 1)))/(1+1/log(30030))",
+   "mid": 15.595500342137951,
+   "rad": 4.676399609871194e-16,
+   "contains": true,
+   "method": "flint-arb",
+   "recheck_ok": true,
+   "recheck_passed": true
+  },
+  {
+   "N": 30030,
+   "T": 60,
+   "expr": "2*(log(60/(1+1/log(30030)) + sqrt((60/(1+1/log(30030)))**2 + 1)) + log(60/(9/8) + sqrt((60/(9/8))**2 + 1)))/(1+1/log(30030))",
+   "mid": 17.073569013472373,
+   "rad": 2.3763890204762964e-16,
+   "contains": true,
+   "method": "flint-arb",
+   "recheck_ok": true,
+   "recheck_passed": true
+  },
+  {
+   "N": 30030,
+   "T": 160,
+   "expr": "2*(log(160/(1+1/log(30030)) + sqrt((160/(1+1/log(30030)))**2 + 1)) + log(160/(9/8) + sqrt((160/(9/8))**2 + 1)))/(1+1/log(30030))",
+   "mid": 20.649726743482997,
+   "rad": 7.253306980674978e-16,
+   "contains": true,
+   "method": "flint-arb",
+   "recheck_ok": true,
+   "recheck_passed": true
+  },
+  {
+   "N": 510510,
+   "T": 20,
+   "expr": "2*(log(20/(1+1/log(510510)) + sqrt((20/(1+1/log(510510)))**2 + 1)) + log(20/(9/8) + sqrt((20/(9/8))**2 + 1)))/(1+1/log(510510))",
+   "mid": 13.35983334481613,
+   "rad": 7.189686672667349e-16,
+   "contains": true,
+   "method": "flint-arb",
+   "recheck_ok": true,
+   "recheck_passed": true
+  },
+  {
+   "N": 510510,
+   "T": 40,
+   "expr": "2*(log(40/(1+1/log(510510)) + sqrt((40/(1+1/log(510510)))**2 + 1)) + log(40/(9/8) + sqrt((40/(9/8))**2 + 1)))/(1+1/log(510510))",
+   "mid": 15.934276254006773,
+   "rad": 8.543406600871877e-16,
+   "contains": true,
+   "method": "flint-arb",
+   "recheck_ok": true,
+   "recheck_passed": true
+  },
+  {
+   "N": 510510,
+   "T": 60,
+   "expr": "2*(log(60/(1+1/log(510510)) + sqrt((60/(1+1/log(510510)))**2 + 1)) + log(60/(9/8) + sqrt((60/(9/8))**2 + 1)))/(1+1/log(510510))",
+   "mid": 17.441071336085553,
+   "rad": 1.2173056896091392e-15,
+   "contains": true,
+   "method": "flint-arb",
+   "recheck_ok": true,
+   "recheck_passed": true
+  },
+  {
+   "N": 510510,
+   "T": 160,
+   "expr": "2*(log(160/(1+1/log(510510)) + sqrt((160/(1+1/log(510510)))**2 + 1)) + log(160/(9/8) + sqrt((160/(9/8))**2 + 1)))/(1+1/log(510510))",
+   "mid": 21.08671936171514,
+   "rad": 1.2617712091533676e-15,
+   "contains": true,
+   "method": "flint-arb",
+   "recheck_ok": true,
+   "recheck_passed": true
+  }
+ ],
+ "fallback": [
+  {
+   "N": 30030,
+   "T": 20,
+   "expr": "sqrt(sqrt((9/8)**2 + 20**2) * (2*20*(1/((1+1/log(30030))**2)/sqrt((1+1/log(30030))**2 + 20**2) + 1/((9/8)**2)/sqrt((9/8)**2 + 20**2))) * (2*(log(20/(1+1/log(30030)) + sqrt((20/(1+1/log(30030)))**2 + 1)) + log(20/(9/8) + sqrt((20/(9/8))**2 + 1)))) / (1+1/log(30030)))",
+   "mid": 29.112856986599066,
+   "rad": 1.3353198009503733e-15,
+   "contains": true,
+   "method": "flint-arb",
+   "recheck_ok": true,
+   "recheck_passed": true
+  },
+  {
+   "N": 30030,
+   "T": 40,
+   "expr": "sqrt(sqrt((9/8)**2 + 40**2) * (2*40*(1/((1+1/log(30030))**2)/sqrt((1+1/log(30030))**2 + 40**2) + 1/((9/8)**2)/sqrt((9/8)**2 + 40**2))) * (2*(log(40/(1+1/log(30030)) + sqrt((40/(1+1/log(30030)))**2 + 1)) + log(40/(9/8) + sqrt((40/(9/8))**2 + 1)))) / (1+1/log(30030)))",
+   "mid": 44.973064780746505,
+   "rad": 6.883035903479907e-16,
+   "contains": true,
+   "method": "flint-arb",
+   "recheck_ok": true,
+   "recheck_passed": true
+  },
+  {
+   "N": 30030,
+   "T": 60,
+   "expr": "sqrt(sqrt((9/8)**2 + 60**2) * (2*60*(1/((1+1/log(30030))**2)/sqrt((1+1/log(30030))**2 + 60**2) + 1/((9/8)**2)/sqrt((9/8)**2 + 60**2))) * (2*(log(60/(1+1/log(30030)) + sqrt((60/(1+1/log(30030)))**2 + 1)) + log(60/(9/8) + sqrt((60/(9/8))**2 + 1)))) / (1+1/log(30030)))",
+   "mid": 57.631432368543365,
+   "rad": 2.0879949074161497e-15,
+   "contains": true,
+   "method": "flint-arb",
+   "recheck_ok": true,
+   "recheck_passed": true
+  },
+  {
+   "N": 30030,
+   "T": 160,
+   "expr": "sqrt(sqrt((9/8)**2 + 160**2) * (2*160*(1/((1+1/log(30030))**2)/sqrt((1+1/log(30030))**2 + 160**2) + 1/((9/8)**2)/sqrt((9/8)**2 + 160**2))) * (2*(log(160/(1+1/log(30030)) + sqrt((160/(1+1/log(30030)))**2 + 1)) + log(160/(9/8) + sqrt((160/(9/8))**2 + 1)))) / (1+1/log(30030)))",
+   "mid": 103.49942824877307,
+   "rad": 1.0666803696339269e-15,
+   "contains": true,
+   "method": "flint-arb",
+   "recheck_ok": true,
+   "recheck_passed": true
+  },
+  {
+   "N": 510510,
+   "T": 20,
+   "expr": "sqrt(sqrt((9/8)**2 + 20**2) * (2*20*(1/((1+1/log(510510))**2)/sqrt((1+1/log(510510))**2 + 20**2) + 1/((9/8)**2)/sqrt((9/8)**2 + 20**2))) * (2*(log(20/(1+1/log(510510)) + sqrt((20/(1+1/log(510510)))**2 + 1)) + log(20/(9/8) + sqrt((20/(9/8))**2 + 1)))) / (1+1/log(510510)))",
+   "mid": 29.728680064190538,
+   "rad": 1.0200656804796537e-15,
+   "contains": true,
+   "method": "flint-arb",
+   "recheck_ok": true,
+   "recheck_passed": true
+  },
+  {
+   "N": 510510,
+   "T": 40,
+   "expr": "sqrt(sqrt((9/8)**2 + 40**2) * (2*40*(1/((1+1/log(510510))**2)/sqrt((1+1/log(510510))**2 + 40**2) + 1/((9/8)**2)/sqrt((9/8)**2 + 40**2))) * (2*(log(40/(1+1/log(510510)) + sqrt((40/(1+1/log(510510)))**2 + 1)) + log(40/(9/8) + sqrt((40/(9/8))**2 + 1)))) / (1+1/log(510510)))",
+   "mid": 45.91397281305097,
+   "rad": 1.415046519428862e-15,
+   "contains": true,
+   "method": "flint-arb",
+   "recheck_ok": true,
+   "recheck_passed": true
+  },
+  {
+   "N": 510510,
+   "T": 60,
+   "expr": "sqrt(sqrt((9/8)**2 + 60**2) * (2*60*(1/((1+1/log(510510))**2)/sqrt((1+1/log(510510))**2 + 60**2) + 1/((9/8)**2)/sqrt((9/8)**2 + 60**2))) * (2*(log(60/(1+1/log(510510)) + sqrt((60/(1+1/log(510510)))**2 + 1)) + log(60/(9/8) + sqrt((60/(9/8))**2 + 1)))) / (1+1/log(510510)))",
+   "mid": 58.831347122693536,
+   "rad": 2.26938138304342e-15,
+   "contains": true,
+   "method": "flint-arb",
+   "recheck_ok": true,
+   "recheck_passed": true
+  },
+  {
+   "N": 510510,
+   "T": 160,
+   "expr": "sqrt(sqrt((9/8)**2 + 160**2) * (2*160*(1/((1+1/log(510510))**2)/sqrt((1+1/log(510510))**2 + 160**2) + 1/((9/8)**2)/sqrt((9/8)**2 + 160**2))) * (2*(log(160/(1+1/log(510510)) + sqrt((160/(1+1/log(510510)))**2 + 1)) + log(160/(9/8) + sqrt((160/(9/8))**2 + 1)))) / (1+1/log(510510)))",
+   "mid": 105.63543676888604,
+   "rad": 3.3381547037902676e-15,
+   "contains": true,
+   "method": "flint-arb",
+   "recheck_ok": true,
+   "recheck_passed": true
+  }
+ ],
+ "asinh": [
+  {
+   "T": 20,
+   "expr": "4*log(20 + sqrt(20**2 + 1))",
+   "mid": 14.758015475955622,
+   "rad": 6.542211293414417e-16,
+   "contains": true,
+   "method": "flint-arb",
+   "recheck_ok": true,
+   "recheck_passed": true
+  },
+  {
+   "T": 40,
+   "expr": "4*log(40 + sqrt(40**2 + 1))",
+   "mid": 17.528731392261992,
+   "rad": 9.435790768974156e-16,
+   "contains": true,
+   "method": "flint-arb",
+   "recheck_ok": true,
+   "recheck_passed": true
+  },
+  {
+   "T": 60,
+   "expr": "4*log(60 + sqrt(60**2 + 1))",
+   "mid": 19.15024471997524,
+   "rad": 3.6491378981072496e-17,
+   "contains": true,
+   "method": "flint-arb",
+   "recheck_ok": true,
+   "recheck_passed": true
+  },
+  {
+   "T": 160,
+   "expr": "4*log(160 + sqrt(160**2 + 1))",
+   "mid": 23.073323045102896,
+   "rad": 8.62275735146439e-16,
+   "contains": true,
+   "method": "flint-arb",
+   "recheck_ok": true,
+   "recheck_passed": true
+  }
+ ]
+}
